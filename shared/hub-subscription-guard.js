@@ -305,23 +305,47 @@
                 const upperCode = cleanCode.toUpperCase();
                 const lowerCode = cleanCode.toLowerCase();
 
-                let teacherEmail = '';
-                let teacherId = '';
+                const teacherEmails = new Set();
+                const teacherIds = new Set();
+                const addEmail = (e) => {
+                    const clean = String(e || '').trim().toLowerCase();
+                    if (clean) teacherEmails.add(clean);
+                };
+                const addId = (id) => {
+                    const clean = String(id || '').trim();
+                    if (clean) teacherIds.add(clean);
+                };
+                const extractClassTeachers = (cData) => {
+                    if (!cData) return;
+                    addEmail(cData.teacherEmail);
+                    addEmail(cData.ownerEmail);
+                    addId(cData.teacherId);
+                    addId(cData.ownerId);
+                    if (Array.isArray(cData.teacherIds)) cData.teacherIds.forEach(addId);
+                    if (Array.isArray(cData.collaboratori)) cData.collaboratori.forEach(addEmail);
+                };
+                const resolveDocPlan = (uData) => {
+                    if (!uData) return 'base';
+                    const uEmail = String(uData.email || '').trim().toLowerCase();
+                    const uRole = String(uData.role || uData.ruolo || '').trim().toLowerCase();
+                    if (uEmail === SUPER_ADMIN_EMAIL || uRole === 'admin' || uRole === 'superadmin') {
+                        return 'docente_ecosistema';
+                    }
+                    return uData.subscription || uData.abbonamento || uData.plan || 'base';
+                };
 
                 // 1. Prova ricerca in 'teams' (Squadre FantaLetteratura / Tornei)
                 if (upperCode) {
                     try {
                         const snapTeam = await db.collection('teams').where("joinCode", "==", upperCode).limit(1).get();
                         if (!snapTeam.empty) {
-                            const teamData = snapTeam.docs[0].data() || {};
-                            teacherEmail = (teamData.ownerEmail || '').toLowerCase();
-                            teacherId = teamData.teacherId || teamData.ownerId || '';
+                            extractClassTeachers(snapTeam.docs[0].data() || {});
                         }
                     } catch (e) {}
                 }
 
                 // 2. Se non trovato in 'teams', cerca nelle classi dell'Ecosistema ('hub_classes' e fallback 'classes')
-                if (!teacherEmail && !teacherId && upperCode) {
+                if (teacherEmails.size === 0 && teacherIds.size === 0 && upperCode) {
                     const classCollections = ['hub_classes', 'classes'];
                     for (const colName of classCollections) {
                         try {
@@ -337,8 +361,14 @@
                             if (snapClass.empty && upperCode !== cleanCode) {
                                 snapClass = await db.collection(colName).where("name", "==", cleanCode).limit(1).get();
                             }
-                            // Cerca per ID documento diretto (es. "classe_3b" o "3b")
-                            if (snapClass.empty && lowerCode) {
+                            // Cerca per ID documento diretto (case-sensitive, lowercase o con prefisso 'classe_')
+                            if (snapClass.empty && cleanCode) {
+                                const directExact = await db.collection(colName).doc(cleanCode).get();
+                                if (directExact.exists) {
+                                    snapClass = { empty: false, docs: [directExact] };
+                                }
+                            }
+                            if (snapClass.empty && lowerCode && lowerCode !== cleanCode) {
                                 const directDoc = await db.collection(colName).doc(lowerCode).get();
                                 if (directDoc.exists) {
                                     snapClass = { empty: false, docs: [directDoc] };
@@ -352,36 +382,51 @@
                             }
 
                             if (!snapClass.empty) {
-                                const classData = snapClass.docs[0].data() || {};
-                                teacherEmail = (classData.teacherEmail || '').toLowerCase();
-                                teacherId = classData.teacherId || (Array.isArray(classData.teacherIds) ? classData.teacherIds[0] : '') || '';
+                                extractClassTeachers(snapClass.docs[0].data() || {});
                                 break;
                             }
                         } catch (e) {}
                     }
                 }
 
-                // 3. Se abbiamo uno studente autenticato con teacherId nei claims o nel profilo
-                if (!teacherEmail && !teacherId && studentUser) {
+                // 3. Se abbiamo uno studente autenticato, risolvi anche da Custom Claims (classId / teacherId) o UID stud_<classId>_<studentId>
+                if (teacherEmails.size === 0 && teacherIds.size === 0 && studentUser) {
+                    let claimClassId = studentUser.classId || '';
                     if (studentUser.teacherId) {
-                        teacherId = studentUser.teacherId;
-                    } else if (typeof studentUser.getIdTokenResult === 'function') {
+                        addId(studentUser.teacherId);
+                    }
+                    if (typeof studentUser.getIdTokenResult === 'function') {
                         try {
                             const tok = await studentUser.getIdTokenResult();
-                            if (tok && tok.claims && tok.claims.teacherId) {
-                                teacherId = tok.claims.teacherId;
+                            if (tok && tok.claims) {
+                                if (tok.claims.teacherId) addId(tok.claims.teacherId);
+                                if (tok.claims.classId) claimClassId = tok.claims.classId;
+                            }
+                        } catch (e) {}
+                    }
+                    if (!claimClassId && studentUser.uid && studentUser.uid.startsWith('stud_')) {
+                        const parts = studentUser.uid.split('_');
+                        if (parts.length >= 3) {
+                            claimClassId = parts.slice(1, -1).join('_');
+                        }
+                    }
+                    if (claimClassId) {
+                        try {
+                            const cDoc = await db.collection('hub_classes').doc(claimClassId).get();
+                            if (cDoc.exists) {
+                                extractClassTeachers(cDoc.data() || {});
                             }
                         } catch (e) {}
                     }
                 }
 
-                // 4. Se la squadra o classe appartiene al Super-Admin
-                if (teacherEmail === SUPER_ADMIN_EMAIL) {
+                // 4. Se la squadra o classe appartiene (o ha tra i collaboratori) il Super-Admin
+                if (teacherEmails.has(SUPER_ADMIN_EMAIL)) {
                     return { allowed: true, teacherPlan: 'docente_ecosistema' };
                 }
 
                 // Se non è stato trovato alcun riferimento al docente
-                if (!teacherEmail && !teacherId) {
+                if (teacherEmails.size === 0 && teacherIds.size === 0) {
                     // Sessioni libere o dimostrative
                     if (upperCode === 'DEMO' || upperCode === 'LIBERA' || upperCode === 'TEST') {
                         return { allowed: true, teacherPlan: 'demo' };
@@ -389,24 +434,30 @@
                     return { allowed: false, reason: "Classe o squadra non trovata nel sistema. Verifica il codice con il tuo docente." };
                 }
 
-                // 5. Risolvi il piano del docente in 'hub_users'
+                // 5. Risolvi il piano dei docenti associati alla classe in 'hub_users'
                 let teacherSub = 'base';
-                if (teacherId) {
+                for (const tid of teacherIds) {
                     try {
-                        const snapT = await db.collection('hub_users').doc(teacherId).get();
+                        const snapT = await db.collection('hub_users').doc(tid).get();
                         if (snapT.exists) {
-                            const uData = snapT.data() || {};
-                            teacherSub = uData.subscription || uData.abbonamento || 'base';
+                            const resolved = resolveDocPlan(snapT.data() || {});
+                            teacherSub = resolved;
+                            if (this.isPlanAllowed(resolved)) {
+                                return { allowed: true, teacherPlan: resolved, reason: null };
+                            }
                         }
                     } catch (e) {}
                 }
 
-                if (teacherSub === 'base' && teacherEmail) {
+                for (const tEmail of teacherEmails) {
                     try {
-                        const snapTEmail = await db.collection('hub_users').where("email", "==", teacherEmail).limit(1).get();
+                        const snapTEmail = await db.collection('hub_users').where("email", "==", tEmail).limit(1).get();
                         if (!snapTEmail.empty) {
-                            const uData = snapTEmail.docs[0].data() || {};
-                            teacherSub = uData.subscription || uData.abbonamento || 'base';
+                            const resolved = resolveDocPlan(snapTEmail.docs[0].data() || {});
+                            teacherSub = resolved;
+                            if (this.isPlanAllowed(resolved)) {
+                                return { allowed: true, teacherPlan: resolved, reason: null };
+                            }
                         }
                     } catch (e) {}
                 }
@@ -465,7 +516,7 @@
             }
 
             // Percorso Studente: sia con codice esplicito, sia per ruolo studente autenticato/SSO
-            const isStudentRole = role === 'studente' || (user && user.email && user.email.includes('@studente.profmemmo.it'));
+            const isStudentRole = role === 'studente' || (user && ((user.uid && user.uid.startsWith('stud_')) || (user.email && user.email.includes('@studente.profmemmo.it'))));
             let storedCode = '';
             try {
                 if (typeof localStorage !== 'undefined') {
@@ -502,8 +553,12 @@
                     try {
                         const snap = await db.collection('hub_users').doc(user.uid).get();
                         if (snap.exists) {
-                            const data = snap.data();
-                            userSub = data.subscription || data.abbonamento || 'base';
+                            const data = snap.data() || {};
+                            const uRole = String(data.role || data.ruolo || '').trim().toLowerCase();
+                            const uEmail = String(data.email || '').trim().toLowerCase();
+                            userSub = (uRole === 'admin' || uRole === 'superadmin' || uEmail === SUPER_ADMIN_EMAIL)
+                                ? 'docente_ecosistema'
+                                : (data.subscription || data.abbonamento || data.plan || 'base');
                         }
                     } catch (e) {
                         console.warn("HubSubscriptionGuard: fallback lettura utente:", e);
