@@ -791,6 +791,8 @@ const PortalApp = {
                     'quaderno': isPreview ? 'https://prof-memmo.github.io/games/preview/quaderno-alternativo.html' : 'https://prof-memmo.github.io/games/quaderno-alternativo.html',
                     'quaderno-alternativo': isPreview ? 'https://prof-memmo.github.io/games/preview/quaderno-alternativo.html' : 'https://prof-memmo.github.io/games/quaderno-alternativo.html',
                     'quaderno_alternativo': isPreview ? 'https://prof-memmo.github.io/games/preview/quaderno-alternativo.html' : 'https://prof-memmo.github.io/games/quaderno-alternativo.html',
+                    'parla-con-me': isPreview ? 'https://prof-memmo.github.io/games/preview/parla-con-me.html' : 'https://prof-memmo.github.io/games/parla-con-me.html',
+                    'parla_con_me': isPreview ? 'https://prof-memmo.github.io/games/preview/parla-con-me.html' : 'https://prof-memmo.github.io/games/parla-con-me.html',
                     'prezzi': isPreview ? 'https://prof-memmo.github.io/games/preview/prezzi.html' : 'https://prof-memmo.github.io/games/prezzi.html',
                     'prezzi.html': isPreview ? 'https://prof-memmo.github.io/games/preview/prezzi.html' : 'https://prof-memmo.github.io/games/prezzi.html',
                     'profilo': isPreview ? 'https://prof-memmo.github.io/games/preview/profilo.html' : 'https://prof-memmo.github.io/games/profilo.html',
