@@ -103,6 +103,9 @@
                             <button id="btn-salute-run-scan" type="button" onclick="SaluteUI.runScan()" class="btn" style="background:#0f766e; color:#ffffff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:8px; min-height:44px;">
                                 <i class="fa-solid fa-rotate"></i> Aggiorna Salute
                             </button>
+                            <button id="btn-salute-test-sensor" type="button" onclick="SaluteUI.sendTestError()" class="btn" style="background:#f8fafc; color:#0f172a; border:1px solid #cbd5e1; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:8px; min-height:44px;" title="Invia un evento di prova su Firestore per verificare che il sensore funzioni">
+                                <i class="fa-solid fa-flask" style="color:#6366f1;"></i> Testa Sensore
+                            </button>
                             <button id="btn-salute-copy-master" type="button" onclick="SaluteUI.copyMasterPrompt()" class="btn" style="background:#1e293b; color:#ffffff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:8px; min-height:44px;">
                                 <i class="fa-solid fa-wand-magic-sparkles" style="color:#fbbf24;"></i> Copia Report per Antigravity
                             </button>
@@ -216,7 +219,7 @@
                 scoreEl.style.color = r.summary.healthScore >= 85 ? '#047857' : (r.summary.healthScore >= 60 ? '#b45309' : '#b91c1c');
             }
             if (scoreSubEl) {
-                scoreSubEl.textContent = r.summary.healthScore >= 85 ? 'Ecosistema in buona salute' : (r.summary.healthScore >= 60 ? 'Alcuni punti da verificare' : 'Interventi consigliati');
+                scoreSubEl.textContent = r.summary.scoreBreakdown || (r.summary.healthScore >= 85 ? 'Ecosistema in buona salute' : 'Alcuni punti da verificare');
             }
 
             const errEl = document.getElementById('salute-kpi-errors');
@@ -326,17 +329,27 @@
             const html = logs.map((err, idx) => {
                 const meta = window.SaluteService.getSiteMeta(err.project);
                 const isResolved = err.status === 'resolved';
-                const borderColor = isResolved ? '#10b981' : '#dc2626';
+                const explanation = window.SaluteService.explainErrorInPlainItalian(err);
+                const sevStyles = {
+                    high: { bg: '#fee2e2', color: '#991b1b', border: '#dc2626' },
+                    medium: { bg: '#fef3c7', color: '#92400e', border: '#d97706' },
+                    low: { bg: '#e0f2fe', color: '#075985', border: '#0284c7' },
+                    test: { bg: '#ede9fe', color: '#5b21b6', border: '#7c3aed' }
+                };
+                const sevStyle = sevStyles[explanation.severity] || sevStyles.medium;
+                const borderColor = isResolved ? '#10b981' : sevStyle.border;
                 const cardBg = isResolved ? '#f8fafc' : '#ffffff';
                 const statusBadge = isResolved
                     ? '<span style="background:#dcfce7; color:#166534; padding:3px 9px; border-radius:999px; font-size:0.74rem; font-weight:700;">RISOLTO</span>'
                     : '<span style="background:#fee2e2; color:#991b1b; padding:3px 9px; border-radius:999px; font-size:0.74rem; font-weight:700;">APERTO</span>';
+                const sevBadge = `<span style="background:${sevStyle.bg}; color:${sevStyle.color}; padding:3px 9px; border-radius:999px; font-size:0.74rem; font-weight:800;">${this.escapeHtml(explanation.severityLabel)}</span>`;
 
                 return `
                     <div style="border:1px solid #e2e8f0; border-left:4px solid ${borderColor}; background:${cardBg}; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
                             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                 <span style="background:#e0f2fe; color:#075985; padding:3px 9px; border-radius:6px; font-size:0.75rem; font-weight:800;">${this.escapeHtml(meta.name)}</span>
+                                ${sevBadge}
                                 <span style="background:#f1f5f9; color:#334155; padding:3px 8px; border-radius:6px; font-size:0.73rem; font-weight:700;">${this.escapeHtml(err.category)}</span>
                                 <span style="background:#fef3c7; color:#92400e; padding:3px 8px; border-radius:6px; font-size:0.73rem; font-weight:700;">${err.count}x</span>
                                 ${statusBadge}
@@ -346,7 +359,11 @@
                             </div>
                         </div>
 
-                        <div style="font-size:0.92rem; font-weight:700; color:#0f172a; word-break:break-word; margin-bottom:6px;">
+                        <div style="font-size:0.86rem; color:#0f172a; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:9px 12px; margin-bottom:8px; line-height:1.45;">
+                            <strong style="color:#0f766e;"><i class="fa-solid fa-circle-info"></i> Cosa significa in pratica:</strong> ${this.escapeHtml(explanation.plainText)}
+                        </div>
+
+                        <div style="font-size:0.86rem; font-weight:700; color:#334155; word-break:break-word; margin-bottom:6px; font-family:monospace;">
                             ${this.escapeHtml(err.message)}
                         </div>
 
@@ -430,22 +447,37 @@
                 }).join('');
             }
 
+            const openLogs = (r.logs || []).filter(l => l.status !== 'resolved');
+            const openCountByProject = {};
+            openLogs.forEach(l => {
+                const meta = window.SaluteService.getSiteMeta(l.project);
+                const key = meta.id || l.project;
+                openCountByProject[key] = (openCountByProject[key] || 0) + 1;
+            });
+
             const sitesHtml = `
                 <h3 style="margin:18px 0 10px 0; font-size:1rem; color:#0f172a;"><i class="fa-solid fa-globe" style="color:#2563eb;"></i> Stato dei 10 Siti Canonici</h3>
                 <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px;">
-                    ${sites.map(s => `
-                        <div style="background:#ffffff; border:1px solid #e2e8f0; border-left:4px solid ${s.ok ? '#10b981' : '#dc2626'}; border-radius:8px; padding:12px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                    ${sites.map(s => {
+                        const siteErrs = openCountByProject[s.id] || 0;
+                        const errBadge = siteErrs > 0
+                            ? `<button type="button" onclick="SaluteUI.jumpToProjectErrors('${this.escapeHtml(s.id)}')" style="background:#fee2e2; color:#991b1b; border:1px solid #fecaca; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:800; cursor:pointer;">${siteErrs} ${siteErrs === 1 ? 'errore' : 'errori'}</button>`
+                            : `<span style="background:#ecfdf5; color:#065f46; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700;">0 errori</span>`;
+                        return `
+                        <div style="background:#ffffff; border:1px solid #e2e8f0; border-left:4px solid ${!s.ok ? '#dc2626' : (siteErrs > 0 ? '#d97706' : '#10b981')}; border-radius:8px; padding:12px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
                                 <strong style="font-size:0.86rem; color:#0f172a;">${this.escapeHtml(s.name)}</strong>
                                 <span style="font-size:0.72rem; font-weight:800; padding:2px 7px; border-radius:999px; background:${s.ok ? '#dcfce7' : '#fee2e2'}; color:${s.ok ? '#166534' : '#991b1b'};">
                                     ${s.ok ? 'ONLINE' : 'OFFLINE'}
                                 </span>
                             </div>
-                            <div style="font-size:0.76rem; color:#475569;">
-                                <code>${this.escapeHtml(s.repo)}</code> &bull; ${s.ok ? `${s.latency}ms` : this.escapeHtml(s.error || 'errore')}
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; font-size:0.76rem; color:#475569;">
+                                <span><code>${this.escapeHtml(s.repo)}</code> &bull; ${s.ok ? `${s.latency}ms` : this.escapeHtml(s.error || 'errore')}</span>
+                                ${errBadge}
                             </div>
                         </div>
-                    `).join('')}
+                    `;
+                    }).join('')}
                 </div>
             `;
 
@@ -536,6 +568,51 @@
                 this.showToast('Log errore eliminato.');
             } catch (e) {
                 alert('Errore eliminazione: ' + e.message);
+            }
+        },
+
+        jumpToProjectErrors(projectId) {
+            this.filterProject = projectId || 'all';
+            this.filterStatus = 'open';
+            this.activeTab = 'errors';
+            const pSel = document.getElementById('salute-filter-project');
+            const sSel = document.getElementById('salute-filter-status');
+            if (pSel) pSel.value = this.filterProject;
+            if (sSel) sSel.value = 'open';
+            this.updateTabStyles();
+            this.renderContent();
+        },
+
+        async sendTestError() {
+            const btn = document.getElementById('btn-salute-test-sensor');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Invio test...';
+            }
+            try {
+                await window.SaluteService.sendTestLog();
+                this.activeTab = 'errors';
+                this.filterProject = 'all';
+                this.filterStatus = 'open';
+                const pSel = document.getElementById('salute-filter-project');
+                const sSel = document.getElementById('salute-filter-status');
+                if (pSel) pSel.value = 'all';
+                if (sSel) sSel.value = 'open';
+                this.updateTabStyles();
+                await this.runScan();
+                this.showToast('Test riuscito! L’evento di prova è arrivato su Firebase.');
+            } catch (e) {
+                const msg = e && e.message ? e.message : String(e);
+                if (msg.toLowerCase().includes('permission')) {
+                    alert('Il sensore ha provato a scrivere su hub_error_logs ma Firebase ha risposto "Permesso negato": assicurati di aver incollato e cliccato Pubblica sulle regole in Console Firebase.');
+                } else {
+                    alert('Errore durante il test sensore: ' + msg);
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-flask" style="color:#6366f1;"></i> Testa Sensore';
+                }
             }
         }
     };

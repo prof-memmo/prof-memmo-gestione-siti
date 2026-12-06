@@ -96,6 +96,94 @@
             await db.collection('hub_error_logs').doc(docId).delete();
         },
 
+        async sendTestLog() {
+            const db = this._getDb();
+            if (!db) throw new Error('Database Firestore non inizializzato.');
+            const docId = 'salute_hub_admin_test_verifica';
+            const nowIso = new Date().toISOString();
+            await db.collection('hub_error_logs').doc(docId).set({
+                id: docId,
+                project: 'hub_admin',
+                repo: 'prof-memmo-gestione-siti',
+                env: window.location.pathname.indexOf('/preview') !== -1 ? 'preview' : 'live',
+                category: 'test_sensore',
+                message: '[TEST] Verifica funzionamento raccolta errori pagina Salute',
+                sourceFile: '/shared/hub-salute.js',
+                line: 1,
+                col: 1,
+                stack: '',
+                page: window.location.pathname || '/index.html',
+                role: 'admin',
+                device: 'Desktop',
+                browser: 'Test Manuale',
+                viewport: `${window.innerWidth || 0}x${window.innerHeight || 0}`,
+                status: 'open',
+                lastSeen: nowIso,
+                count: 1
+            }, { merge: true });
+            return docId;
+        },
+
+        explainErrorInPlainItalian(err) {
+            const msg = ((err && err.message) || '').toLowerCase();
+            const cat = ((err && err.category) || '').toLowerCase();
+
+            if (cat === 'test_sensore' || msg.includes('[test]')) {
+                return {
+                    severity: 'test',
+                    severityLabel: 'Test Sensore',
+                    plainText: 'Evento di prova inviato manualmente per verificare che Firebase riceva correttamente i log. Il collegamento funziona: puoi eliminarlo con il tasto cestino.'
+                };
+            }
+            if (cat.includes('permission') || msg.includes('insufficient permissions') || msg.includes('permission-denied')) {
+                return {
+                    severity: 'high',
+                    severityLabel: 'Bloccante',
+                    plainText: 'Permesso database negato: un utente ha provato a leggere o salvare un dato bloccato dalle regole di sicurezza Firebase.'
+                };
+            }
+            if (msg.includes('syntaxerror') || msg.includes('unexpected token')) {
+                return {
+                    severity: 'high',
+                    severityLabel: 'Bloccante',
+                    plainText: 'Errore di sintassi nel codice: impedisce il corretto avvio di una funzione o di uno script della pagina.'
+                };
+            }
+            if (msg.includes('cannot read properties') || msg.includes('cannot read property') || msg.includes('is not a function') || msg.includes('is not defined') || msg.includes('null is not an object') || msg.includes('undefined is not an object')) {
+                return {
+                    severity: 'high',
+                    severityLabel: 'Bloccante',
+                    plainText: 'Elemento o comando non trovato nella pagina: il codice ha cercato un pulsante, un dato o un riquadro che non era pronto al momento del clic.'
+                };
+            }
+            if (msg.includes('auth') || msg.includes('token') || msg.includes('login') || msg.includes('unauthorized')) {
+                return {
+                    severity: 'high',
+                    severityLabel: 'Bloccante',
+                    plainText: 'Problema di riconoscimento account o sessione di accesso (SSO) durante l’ingresso dell’utente.'
+                };
+            }
+            if (msg.includes('network') || msg.includes('failed to fetch') || msg.includes('load failed') || msg.includes('offline') || msg.includes('timeout') || msg.includes('aborted')) {
+                return {
+                    severity: 'low',
+                    severityLabel: 'Minore',
+                    plainText: 'Problema temporaneo di connessione o rete lenta sul dispositivo dell’utente (spesso si risolve ricaricando la pagina).'
+                };
+            }
+            if (msg.includes('quota') || msg.includes('storage')) {
+                return {
+                    severity: 'medium',
+                    severityLabel: 'Da controllare',
+                    plainText: 'Memoria locale del browser piena o limite temporaneo raggiunto sul dispositivo dell’utente.'
+                };
+            }
+            return {
+                severity: 'medium',
+                severityLabel: 'Da controllare',
+                plainText: 'Anomalia tecnica imprevista durante l’uso della pagina: copia il prompt e incollalo in Antigravity per capire esattamente cosa è successo.'
+            };
+        },
+
         // -----------------------------------------------------------------
         // 2. PING NON BLOCCANTE DEI 10 SITI CANONICI
         // -----------------------------------------------------------------
@@ -377,13 +465,34 @@
             const criticalFindings = findings.filter(f => f.severity === 'error').length;
             const warningFindings = findings.filter(f => f.severity === 'warning').length;
 
-            // Calcolo indice salute (0-100) trasparente
+            // Calcolo indice salute (0-100) trasparente con motivazioni esplicite
             let healthScore = 100;
-            healthScore -= (10 - sitesOk) * 12;
-            healthScore -= criticalFindings * 15;
-            healthScore -= Math.min(openErrors.length, 5) * 6;
-            healthScore -= Math.min(warningFindings, 5) * 4;
+            const scoreReasons = [];
+
+            const offlineSites = 10 - sitesOk;
+            if (offlineSites > 0) {
+                const pen = offlineSites * 12;
+                healthScore -= pen;
+                scoreReasons.push(`−${pen} pt per ${offlineSites} ${offlineSites === 1 ? 'sito offline' : 'siti offline'}`);
+            }
+            if (criticalFindings > 0) {
+                const pen = criticalFindings * 15;
+                healthScore -= pen;
+                scoreReasons.push(`−${pen} pt per ${criticalFindings} ${criticalFindings === 1 ? 'anomalia critica' : 'anomalie critiche'}`);
+            }
+            const realOpenErrors = openErrors.filter(e => e.category !== 'test_sensore' && !(e.message || '').includes('[TEST]'));
+            if (realOpenErrors.length > 0) {
+                const pen = Math.min(realOpenErrors.length, 5) * 6;
+                healthScore -= pen;
+                scoreReasons.push(`−${pen} pt per ${realOpenErrors.length} ${realOpenErrors.length === 1 ? 'errore live aperto' : 'errori live aperti'}`);
+            }
+            if (warningFindings > 0) {
+                const pen = Math.min(warningFindings, 5) * 4;
+                healthScore -= pen;
+                scoreReasons.push(`−${pen} pt per ${warningFindings} ${warningFindings === 1 ? 'avviso aperto' : 'avvisi aperti'}`);
+            }
             healthScore = Math.max(0, Math.min(100, healthScore));
+            const scoreBreakdown = scoreReasons.length > 0 ? scoreReasons.join(' • ') : 'Nessuna penalità: ecosistema al 100%';
 
             const report = {
                 timestamp,
@@ -395,6 +504,7 @@
                 improvements,
                 summary: {
                     healthScore,
+                    scoreBreakdown,
                     sitesOk,
                     sitesTotal: CANONICAL_SITES.length,
                     openErrors: openErrors.length,
