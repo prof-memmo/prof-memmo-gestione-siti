@@ -587,5 +587,20 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ==============================================================
+    // TELEMETRIA ERRORI ECOSISTEMA — PAGINA SALUTE (hub_error_logs)
+    // ==============================================================
+    match /hub_error_logs/{logId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() || (
+        request.resource.data.keys().hasAll(['project', 'message', 'status']) &&
+        request.resource.data.project is string &&
+        request.resource.data.project.size() <= 60 &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() <= 1200 &&
+        request.resource.data.status == 'open'
+      );
+    }
+
   }
 }
