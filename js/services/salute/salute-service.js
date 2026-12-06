@@ -337,95 +337,28 @@
                     }
                 } catch (e) {}
 
-                // C3. Hub Utenti & Classi
-                try {
-                    const usersSnap = await db.collection('hub_users').get();
-                    let totalUsers = 0;
-                    let missingRole = 0;
-                    let pendingUsers = 0;
-                    usersSnap.forEach(doc => {
-                        const u = doc.data() || {};
-                        totalUsers++;
-                        if (!u.role) missingRole++;
-                        if (u.statusAccount === 'pending') pendingUsers++;
-                    });
-
-                    if (missingRole > 0) {
-                        findings.push({
-                            id: 'hub_users_missing_role',
-                            severity: 'warning',
-                            project: 'hub_admin',
-                            title: `Profili Hub incompleti: ${missingRole} utenti senza ruolo su ${totalUsers}`,
-                            details: `Ci sono ${missingRole} documenti in hub_users privi del campo role, che potrebbero creare incertezze nell'accesso SSO.`,
-                            action: 'Verificare i profili privi di ruolo nella Dashboard Utenti dell\'Hub.'
-                        });
-                    }
-                    if (pendingUsers > 0) {
-                        improvements.push({
-                            id: 'hub_pending_users',
-                            priority: 'alta',
-                            project: 'hub_admin',
-                            title: `${pendingUsers} richieste account in attesa di approvazione`,
-                            details: `Nella collezione hub_users risultano ${pendingUsers} utenti con stato pending.`,
-                            action: 'Controllare la Dashboard principale dell\'Hub per approvare o gestire le richieste in sospeso.'
-                        });
-                    }
-                } catch (e) {}
-
-                // C4. Classi Hub
-                try {
-                    const classesSnap = await db.collection('hub_classes').get();
-                    let emptyClasses = 0;
-                    classesSnap.forEach(doc => {
-                        const c = doc.data() || {};
-                        const students = Array.isArray(c.students) ? c.students : (Array.isArray(c.roster) ? c.roster : []);
-                        if (students.length === 0) emptyClasses++;
-                    });
-                    if (emptyClasses > 0) {
-                        improvements.push({
-                            id: 'hub_empty_classes',
-                            priority: 'bassa',
-                            project: 'hub_admin',
-                            title: `${emptyClasses} classi registrate senza studenti nel roster`,
-                            details: `Esistono ${emptyClasses} documenti in hub_classes con roster vuoto (normale per classi appena create o di test).`,
-                            action: 'Se sono classi di test vecchie, puoi ripulirle prima del lancio ufficiale.'
-                        });
-                    }
-                } catch (e) {}
-
-                // C5. Stato giochi (games_status) & Monetizzazione
-                try {
-                    const gamesSnap = await db.collection('games_status').get();
-                    const wipGames = [];
-                    gamesSnap.forEach(doc => {
-                        const g = doc.data() || {};
-                        if (g.isActive === false) wipGames.push(g.name || doc.id);
-                    });
-                    if (wipGames.length > 0) {
-                        improvements.push({
-                            id: 'games_wip_list',
-                            priority: 'media',
-                            project: 'hub_vetrina',
-                            title: `${wipGames.length} giochi attualmente in manutenzione / WIP`,
-                            details: `Giochi con isActive=false su games_status: ${wipGames.join(', ')}.`,
-                            action: 'Prima della campagna di lancio, verifica nella sezione "Tutti i Giochi" dell\'Hub quali riattivare.'
-                        });
-                    }
-                } catch (e) {}
+                // C3. Hub Utenti, Abbonamenti, Scadenze & Conversione
+                let teacherIds = new Set();
+                let teacherEmails = new Set();
+                let totalTeachers = 0;
+                let freeUsersCount = 0;
+                let paidUsersCount = 0;
+                let isMonetActiveFlag = false;
 
                 try {
                     const ecoDoc = await db.collection('hub_settings').doc('ecosistema').get();
                     if (ecoDoc.exists) {
                         const eco = ecoDoc.data() || {};
                         const cfg = eco.monetizzazione_config || {};
+                        isMonetActiveFlag = !!eco.monetizzazione;
                         if (!eco.monetizzazione) {
                             improvements.push({
                                 id: 'monetizzazione_off',
-                                priority: 'media',
+                                priority: 'bassa',
                                 project: 'hub_admin',
-                                title: 'Monetizzazione attualmente disattivata (accesso gratuito)',
-                                details: 'Il flag monetizzazione in hub_settings/ecosistema è impostato su false. Ideale in fase di test.',
-                                action: 'Quando aprirai il servizio a pagamento, attivala dalla sezione "Piani & Prezzi" dell\'Hub dopo un test completo su Stripe.'
+                                title: 'Monetizzazione attualmente disattivata (modalità gratuita)',
+                                details: 'Il flag monetizzazione in hub_settings/ecosistema è impostato su false.',
+                                action: 'Quando aprirai il servizio a pagamento, attivala dalla sezione "Piani & Prezzi" dopo un test completo su Stripe.'
                             });
                         } else if (!cfg.prezzo_mensile || !cfg.prezzo_annuale) {
                             findings.push({
@@ -439,13 +372,246 @@
                         }
                     }
                 } catch (e) {}
+
+                try {
+                    const usersSnap = await db.collection('hub_users').get();
+                    let totalUsers = 0;
+                    let missingRole = 0;
+                    let pendingUsers = 0;
+                    let expiringSoon = 0;
+                    let expiredPaid = 0;
+                    const nowMs = Date.now();
+                    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+
+                    usersSnap.forEach(doc => {
+                        const u = doc.data() || {};
+                        totalUsers++;
+                        const role = (u.role || '').toLowerCase();
+                        if (!role) missingRole++;
+                        if (u.statusAccount === 'pending') pendingUsers++;
+
+                        if (role === 'docente') {
+                            totalTeachers++;
+                            teacherIds.add(doc.id);
+                            if (u.email) teacherEmails.add(String(u.email).toLowerCase().trim());
+                        }
+
+                        const sub = (u.subscription || 'base').toLowerCase();
+                        const isPaidSub = sub && sub !== 'base' && sub !== 'free' && sub !== 'studente' && sub !== 'admin';
+                        if (isPaidSub) {
+                            paidUsersCount++;
+                            const rawExp = u.subscriptionEnd || u.scadenzaAbbonamento || u.expiresAt || u.subscriptionExpiresAt || null;
+                            if (rawExp) {
+                                let expMs = null;
+                                if (typeof rawExp === 'object' && typeof rawExp.toMillis === 'function') {
+                                    expMs = rawExp.toMillis();
+                                } else {
+                                    const parsed = Date.parse(rawExp);
+                                    if (!isNaN(parsed)) expMs = parsed;
+                                }
+                                if (expMs !== null) {
+                                    if (expMs < nowMs) expiredPaid++;
+                                    else if ((expMs - nowMs) <= sevenDaysMs) expiringSoon++;
+                                }
+                            }
+                        } else if (role === 'docente' || role === 'viandante') {
+                            freeUsersCount++;
+                        }
+                    });
+
+                    if (missingRole > 0) {
+                        findings.push({
+                            id: 'hub_users_missing_role',
+                            severity: 'warning',
+                            project: 'hub_admin',
+                            title: `Profili Hub incompleti: ${missingRole} utenti senza ruolo su ${totalUsers}`,
+                            details: `Ci sono ${missingRole} documenti in hub_users privi del campo role, che potrebbero creare incertezze nell'accesso SSO.`,
+                            action: 'Verificare i profili privi di ruolo nella Dashboard Utenti dell\'Hub.'
+                        });
+                    }
+                    if (expiredPaid > 0) {
+                        findings.push({
+                            id: 'hub_expired_paid_subs',
+                            severity: 'warning',
+                            project: 'hub_admin',
+                            title: `${expiredPaid} abbonamenti a pagamento risultano scaduti`,
+                            details: `Trovati ${expiredPaid} profili in hub_users con piano a pagamento la cui data di scadenza è già trascorsa.`,
+                            action: 'Verificare i rinnovi in Registro Pagamenti / Gestione Abbonamenti dell\'Hub.'
+                        });
+                    }
+                    if (expiringSoon > 0) {
+                        improvements.push({
+                            id: 'hub_expiring_soon_subs',
+                            priority: 'alta',
+                            project: 'hub_admin',
+                            title: `${expiringSoon} abbonamenti in scadenza nei prossimi 7 giorni`,
+                            details: `Ci sono ${expiringSoon} utenti con abbonamento attivo in scadenza entro una settimana.`,
+                            action: 'Controllare la sezione Abbonamenti dell\'Hub o preparare un promemoria di rinnovo.'
+                        });
+                    }
+                    if (pendingUsers > 0) {
+                        improvements.push({
+                            id: 'hub_pending_users',
+                            priority: 'alta',
+                            project: 'hub_admin',
+                            title: `${pendingUsers} richieste account in attesa di approvazione`,
+                            details: `Nella collezione hub_users risultano ${pendingUsers} utenti con stato pending.`,
+                            action: 'Controllare la Dashboard principale dell\'Hub per approvare o gestire le richieste in sospeso.'
+                        });
+                    }
+                    if (isMonetActiveFlag && freeUsersCount >= 10 && paidUsersCount === 0) {
+                        improvements.push({
+                            id: 'hub_conversion_opportunity',
+                            priority: 'media',
+                            project: 'hub_vetrina',
+                            title: `${freeUsersCount} utenti gratuiti registrati e 0 abbonati attivi`,
+                            details: 'La monetizzazione è attiva e hai già utenti registrati su piano gratuito, ma nessuna conversione attiva.',
+                            action: 'Valuta una promozione lancio o una newsletter mirata agli iscritti con consenso GDPR spiegando i vantaggi dell\'abbonamento.'
+                        });
+                    }
+                } catch (e) {}
+
+                // C4. Classi Hub & Attrito Onboarding Docenti
+                try {
+                    const classesSnap = await db.collection('hub_classes').get();
+                    let emptyClasses = 0;
+                    const activeTeacherKeys = new Set();
+
+                    classesSnap.forEach(doc => {
+                        const c = doc.data() || {};
+                        const students = Array.isArray(c.students) ? c.students : (Array.isArray(c.roster) ? c.roster : []);
+                        if (students.length === 0) emptyClasses++;
+                        if (c.teacherId) activeTeacherKeys.add(String(c.teacherId));
+                        if (c.teacherEmail) activeTeacherKeys.add(String(c.teacherEmail).toLowerCase().trim());
+                    });
+
+                    if (emptyClasses > 0) {
+                        improvements.push({
+                            id: 'hub_empty_classes',
+                            priority: 'bassa',
+                            project: 'hub_admin',
+                            title: `${emptyClasses} classi registrate senza studenti nel roster`,
+                            details: `Esistono ${emptyClasses} documenti in hub_classes con roster vuoto (normale per classi appena create o di test).`,
+                            action: 'Se sono classi di test vecchie, puoi ripulirle prima del lancio ufficiale.'
+                        });
+                    }
+
+                    if (totalTeachers >= 3) {
+                        let teachersWithClass = 0;
+                        teacherIds.forEach(id => { if (activeTeacherKeys.has(id)) teachersWithClass++; });
+                        if (teachersWithClass === 0) {
+                            teacherEmails.forEach(em => { if (activeTeacherKeys.has(em)) teachersWithClass++; });
+                        }
+                        const teachersWithoutClass = Math.max(0, totalTeachers - teachersWithClass);
+                        if (teachersWithoutClass >= 2 && (teachersWithoutClass / totalTeachers) >= 0.5) {
+                            improvements.push({
+                                id: 'hub_teacher_onboarding_friction',
+                                priority: 'media',
+                                project: 'hub_vetrina',
+                                title: `Onboarding docenti: ${teachersWithoutClass} docenti su ${totalTeachers} non hanno ancora creato una classe`,
+                                details: 'Oltre metà dei docenti registrati non ha ancora creato una classe in hub_classes: potrebbe esserci un piccolo attrito nei primi passi dopo la registrazione.',
+                                action: 'Valuta una mini-guida "Primi 3 minuti" nella pagina Profilo o un\'email di benvenuto con istruzioni passo passo.'
+                            });
+                        }
+                    }
+                } catch (e) {}
+
+                // C5. Pagamenti Stripe (hub_transactions)
+                try {
+                    const txSnap = await db.collection('hub_transactions').limit(100).get();
+                    let failedTx = 0;
+                    txSnap.forEach(doc => {
+                        const tx = doc.data() || {};
+                        const st = (tx.status || '').toLowerCase();
+                        if (st === 'failed' || st === 'error' || st === 'disputed' || st === 'requires_payment_method') {
+                            failedTx++;
+                        }
+                    });
+                    if (failedTx > 0) {
+                        findings.push({
+                            id: 'hub_failed_payments',
+                            severity: 'warning',
+                            project: 'hub_admin',
+                            title: `Registro Pagamenti: ${failedTx} transazioni Stripe fallite o in anomalia`,
+                            details: `In hub_transactions risultano ${failedTx} transazioni non andate a buon fine.`,
+                            action: 'Verificare i dettagli nella sezione "Registro Pagamenti" dell\'Hub e nella dashboard Stripe.'
+                        });
+                    }
+                } catch (e) {}
+
+                // C6. Promemoria Operativi: Posta, Esperienze e Modifiche Didattiche Cloud
+                try {
+                    const espSnap = await db.collection('hub_esperienze').limit(100).get();
+                    let pendingEsp = 0;
+                    espSnap.forEach(doc => {
+                        const d = doc.data() || {};
+                        if (d.approvata !== true) pendingEsp++;
+                    });
+                    if (pendingEsp > 0) {
+                        improvements.push({
+                            id: 'hub_pending_esperienze',
+                            priority: 'media',
+                            project: 'hub_vetrina',
+                            title: `${pendingEsp} nuove esperienze/recensioni in attesa di approvazione`,
+                            details: `In hub_esperienze ci sono ${pendingEsp} feedback inviati dai docenti non ancora pubblicati in vetrina.`,
+                            action: 'Aprire la sezione "Esperienze Hub" per leggere e approvare le recensioni ricevute.'
+                        });
+                    }
+                } catch (e) {}
+
+                try {
+                    const postaSnap = await db.collection('hub_posta').limit(100).get();
+                    let unreadPosta = 0;
+                    postaSnap.forEach(doc => {
+                        const d = doc.data() || {};
+                        if (d.letta !== true && d.read !== true) unreadPosta++;
+                    });
+                    if (unreadPosta > 0) {
+                        improvements.push({
+                            id: 'hub_unread_posta',
+                            priority: 'media',
+                            project: 'hub_admin',
+                            title: `${unreadPosta} messaggi in Casella Postale da leggere`,
+                            details: `In hub_posta risultano ${unreadPosta} messaggi ricevuti non ancora contrassegnati come letti.`,
+                            action: 'Controllare la sezione "Posta" dell\'Hub per rispondere agli utenti.'
+                        });
+                    }
+                } catch (e) {}
+
+                try {
+                    const didSnap = await db.collection('hub_didactic_overrides').limit(50).get();
+                    if (!didSnap.empty) {
+                        improvements.push({
+                            id: 'hub_didactic_overrides_pending',
+                            priority: 'bassa',
+                            project: 'hub_admin',
+                            title: `${didSnap.size} modifiche didattiche nel cloud da consolidare`,
+                            details: 'Sono presenti personalizzazioni didattiche in hub_didactic_overrides che puoi consolidare periodicamente nel codice sorgente.',
+                            action: 'Controllare il banner "Modifiche Didattiche nel Cloud" nella Dashboard principale quando decidi di consolidarle.'
+                        });
+                    }
+                } catch (e) {}
             }
 
-            // D. Suggerimenti generati automaticamente dagli errori live ricorrenti
+            // D. Analisi intelligente degli Errori Live (per progetto, dispositivo/browser e ruolo)
+            const realOpenErrors = openErrors.filter(e => e.category !== 'test_sensore' && !(e.message || '').includes('[TEST]'));
             const errorsByProject = {};
-            openErrors.forEach(err => {
-                errorsByProject[err.project] = (errorsByProject[err.project] || 0) + (err.count || 1);
+            const errorsByDeviceBrowser = {};
+            const errorsByRole = {};
+            let totalRealOccurrences = 0;
+
+            realOpenErrors.forEach(err => {
+                const occ = err.count || 1;
+                totalRealOccurrences += occ;
+                errorsByProject[err.project] = (errorsByProject[err.project] || 0) + occ;
+
+                const devKey = `${err.device || 'Desktop'} / ${err.browser || 'Altro'}`;
+                errorsByDeviceBrowser[devKey] = (errorsByDeviceBrowser[devKey] || 0) + occ;
+
+                const roleKey = err.role || 'ospite';
+                errorsByRole[roleKey] = (errorsByRole[roleKey] || 0) + occ;
             });
+
             Object.keys(errorsByProject).forEach(proj => {
                 const count = errorsByProject[proj];
                 if (count >= 3) {
@@ -460,6 +626,52 @@
                     });
                 }
             });
+
+            if (totalRealOccurrences >= 2) {
+                // Analisi concentrazione dispositivo/browser
+                let topDev = null;
+                let topDevCount = 0;
+                Object.keys(errorsByDeviceBrowser).forEach(k => {
+                    if (errorsByDeviceBrowser[k] > topDevCount) {
+                        topDev = k;
+                        topDevCount = errorsByDeviceBrowser[k];
+                    }
+                });
+                if (topDev && topDevCount >= 2 && (topDevCount / totalRealOccurrences) >= 0.6) {
+                    const pct = Math.round((topDevCount / totalRealOccurrences) * 100);
+                    improvements.push({
+                        id: 'err_pattern_device',
+                        priority: 'alta',
+                        project: 'hub_admin',
+                        title: `Il ${pct}% degli errori arriva da ${topDev}`,
+                        details: `${topDevCount} segnalazioni su ${totalRealOccurrences} provengono dallo stesso ambiente (${topDev}). Questo indica probabilmente un problema specifico di compatibilità browser o layout mobile/tablet.`,
+                        action: `Verificare i giochi coinvolti proprio su ${topDev} e copiare i prompt dalla tab "Errori Live".`
+                    });
+                }
+
+                // Analisi concentrazione ruolo utente
+                let topRole = null;
+                let topRoleCount = 0;
+                Object.keys(errorsByRole).forEach(k => {
+                    if (errorsByRole[k] > topRoleCount) {
+                        topRole = k;
+                        topRoleCount = errorsByRole[k];
+                    }
+                });
+                if (topRole && topRole !== 'admin' && topRoleCount >= 2 && (topRoleCount / totalRealOccurrences) >= 0.6) {
+                    const pct = Math.round((topRoleCount / totalRealOccurrences) * 100);
+                    improvements.push({
+                        id: 'err_pattern_role',
+                        priority: 'alta',
+                        project: 'hub_admin',
+                        title: `Gli errori colpiscono soprattutto il ruolo "${topRole}" (${pct}%)`,
+                        details: `${topRoleCount} segnalazioni su ${totalRealOccurrences} riguardano utenti con ruolo ${topRole}.`,
+                        action: topRole === 'studente'
+                            ? 'Controllare il flusso di accesso con codice classe, salvataggio dati e regole Firestore dedicate agli studenti.'
+                            : `Controllare i flussi e i permessi dedicati al ruolo "${topRole}" copiando i relativi prompt dalla tab "Errori Live".`
+                    });
+                }
+            }
 
             const sitesOk = sitesStatus.filter(s => s.ok).length;
             const criticalFindings = findings.filter(f => f.severity === 'error').length;
@@ -480,7 +692,6 @@
                 healthScore -= pen;
                 scoreReasons.push(`−${pen} pt per ${criticalFindings} ${criticalFindings === 1 ? 'anomalia critica' : 'anomalie critiche'}`);
             }
-            const realOpenErrors = openErrors.filter(e => e.category !== 'test_sensore' && !(e.message || '').includes('[TEST]'));
             if (realOpenErrors.length > 0) {
                 const pen = Math.min(realOpenErrors.length, 5) * 6;
                 healthScore -= pen;
@@ -494,6 +705,17 @@
             healthScore = Math.max(0, Math.min(100, healthScore));
             const scoreBreakdown = scoreReasons.length > 0 ? scoreReasons.join(' • ') : 'Nessuna penalità: ecosistema al 100%';
 
+            // Semaforo coerente: Verde solo a 0 errori e 0 avvisi; Giallo se ci sono avvisi; Rosso se errori o siti offline
+            let trafficLight = 'green';
+            let trafficLabel = 'Tutto operativo';
+            if (offlineSites > 0 || criticalFindings > 0 || realOpenErrors.length > 0) {
+                trafficLight = 'red';
+                trafficLabel = 'Problemi da risolvere';
+            } else if (warningFindings > 0) {
+                trafficLight = 'yellow';
+                trafficLabel = `${warningFindings} ${warningFindings === 1 ? 'avviso da controllare' : 'avvisi da controllare'}`;
+            }
+
             const report = {
                 timestamp,
                 sites: sitesStatus,
@@ -505,6 +727,8 @@
                 summary: {
                     healthScore,
                     scoreBreakdown,
+                    trafficLight,
+                    trafficLabel,
                     sitesOk,
                     sitesTotal: CANONICAL_SITES.length,
                     openErrors: openErrors.length,

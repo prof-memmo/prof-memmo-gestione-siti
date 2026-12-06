@@ -86,14 +86,19 @@
             if (!root) return;
 
             root.innerHTML = `
-                <div class="glass-panel" style="margin-bottom:20px; border-left:4px solid #10b981;">
+                <div id="salute-header-card" class="glass-panel" style="margin-bottom:20px; border-left:4px solid #64748b;">
                     <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
                         <div>
-                            <h2 style="margin:0 0 6px 0; color:var(--text-main); font-size:1.35rem; display:flex; align-items:center; gap:10px;">
-                                <i class="fa-solid fa-heart-pulse" style="color:#10b981;"></i> Salute
-                            </h2>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+                                <h2 style="margin:0; color:var(--text-main); font-size:1.35rem; display:flex; align-items:center; gap:10px;">
+                                    <i id="salute-header-icon" class="fa-solid fa-heart-pulse" style="color:#10b981;"></i> Salute
+                                </h2>
+                                <span id="salute-traffic-badge" style="background:#f1f5f9; color:#334155; padding:4px 11px; border-radius:999px; font-size:0.78rem; font-weight:800;">
+                                    Controllo in corso...
+                                </span>
+                            </div>
                             <p style="margin:0; color:var(--text-muted); font-size:0.88rem; max-width:740px; line-height:1.45;">
-                                Monitoraggio centralizzato dei 10 siti dell'Ecosistema Prof. Memmo: errori live raccolti dai giochi, anomalie sui dati Firestore, suggerimenti operativi e prompt pronti da copiare in Antigravity.
+                                Monitoraggio centralizzato dei 10 siti dell'Ecosistema Prof. Memmo: errori live raccolti dai giochi, anomalie sui dati Firestore, consigli automatici nel tempo e prompt pronti da copiare in Antigravity.
                             </p>
                             <div id="salute-last-scan-meta" style="margin-top:8px; font-size:0.78rem; color:#475569; font-weight:600;">
                                 Inizializzazione controllo in corso...
@@ -115,7 +120,7 @@
 
                 <!-- KPI ROW -->
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-bottom:20px;">
-                    <div class="glass-panel" style="padding:16px; border-top:3px solid #10b981;">
+                    <div id="salute-kpi-score-card" class="glass-panel" style="padding:16px; border-top:3px solid #64748b;">
                         <div style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:#475569; letter-spacing:0.4px;">Indice Salute</div>
                         <div id="salute-kpi-score" style="font-size:1.85rem; font-weight:800; color:#0f172a; margin-top:4px;">—</div>
                         <div id="salute-kpi-score-sub" style="font-size:0.78rem; color:#475569; margin-top:2px;">Valutazione globale</div>
@@ -214,12 +219,34 @@
 
             const scoreEl = document.getElementById('salute-kpi-score');
             const scoreSubEl = document.getElementById('salute-kpi-score-sub');
+            const scoreCardEl = document.getElementById('salute-kpi-score-card');
+            const headerCardEl = document.getElementById('salute-header-card');
+            const headerIconEl = document.getElementById('salute-header-icon');
+            const trafficBadgeEl = document.getElementById('salute-traffic-badge');
+
+            const light = r.summary.trafficLight || 'green';
+            const lightPalette = {
+                green: { accent: '#10b981', text: '#047857', badgeBg: '#dcfce7', badgeColor: '#166534', icon: 'fa-circle-check' },
+                yellow: { accent: '#d97706', text: '#b45309', badgeBg: '#fef3c7', badgeColor: '#92400e', icon: 'fa-triangle-exclamation' },
+                red: { accent: '#dc2626', text: '#b91c1c', badgeBg: '#fee2e2', badgeColor: '#991b1b', icon: 'fa-circle-xmark' }
+            };
+            const pal = lightPalette[light] || lightPalette.green;
+
+            if (headerCardEl) headerCardEl.style.borderLeftColor = pal.accent;
+            if (headerIconEl) headerIconEl.style.color = pal.accent;
+            if (scoreCardEl) scoreCardEl.style.borderTopColor = pal.accent;
+            if (trafficBadgeEl) {
+                trafficBadgeEl.style.background = pal.badgeBg;
+                trafficBadgeEl.style.color = pal.badgeColor;
+                trafficBadgeEl.innerHTML = `<i class="fa-solid ${pal.icon}"></i> ${this.escapeHtml(r.summary.trafficLabel || 'Tutto operativo')}`;
+            }
+
             if (scoreEl) {
                 scoreEl.textContent = `${r.summary.healthScore}/100`;
-                scoreEl.style.color = r.summary.healthScore >= 85 ? '#047857' : (r.summary.healthScore >= 60 ? '#b45309' : '#b91c1c');
+                scoreEl.style.color = pal.text;
             }
             if (scoreSubEl) {
-                scoreSubEl.textContent = r.summary.scoreBreakdown || (r.summary.healthScore >= 85 ? 'Ecosistema in buona salute' : 'Alcuni punti da verificare');
+                scoreSubEl.textContent = r.summary.scoreBreakdown || 'Nessuna penalità: ecosistema al 100%';
             }
 
             const errEl = document.getElementById('salute-kpi-errors');
