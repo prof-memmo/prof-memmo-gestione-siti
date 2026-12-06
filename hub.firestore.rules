@@ -140,12 +140,30 @@ service cloud.firestore {
     function isFantaAuthorized() {
       return isAdmin() || request.auth != null;
     }
+
+    function isTeacherOfHubClass(classData) {
+      return request.auth != null && (
+        ('teacherId' in classData && classData.teacherId == request.auth.uid) ||
+        ('teacherIds' in classData && classData.teacherIds is list && classData.teacherIds.hasAny([request.auth.uid])) ||
+        (currentUserEmail().size() > 0 && 'teacherEmail' in classData && classData.teacherEmail is string && classData.teacherEmail.lower() == currentUserEmail()) ||
+        (currentUserEmail().size() > 0 && 'collaboratori' in classData && classData.collaboratori is list && classData.collaboratori.hasAny([currentUserEmail()]))
+      );
+    }
+
+    function isHubClassTeacherForTeam(teamData) {
+      return 'classId' in teamData &&
+        teamData.classId is string &&
+        teamData.classId.size() > 0 &&
+        exists(/databases/$(database)/documents/hub_classes/$(teamData.classId)) &&
+        isTeacherOfHubClass(get(/databases/$(database)/documents/hub_classes/$(teamData.classId)).data);
+    }
     
     function isAuthorizedTeacherForTeamFanta(teamId) {
       let team = get(/databases/$(database)/documents/fanta_teams/$(teamId));
       return team != null && (
         team.data.ownerEmail.lower() == currentUserEmail() ||
-        ('collaboratori' in team.data && team.data.collaboratori != null && team.data.collaboratori.hasAny([currentUserEmail()]))
+        ('collaboratori' in team.data && team.data.collaboratori != null && team.data.collaboratori.hasAny([currentUserEmail()])) ||
+        isHubClassTeacherForTeam(team.data)
       );
     }
     
@@ -183,6 +201,7 @@ service cloud.firestore {
       allow update: if isAdmin() || (isFantaAuthorized() && (
         resource.data.ownerEmail.lower() == currentUserEmail() ||
         ('collaboratori' in resource.data && resource.data.collaboratori != null && resource.data.collaboratori.hasAny([currentUserEmail()])) ||
+        isHubClassTeacherForTeam(resource.data) ||
         (
           request.resource.data.joinCode == resource.data.joinCode &&
           request.resource.data.ownerEmail == resource.data.ownerEmail &&
@@ -198,7 +217,8 @@ service cloud.firestore {
       );
       allow delete: if isAdmin() || (isFantaAuthorized() && (
         resource.data.ownerEmail.lower() == currentUserEmail() ||
-        ('collaboratori' in resource.data && resource.data.collaboratori != null && resource.data.collaboratori.hasAny([currentUserEmail()]))
+        ('collaboratori' in resource.data && resource.data.collaboratori != null && resource.data.collaboratori.hasAny([currentUserEmail()])) ||
+        isHubClassTeacherForTeam(resource.data)
       ));
     }
 
@@ -585,6 +605,21 @@ service cloud.firestore {
     match /hub_transactions/{transactionId} {
       allow read: if isAdmin();
       allow write: if isAdmin();
+    }
+
+    // ==============================================================
+    // TELEMETRIA ERRORI ECOSISTEMA — PAGINA SALUTE (hub_error_logs)
+    // ==============================================================
+    match /hub_error_logs/{logId} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin() || (
+        request.resource.data.keys().hasAll(['project', 'message', 'status']) &&
+        request.resource.data.project is string &&
+        request.resource.data.project.size() <= 60 &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() <= 1200 &&
+        request.resource.data.status == 'open'
+      );
     }
 
   }

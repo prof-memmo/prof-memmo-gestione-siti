@@ -488,6 +488,9 @@
     <div class="nav-item" data-target="view-rilasci" onclick="switchView('view-rilasci')">
       <i class="fa-solid fa-rocket" style="color:#a855f7;"></i> Rilasci & Anteprime
     </div>
+    <div class="nav-item" data-target="view-salute" onclick="switchView('view-salute')">
+      <i class="fa-solid fa-heart-pulse" style="color:#10b981;"></i> Salute
+    </div>
     
     <div style="flex-grow: 1; min-height: 20px;"></div>
     <div class="nav-item" data-target="view-impostazioni" onclick="switchView('view-impostazioni')" style="border-top:1px solid var(--border-color); color:#6366f1;">
@@ -554,6 +557,9 @@
     <!-- Gruppo 4: Gestione & Rilasci -->
     <div class="mobile-nav-item" data-target="view-rilasci" onclick="switchView('view-rilasci')" title="Gestione Rilasci">
       <i class="fa-solid fa-rocket" style="color:#a855f7;"></i><span>Rilasci</span>
+    </div>
+    <div class="mobile-nav-item" data-target="view-salute" onclick="switchView('view-salute')" title="Salute">
+      <i class="fa-solid fa-heart-pulse" style="color:#10b981;"></i><span>Salute</span>
     </div>
 
     <div class="nav-dock-sep"></div>
@@ -1660,6 +1666,11 @@ I presenti Termini sono regolati dalla legge italiana e dal Regolamento UE 2016/
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- View: Salute -->
+    <div id="view-salute" class="hub-view">
+      <div id="salute-dashboard-root"></div>
     </div>
 
     <!-- View: Newsletter -->
@@ -3183,6 +3194,8 @@ Stiamo migliorando l'ecosistema. Torna tra poco!</textarea>
   <script src="js/services/ecosystem/ecosystem-service.js?v=20261101_v1"></script>
   <script src="js/services/archive/archive-service.js?v=20261011_v4"></script>
   <script src="js/services/diagnostics/diagnostics-service.js?v=20261011_v4"></script>
+  <script src="js/services/salute/salute-service.js?v=20261206_salute"></script>
+  <script src="shared/hub-salute.js?v=20261206_salute"></script>
   
   <!-- UI Modules -->
   <script src="js/dashboard/messages-ui.js?v=20261011_v4"></script>
@@ -3199,6 +3212,7 @@ Stiamo migliorando l'ecosistema. Torna tra poco!</textarea>
   <script src="js/dashboard/impostazioni-ui.js?v=20261011_v4"></script>
   <script src="js/dashboard/diagnostics-ui.js?v=20261011_v4"></script>
   <script src="js/dashboard/releases-ui.js?v=20261011_v4"></script>
+  <script src="js/dashboard/salute-ui.js?v=20261206_salute"></script>
   
   <script src="js/app_v2.js?v=20261011_v4"></script>
   <script>
@@ -3246,6 +3260,9 @@ Stiamo migliorando l'ecosistema. Torna tra poco!</textarea>
       }
       if (targetId === 'view-rilasci' && window.ReleasesUI) {
         window.ReleasesUI.init();
+      }
+      if (targetId === 'view-salute' && window.SaluteUI) {
+        window.SaluteUI.init();
       }
       if ((targetId === 'view-monetizzazione' || targetId === 'view-come-funziona' || targetId === 'view-sostieni') && window.EcosistemaUI) {
         window.EcosistemaUI.renderUI();
