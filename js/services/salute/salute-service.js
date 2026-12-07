@@ -90,6 +90,74 @@
             }, { merge: true });
         },
 
+        async resolveErrorsForRepos(repoList, releaseTimestampIso) {
+            const db = this._getDb();
+            if (!db || !Array.isArray(repoList) || repoList.length === 0) {
+                return { resolvedCount: 0, resolvedIds: [] };
+            }
+
+            const cutoffIso = releaseTimestampIso || new Date().toISOString();
+            const targetRepos = new Set();
+            const targetIds = new Set();
+
+            repoList.forEach(r => {
+                const norm = String(r || '').trim().toLowerCase();
+                if (!norm) return;
+                targetRepos.add(norm);
+                const meta = CANONICAL_SITES.find(s =>
+                    s.repo.toLowerCase() === norm || s.id.toLowerCase() === norm
+                );
+                if (meta) {
+                    targetRepos.add(meta.repo.toLowerCase());
+                    targetIds.add(meta.id.toLowerCase());
+                } else {
+                    targetIds.add(norm);
+                }
+            });
+
+            if (targetRepos.size === 0 && targetIds.size === 0) {
+                return { resolvedCount: 0, resolvedIds: [] };
+            }
+
+            try {
+                const snap = await db.collection('hub_error_logs').limit(150).get();
+                const nowIso = new Date().toISOString();
+                const updates = [];
+                const resolvedIds = [];
+
+                snap.forEach(doc => {
+                    const data = doc.data() || {};
+                    if (data.status === 'resolved') return;
+
+                    const docRepo = String(data.repo || '').trim().toLowerCase();
+                    const docProj = String(data.project || '').trim().toLowerCase();
+                    const matchesProject = (docRepo && targetRepos.has(docRepo)) || (docProj && (targetIds.has(docProj) || targetRepos.has(docProj)));
+                    if (!matchesProject) return;
+
+                    // Chiude solo errori registrati prima o al momento del rilascio
+                    if (data.lastSeen && String(data.lastSeen) > cutoffIso) return;
+
+                    resolvedIds.push(doc.id);
+                    updates.push(
+                        db.collection('hub_error_logs').doc(doc.id).set({
+                            status: 'resolved',
+                            resolvedReason: 'auto_release',
+                            resolvedByReleaseAt: cutoffIso,
+                            updatedAt: nowIso
+                        }, { merge: true })
+                    );
+                });
+
+                if (updates.length > 0) {
+                    await Promise.all(updates);
+                }
+                return { resolvedCount: resolvedIds.length, resolvedIds };
+            } catch (e) {
+                console.warn('Avviso chiusura automatica errori Salute post-rilascio:', e);
+                return { resolvedCount: 0, resolvedIds: [], error: e && e.message ? e.message : String(e) };
+            }
+        },
+
         async deleteErrorLog(docId) {
             const db = this._getDb();
             if (!db || !docId) throw new Error('Connessione DB non pronta.');
