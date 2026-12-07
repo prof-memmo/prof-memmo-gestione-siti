@@ -153,7 +153,7 @@
                                 <i class="fa-solid fa-stethoscope"></i> Anomalie &amp; Siti <span id="salute-badge-anomalies" style="margin-left:6px; background:#fef3c7; color:#92400e; padding:2px 7px; border-radius:999px; font-size:0.74rem;">0</span>
                             </button>
                             <button type="button" id="salute-tab-improvements" onclick="SaluteUI.switchTab('improvements')" class="btn" style="min-height:44px; padding:8px 16px; border-radius:8px; font-weight:700; cursor:pointer; border:1px solid #cbd5e1;">
-                                <i class="fa-solid fa-lightbulb"></i> Miglioramenti <span id="salute-badge-improvements" style="margin-left:6px; background:#e0e7ff; color:#3730a3; padding:2px 7px; border-radius:999px; font-size:0.74rem;">0</span>
+                                <i class="fa-solid fa-lightbulb"></i> Valutazioni &amp; Suggerimenti <span id="salute-badge-improvements" style="margin-left:6px; background:#e0e7ff; color:#3730a3; padding:2px 7px; border-radius:999px; font-size:0.74rem;">0</span>
                             </button>
                         </div>
 
@@ -512,43 +512,108 @@
         },
 
         renderImprovementsTab(container) {
-            const improvements = (this.currentReport && this.currentReport.improvements) || [];
+            const r = this.currentReport || {};
+            const evaluations = r.evaluations || [];
+            const strengths = r.strengths || [];
+            const weaknesses = r.weaknesses || [];
+            const improvements = r.improvements || [];
+
+            const gradePalette = {
+                green: { border: '#10b981', score: '#047857', pillBg: '#dcfce7', pillColor: '#166534' },
+                yellow: { border: '#d97706', score: '#b45309', pillBg: '#fef3c7', pillColor: '#92400e' },
+                red: { border: '#dc2626', score: '#b91c1c', pillBg: '#fee2e2', pillColor: '#991b1b' }
+            };
+
+            const evalHtml = evaluations.length > 0 ? `
+                <h3 style="margin:0 0 12px 0; font-size:1rem; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-clipboard-check" style="color:#0f766e;"></i> Valutazione dell'Ecosistema (Pagella su 4 Aree)
+                </h3>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin-bottom:18px;">
+                    ${evaluations.map(ev => {
+                        const gp = gradePalette[ev.colorKey] || gradePalette.green;
+                        return `
+                            <div style="background:#ffffff; border:1px solid #e2e8f0; border-top:3px solid ${gp.border}; border-radius:10px; padding:14px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                                    <div style="font-size:0.86rem; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:7px;">
+                                        <i class="fa-solid ${this.escapeHtml(ev.icon || 'fa-circle-check')}" style="color:${gp.border};"></i>
+                                        ${this.escapeHtml(ev.title)}
+                                    </div>
+                                    <span style="background:${gp.pillBg}; color:${gp.pillColor}; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:800;">
+                                        ${this.escapeHtml(ev.gradeLabel)}
+                                    </span>
+                                </div>
+                                <div style="font-size:1.45rem; font-weight:800; color:${gp.score}; margin-bottom:6px;">${ev.score}/100</div>
+                                <div style="font-size:0.81rem; color:#334155; line-height:1.45;">${this.escapeHtml(ev.summary)}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            ` : '';
+
+            const swHtml = (strengths.length > 0 || weaknesses.length > 0) ? `
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-bottom:22px;">
+                    <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:10px; padding:14px 16px;">
+                        <div style="font-size:0.84rem; font-weight:800; color:#065f46; margin-bottom:8px;">
+                            <i class="fa-solid fa-thumbs-up"></i> Punti di forza oggi
+                        </div>
+                        <ul style="margin:0; padding-left:18px; font-size:0.82rem; color:#064e3b; line-height:1.5;">
+                            ${strengths.map(s => `<li>${this.escapeHtml(s)}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:14px 16px;">
+                        <div style="font-size:0.84rem; font-weight:800; color:#92400e; margin-bottom:8px;">
+                            <i class="fa-solid fa-bullseye"></i> Aree da curare
+                        </div>
+                        <ul style="margin:0; padding-left:18px; font-size:0.82rem; color:#78350f; line-height:1.5;">
+                            ${weaknesses.map(w => `<li>${this.escapeHtml(w)}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            ` : '';
+
+            let suggHtml = `
+                <h3 style="margin:0 0 12px 0; font-size:1rem; color:#0f172a; display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-lightbulb" style="color:#6366f1;"></i> Suggerimenti Prioritizzati
+                </h3>
+            `;
+
             if (improvements.length === 0) {
-                container.innerHTML = `
-                    <div style="text-align:center; padding:34px 16px; color:#475569;">
-                        <i class="fa-solid fa-sparkles" style="font-size:2rem; color:#6366f1; margin-bottom:10px; display:block;"></i>
-                        <div style="font-weight:700; color:#0f172a;">Nessun miglioramento urgente rilevato dai dati attuali</div>
+                suggHtml += `
+                    <div style="text-align:center; padding:26px 16px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; color:#475569;">
+                        <i class="fa-solid fa-circle-check" style="font-size:1.8rem; color:#10b981; margin-bottom:8px; display:block;"></i>
+                        <div style="font-weight:700; color:#0f172a;">Nessun suggerimento urgente dai dati attuali</div>
+                        <div style="font-size:0.82rem; margin-top:4px;">Man mano che entreranno docenti, studenti e pagamenti, eventuali suggerimenti operativi appariranno qui in automatico.</div>
                     </div>
                 `;
-                return;
+            } else {
+                const prioMeta = {
+                    alta: { bg: '#fee2e2', color: '#991b1b', label: 'Priorità Alta · Fai subito', border: '#dc2626' },
+                    media: { bg: '#fef3c7', color: '#92400e', label: 'Priorità Media', border: '#d97706' },
+                    bassa: { bg: '#e0e7ff', color: '#3730a3', label: 'Priorità Bassa · Quando hai tempo', border: '#6366f1' }
+                };
+                suggHtml += improvements.map((imp, idx) => {
+                    const meta = window.SaluteService.getSiteMeta(imp.project);
+                    const pm = prioMeta[imp.priority] || prioMeta.media;
+                    return `
+                        <div style="border:1px solid #e2e8f0; border-left:4px solid ${pm.border}; background:#ffffff; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                                <span style="background:#f1f5f9; color:#1e293b; padding:2px 8px; border-radius:6px; font-size:0.74rem; font-weight:700;">${this.escapeHtml(meta.name)}</span>
+                                <span style="background:${pm.bg}; color:${pm.color}; padding:2px 9px; border-radius:999px; font-size:0.72rem; font-weight:800;">${this.escapeHtml(pm.label)}</span>
+                            </div>
+                            <div style="font-size:0.94rem; font-weight:800; color:#0f172a; margin-bottom:4px;">${this.escapeHtml(imp.title)}</div>
+                            <div style="font-size:0.84rem; color:#334155; line-height:1.45; margin-bottom:8px;">${this.escapeHtml(imp.details)}</div>
+                            <div style="font-size:0.82rem; color:#0f172a; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:10px;">
+                                <strong>Suggerimento:</strong> ${this.escapeHtml(imp.action)}
+                            </div>
+                            <button type="button" onclick="SaluteUI.copyFindingPrompt(${idx}, 'improvements')" class="btn" style="background:#1e293b; color:#ffffff; border:none; padding:8px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer; min-height:40px;">
+                                <i class="fa-solid fa-copy"></i> Copia Prompt per Antigravity
+                            </button>
+                        </div>
+                    `;
+                }).join('');
             }
 
-            container.innerHTML = improvements.map((imp, idx) => {
-                const meta = window.SaluteService.getSiteMeta(imp.project);
-                const prioColors = {
-                    'alta': { bg: '#fee2e2', color: '#991b1b' },
-                    'media': { bg: '#fef3c7', color: '#92400e' },
-                    'bassa': { bg: '#e0e7ff', color: '#3730a3' }
-                };
-                const pc = prioColors[imp.priority] || prioColors.media;
-
-                return `
-                    <div style="border:1px solid #e2e8f0; border-left:4px solid #6366f1; background:#ffffff; border-radius:10px; padding:14px 16px; margin-bottom:12px;">
-                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-                            <span style="background:#f1f5f9; color:#1e293b; padding:2px 8px; border-radius:6px; font-size:0.74rem; font-weight:700;">${this.escapeHtml(meta.name)}</span>
-                            <span style="background:${pc.bg}; color:${pc.color}; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:800; text-transform:uppercase;">Priorità ${this.escapeHtml(imp.priority)}</span>
-                        </div>
-                        <div style="font-size:0.94rem; font-weight:800; color:#0f172a; margin-bottom:4px;">${this.escapeHtml(imp.title)}</div>
-                        <div style="font-size:0.84rem; color:#334155; line-height:1.45; margin-bottom:8px;">${this.escapeHtml(imp.details)}</div>
-                        <div style="font-size:0.82rem; color:#0f172a; background:#f8fafc; padding:8px 12px; border-radius:8px; border:1px solid #e2e8f0; margin-bottom:10px;">
-                            <strong>Suggerimento:</strong> ${this.escapeHtml(imp.action)}
-                        </div>
-                        <button type="button" onclick="SaluteUI.copyFindingPrompt(${idx}, 'improvements')" class="btn" style="background:#1e293b; color:#ffffff; border:none; padding:8px 14px; border-radius:8px; font-size:0.8rem; font-weight:700; cursor:pointer; min-height:40px;">
-                            <i class="fa-solid fa-copy"></i> Copia Prompt per Antigravity
-                        </button>
-                    </div>
-                `;
-            }).join('');
+            container.innerHTML = evalHtml + swHtml + suggHtml;
         },
 
         copyErrorPrompt(docId) {
