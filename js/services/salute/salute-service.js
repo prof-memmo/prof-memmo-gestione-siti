@@ -268,6 +268,29 @@
 
             // C. Controlli proattivi sui dati reali Firestore (100% READ-ONLY)
             const db = this._getDb();
+            const metrics = {
+                activeFantaTeams: 0,
+                emptyRosterTeams: 0,
+                oldCalendarDates: 0,
+                totalUsers: 0,
+                missingRole: 0,
+                pendingUsers: 0,
+                totalTeachers: 0,
+                teachersWithClass: 0,
+                totalClasses: 0,
+                emptyClasses: 0,
+                paidUsersCount: 0,
+                freeUsersCount: 0,
+                expiringSoon: 0,
+                expiredPaid: 0,
+                failedTx: 0,
+                pendingEsp: 0,
+                unreadPosta: 0,
+                didacticOverrides: 0,
+                isMonetActive: false,
+                monetPricesOk: true
+            };
+
             if (db) {
                 // C1. FantaLetteratura: Squadre e Calendario
                 try {
@@ -285,6 +308,8 @@
                         if (validAuthors.length === 0) emptyRosterTeams++;
                         if (!t.ownerEmail && !t.classCode) missingOwnerTeams++;
                     });
+                    metrics.activeFantaTeams = activeTeams;
+                    metrics.emptyRosterTeams = emptyRosterTeams;
 
                     if (emptyRosterTeams > 0) {
                         findings.push({
@@ -324,6 +349,7 @@
                         const calData = calDoc.data() || {};
                         const ov = calData.overrides || {};
                         const oldDates = Object.keys(ov).filter(k => ov[k] && ov[k].date && ov[k].date < '2027-01-01');
+                        metrics.oldCalendarDates = oldDates.length;
                         if (oldDates.length > 0) {
                             findings.push({
                                 id: 'fanta_calendar_old_overrides',
@@ -351,6 +377,8 @@
                         const eco = ecoDoc.data() || {};
                         const cfg = eco.monetizzazione_config || {};
                         isMonetActiveFlag = !!eco.monetizzazione;
+                        metrics.isMonetActive = isMonetActiveFlag;
+                        metrics.monetPricesOk = !!(cfg.prezzo_mensile && cfg.prezzo_annuale);
                         if (!eco.monetizzazione) {
                             improvements.push({
                                 id: 'monetizzazione_off',
@@ -419,6 +447,15 @@
                         }
                     });
 
+                    metrics.totalUsers = totalUsers;
+                    metrics.missingRole = missingRole;
+                    metrics.pendingUsers = pendingUsers;
+                    metrics.totalTeachers = totalTeachers;
+                    metrics.paidUsersCount = paidUsersCount;
+                    metrics.freeUsersCount = freeUsersCount;
+                    metrics.expiringSoon = expiringSoon;
+                    metrics.expiredPaid = expiredPaid;
+
                     if (missingRole > 0) {
                         findings.push({
                             id: 'hub_users_missing_role',
@@ -485,6 +522,9 @@
                         if (c.teacherEmail) activeTeacherKeys.add(String(c.teacherEmail).toLowerCase().trim());
                     });
 
+                    metrics.totalClasses = classesSnap.size;
+                    metrics.emptyClasses = emptyClasses;
+
                     if (emptyClasses > 0) {
                         improvements.push({
                             id: 'hub_empty_classes',
@@ -503,6 +543,7 @@
                             teacherEmails.forEach(em => { if (activeTeacherKeys.has(em)) teachersWithClass++; });
                         }
                         const teachersWithoutClass = Math.max(0, totalTeachers - teachersWithClass);
+                        metrics.teachersWithClass = teachersWithClass;
                         if (teachersWithoutClass >= 2 && (teachersWithoutClass / totalTeachers) >= 0.5) {
                             improvements.push({
                                 id: 'hub_teacher_onboarding_friction',
@@ -527,6 +568,7 @@
                             failedTx++;
                         }
                     });
+                    metrics.failedTx = failedTx;
                     if (failedTx > 0) {
                         findings.push({
                             id: 'hub_failed_payments',
@@ -547,6 +589,7 @@
                         const d = doc.data() || {};
                         if (d.approvata !== true) pendingEsp++;
                     });
+                    metrics.pendingEsp = pendingEsp;
                     if (pendingEsp > 0) {
                         improvements.push({
                             id: 'hub_pending_esperienze',
@@ -566,6 +609,7 @@
                         const d = doc.data() || {};
                         if (d.letta !== true && d.read !== true) unreadPosta++;
                     });
+                    metrics.unreadPosta = unreadPosta;
                     if (unreadPosta > 0) {
                         improvements.push({
                             id: 'hub_unread_posta',
@@ -580,6 +624,7 @@
 
                 try {
                     const didSnap = await db.collection('hub_didactic_overrides').limit(50).get();
+                    metrics.didacticOverrides = didSnap.size;
                     if (!didSnap.empty) {
                         improvements.push({
                             id: 'hub_didactic_overrides_pending',
@@ -716,6 +761,95 @@
                 trafficLabel = `${warningFindings} ${warningFindings === 1 ? 'avviso da controllare' : 'avvisi da controllare'}`;
             }
 
+            // Ordina i suggerimenti per priorità (alta -> media -> bassa)
+            const prioWeight = { alta: 0, media: 1, bassa: 2 };
+            improvements.sort((a, b) => (prioWeight[a.priority] ?? 9) - (prioWeight[b.priority] ?? 9));
+
+            // E. Pagella / Valutazione dell'Ecosistema su 4 Aree + Punti di Forza / Debolezza
+            const latencies = sitesStatus.filter(s => s.ok && s.id !== 'hub_admin').map(s => s.latency || 0);
+            const avgLatency = latencies.length > 0 ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : 0;
+
+            const toGrade = (score) => {
+                if (score >= 90) return { gradeLabel: 'Ottimo', colorKey: 'green' };
+                if (score >= 75) return { gradeLabel: 'Buono', colorKey: 'green' };
+                if (score >= 55) return { gradeLabel: 'Migliorabile', colorKey: 'yellow' };
+                return { gradeLabel: 'Attenzione', colorKey: 'red' };
+            };
+
+            // Area 1: Stabilità Tecnica
+            let techScore = 100 - (offlineSites * 20) - (Math.min(realOpenErrors.length, 5) * 12) - (logsRes.rulesReady ? 0 : 10) - (avgLatency > 1800 ? 10 : 0);
+            techScore = Math.max(0, Math.min(100, techScore));
+            let techSummary = `Tutti i ${sitesOk}/10 siti rispondono online (media ${avgLatency}ms) con ${realOpenErrors.length} errori live reali.`;
+            if (offlineSites > 0) techSummary = `${offlineSites} sito/i non raggiungibile/i: verifica subito il deploy su GitHub Pages.`;
+            else if (realOpenErrors.length > 0) techSummary = `Siti online, ma ci sono ${realOpenErrors.length} errori live aperti da esaminare nella tab Errori Live.`;
+            else if (!logsRes.rulesReady) techSummary = `Siti tutti online (${avgLatency}ms medi), ma la regola Firestore hub_error_logs va pubblicata per attivare gli errori live.`;
+
+            // Area 2: Prontezza Monetizzazione
+            let monetScore = 100;
+            let monetSummary = 'Monetizzazione attiva, listini completi e nessuna anomalia sui pagamenti Stripe.';
+            if (!metrics.isMonetActive) {
+                monetScore = metrics.monetPricesOk ? 85 : 65;
+                monetSummary = metrics.monetPricesOk
+                    ? 'In preparazione (modalità gratuita attiva): listini configurati e pronti per l\'apertura quando decidi tu.'
+                    : 'Monetizzazione disattivata e listini ancora da completare prima del lancio.';
+            } else {
+                if (!metrics.monetPricesOk) monetScore -= 35;
+                if (metrics.failedTx > 0) monetScore -= Math.min(metrics.failedTx * 15, 30);
+                if (metrics.expiredPaid > 0) monetScore -= Math.min(metrics.expiredPaid * 10, 20);
+                monetScore = Math.max(0, Math.min(100, monetScore));
+                if (!metrics.monetPricesOk) monetSummary = 'Monetizzazione attiva ma mancano alcuni prezzi: completa la sezione Piani & Prezzi.';
+                else if (metrics.failedTx > 0) monetSummary = `Rilevate ${metrics.failedTx} transazioni Stripe fallite da controllare in Registro Pagamenti.`;
+                else if (metrics.expiringSoon > 0) monetSummary = `Sistema pagamenti regolare; ${metrics.expiringSoon} abbonamento/i in scadenza entro 7 giorni.`;
+            }
+
+            // Area 3: Adozione & Didattica
+            let didScore = 100;
+            if (metrics.oldCalendarDates > 0) didScore -= 15;
+            if (metrics.emptyRosterTeams > 0) didScore -= 15;
+            if (metrics.totalTeachers >= 3 && metrics.teachersWithClass < (metrics.totalTeachers / 2)) didScore -= 15;
+            if (metrics.emptyClasses > 0 && metrics.totalClasses > 0 && metrics.emptyClasses === metrics.totalClasses) didScore -= 10;
+            didScore = Math.max(0, Math.min(100, didScore));
+            let didSummary = 'Classi, calendario e flussi didattici risultano ben allineati.';
+            if (metrics.oldCalendarDates > 0) didSummary = 'Il calendario FantaLetteratura su Firestore ha ancora vecchie date 2026 da rigenerare dal pannello Admin.';
+            else if (metrics.emptyRosterTeams > 0) didSummary = `${metrics.emptyRosterTeams} squadre FantaLetteratura non hanno ancora autori schierati (normale prima dell\'inizio o da verificare).`;
+            else if (metrics.totalTeachers >= 3 && metrics.teachersWithClass < (metrics.totalTeachers / 2)) didSummary = `Solo ${metrics.teachersWithClass} docenti su ${metrics.totalTeachers} hanno già creato una classe: margine di miglioramento sull\'onboarding.`;
+
+            // Area 4: Cura Utenti & Contenuti
+            let careScore = 100 - (metrics.missingRole > 0 ? 15 : 0) - (metrics.pendingUsers > 0 ? 15 : 0) - (metrics.unreadPosta > 0 ? 10 : 0) - (metrics.pendingEsp > 0 ? 10 : 0);
+            careScore = Math.max(0, Math.min(100, careScore));
+            const carePendingItems = [];
+            if (metrics.pendingUsers > 0) carePendingItems.push(`${metrics.pendingUsers} account in attesa`);
+            if (metrics.unreadPosta > 0) carePendingItems.push(`${metrics.unreadPosta} messaggi in Posta`);
+            if (metrics.pendingEsp > 0) carePendingItems.push(`${metrics.pendingEsp} esperienze da approvare`);
+            if (metrics.missingRole > 0) carePendingItems.push(`${metrics.missingRole} profili senza ruolo`);
+            const careSummary = carePendingItems.length > 0
+                ? `In sospeso: ${carePendingItems.join(', ')}.`
+                : 'Nessun messaggio, profilo incompleto o recensione lasciata indietro.';
+
+            const evaluations = [
+                { id: 'eval_tech', title: 'Stabilità Tecnica', icon: 'fa-server', score: techScore, ...toGrade(techScore), summary: techSummary },
+                { id: 'eval_monet', title: 'Prontezza Monetizzazione', icon: 'fa-euro-sign', score: monetScore, ...toGrade(monetScore), summary: monetSummary },
+                { id: 'eval_didactic', title: 'Adozione & Didattica', icon: 'fa-graduation-cap', score: didScore, ...toGrade(didScore), summary: didSummary },
+                { id: 'eval_care', title: 'Cura Utenti & Dati', icon: 'fa-users-gear', score: careScore, ...toGrade(careScore), summary: careSummary }
+            ];
+
+            // Sintesi automatica: Punti di forza vs Aree da curare
+            const strengths = [];
+            const weaknesses = [];
+
+            if (sitesOk === CANONICAL_SITES.length) strengths.push(`Tutti i 10 siti dell'ecosistema sono online (latenza media ${avgLatency}ms).`);
+            if (realOpenErrors.length === 0 && logsRes.rulesReady) strengths.push('Nessun errore live aperto registrato dai giochi.');
+            if (metrics.failedTx === 0) strengths.push('Nessuna transazione Stripe fallita nel registro pagamenti.');
+            if (metrics.missingRole === 0 && metrics.pendingUsers === 0) strengths.push('Profili utente e richieste account in ordine.');
+            if (metrics.oldCalendarDates === 0) strengths.push('Calendario FantaLetteratura allineato senza vecchie date 2026.');
+            if (strengths.length === 0) strengths.push('Struttura centralizzata attiva su tutti i 10 repository canonici.');
+
+            findings.slice(0, 4).forEach(f => weaknesses.push(f.title));
+            improvements.filter(i => i.priority === 'alta').slice(0, 3).forEach(i => {
+                if (!weaknesses.includes(i.title)) weaknesses.push(i.title);
+            });
+            if (weaknesses.length === 0) weaknesses.push('Nessuna criticità aperta in questo momento.');
+
             const report = {
                 timestamp,
                 sites: sitesStatus,
@@ -724,6 +858,9 @@
                 logsError: logsRes.error,
                 findings,
                 improvements,
+                evaluations,
+                strengths,
+                weaknesses,
                 summary: {
                     healthScore,
                     scoreBreakdown,
@@ -799,6 +936,13 @@
                 ``,
                 `Modalità READ-ONLY iniziale: analizza questi punti, indicami le priorità reali e proponi i blocchi atomici (Art. 11) prima di modificare qualsiasi file.`
             ];
+
+            if (Array.isArray(report.evaluations) && report.evaluations.length > 0) {
+                lines.push('', '=== VALUTAZIONE PER AREA (PAGELLA) ===');
+                report.evaluations.forEach(ev => {
+                    lines.push(`- ${ev.title}: ${ev.score}/100 (${ev.gradeLabel}) — ${ev.summary}`);
+                });
+            }
 
             if (openLogs.length > 0) {
                 lines.push('', '=== ERRORI LIVE APERTI ===');
