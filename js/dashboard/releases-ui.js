@@ -1873,6 +1873,20 @@ const ReleasesUI = {
                 results.push({ repo: targetRepo, status: res.status, ok: res.ok || res.status === 204 });
             }
 
+            const releaseTimestamp = new Date().toISOString();
+            const releasedRepos = results.filter(r => r.ok).map(r => r.repo);
+
+            // Chiude automaticamente in Salute gli errori pre-rilascio dei siti pubblicati con successo
+            let autoResolvedCount = 0;
+            if (releasedRepos.length > 0 && window.SaluteService && typeof window.SaluteService.resolveErrorsForRepos === 'function') {
+                try {
+                    const autoRes = await window.SaluteService.resolveErrorsForRepos(releasedRepos, releaseTimestamp);
+                    autoResolvedCount = (autoRes && Number(autoRes.resolvedCount)) || 0;
+                } catch(e) {
+                    console.warn("Avviso chiusura automatica errori Salute:", e);
+                }
+            }
+
             // Registra nello storico su Firestore (cronologia completa con commit e modifiche)
             if (firestore) {
                 const authUser = (window.fbAuth && window.fbAuth.currentUser) || (window.firebase && firebase.auth && firebase.auth().currentUser);
@@ -1882,7 +1896,7 @@ const ReleasesUI = {
                     siteId: siteId || (isAll ? "Tutto l'Ecosistema" : project.name),
                     repo: project.repo,
                     name: project.name,
-                    timestamp: new Date().toISOString(),
+                    timestamp: releaseTimestamp,
                     author: authUser ? authUser.email : "prof.memmo@gmail.com",
                     successCount: successCount,
                     totalRepos: targetRepos.length,
@@ -1917,13 +1931,20 @@ const ReleasesUI = {
             }
 
             if (modal) modal.style.display = 'none';
-            alert(`🎉 RILASCIO COMPLETATO!\n\n${isAll ? "Tutti i siti dell'Ecosistema sono stati aggiornati in produzione con successo!" : 'Il sito "' + project.name + '" è stato aggiornato in produzione con successo su GitHub Pages a Zero-Downtime.'}`);
+            const saluteSummaryLine = autoResolvedCount > 0
+                ? `\n\n🩺 Salute: ${autoResolvedCount} ${autoResolvedCount === 1 ? 'errore pre-rilascio segnato automaticamente come risolto' : 'errori pre-rilascio segnati automaticamente come risolti'}.`
+                : '';
+            alert(`🎉 RILASCIO COMPLETATO!\n\n${isAll ? "Tutti i siti dell'Ecosistema sono stati aggiornati in produzione con successo!" : 'Il sito "' + project.name + '" è stato aggiornato in produzione con successo su GitHub Pages a Zero-Downtime.'}${saluteSummaryLine}`);
 
-            // Aggiorna stato e storico
-            await Promise.all([
+            // Aggiorna stato, storico e (se inizializzata) la vista Salute
+            const refreshTasks = [
                 this.checkAllSiteStatuses(),
                 this.loadHistory()
-            ]);
+            ];
+            if (autoResolvedCount > 0 && window.SaluteUI && window.SaluteUI._hasInitialized && typeof window.SaluteUI.runScan === 'function') {
+                refreshTasks.push(window.SaluteUI.runScan());
+            }
+            await Promise.all(refreshTasks);
         } catch(e) {
             console.error("Errore durante il rilascio:", e);
             alert("Errore rilascio: " + (e.message || "Verifica la connessione internet o i permessi GitHub."));
