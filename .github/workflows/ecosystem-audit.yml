@@ -1,13 +1,17 @@
 name: Collaudo Ecosistema Prof. Memmo (Playwright E2E)
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Deploy Ecosistema Prof. Memmo"]
+    types:
+      - completed
     branches:
       - preview
   workflow_dispatch:
 
 jobs:
   audit-ecosystem:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     name: Collaudo Totale Rete, Console e Pulsanti
     runs-on: ubuntu-latest
     steps:
@@ -29,7 +33,7 @@ jobs:
 
       - name: Esecuzione Collaudo Totale Ecosistema (Art. 8)
         run: |
-          if [ "${{ github.ref_name }}" = "preview" ]; then
+          if [ "${{ github.event.workflow_run.head_branch }}" = "preview" ] || [ "${{ github.ref_name }}" = "preview" ]; then
             python3 tools/collaudo_totale.py --preview
           else
             python3 tools/collaudo_totale.py
