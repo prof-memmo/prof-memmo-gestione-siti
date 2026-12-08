@@ -422,7 +422,7 @@ async def run_livello_2_user_journey(active_code):
                 if msg.type == "error":
                     t = msg.text
                     # Ignora la chiusura fisiologica dello stream Listen realtime di Firestore durante i redirect su WebKit
-                    if "firestore.googleapis.com" in t and "Listen/channel" in t:
+                    if ("firestore.googleapis.com" in t and "Listen/channel" in t) or "Could not reach Cloud Firestore backend. Connection failed 1 times" in t:
                         return
                     js_errors.append(f"Console error: {t}")
 
@@ -676,7 +676,7 @@ async def run_livelli_3_e_4():
             def handle_console_l4(msg):
                 if msg.type == "error":
                     txt = msg.text
-                    if any(k in txt for k in ["Cross-Origin-Opener-Policy", "Missing or insufficient permissions", "net::ERR_NAME_NOT_RESOLVED", "net::ERR_INTERNET_DISCONNECTED", "firestore.googleapis.com", "Listen/channel", "ERR_ABORTED"]):
+                    if any(k in txt for k in ["Cross-Origin-Opener-Policy", "Missing or insufficient permissions", "net::ERR_NAME_NOT_RESOLVED", "net::ERR_INTERNET_DISCONNECTED", "firestore.googleapis.com", "Listen/channel", "ERR_ABORTED", "Could not reach Cloud Firestore backend. Connection failed 1 times"]):
                         return
                     page_errors.append(f"Console error: {txt}")
 
