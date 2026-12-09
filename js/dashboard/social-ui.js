@@ -46,14 +46,20 @@
 
     const SocialUI = {
         posts: [],
+        fantaReleases: [],
+        fantaCalendarLive: false,
+        fantaFilter: 'all',
         filterStatus: 'all',
         editingPostId: null,
         editingExistingMedia: [],
+        linkedFantaReleaseId: null,
+        linkedFantaReleaseDate: null,
         selectedFiles: [],
         objectUrls: [],
         isSaving: false,
         _hasInitialized: false,
         _unsubscribe: null,
+        _unsubscribeFanta: null,
 
         init: function () {
             const root = document.getElementById('social-dashboard-root');
@@ -65,8 +71,10 @@
                 this.renderShell();
                 this.bindFormEvents();
                 this.subscribePosts();
+                this.subscribeFantaCalendar();
             } else {
                 this.renderQueue();
+                this.renderFantaCalendar();
             }
         },
 
@@ -158,6 +166,9 @@
                 .social-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; border: 1px solid transparent; }
                 .social-progress-wrap { margin-top: 10px; background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; display: none; }
                 .social-progress-bar { height: 100%; width: 0%; background: #1d4ed8; transition: width 0.2s ease; }
+                .social-fanta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+                .social-fanta-card { padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+                .social-fanta-link-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 14px; border-radius: 8px; background: #eef2ff; border: 1px solid #a5b4fc; color: #312e81; font-size: 0.85rem; font-weight: 700; }
             `;
             document.head.appendChild(style);
         },
@@ -209,6 +220,13 @@
                             </h3>
                             <button type="button" id="btn-social-cancel-edit" class="social-btn social-btn-secondary" style="display:none;">
                                 <i class="fa-solid fa-xmark"></i> Annulla modifica
+                            </button>
+                        </div>
+
+                        <div id="social-fanta-link-bar" class="social-fanta-link-bar">
+                            <span id="social-fanta-link-label"></span>
+                            <button type="button" id="btn-social-unlink-fanta" class="social-btn social-btn-secondary" style="padding:6px 12px; min-height:44px; font-size:0.8rem;">
+                                <i class="fa-solid fa-link-slash"></i> Scollega
                             </button>
                         </div>
 
@@ -288,6 +306,32 @@
                         </form>
                     </div>
 
+                    <!-- Calendario Uscite Reel FantaLetteratura (Sola Lettura Live da Firestore) -->
+                    <div class="glass-panel" style="padding:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
+                            <div>
+                                <h3 style="margin:0; color:#0f172a; font-size:1.1rem; font-weight:800;">
+                                    <i class="fa-solid fa-calendar-days" style="color:#6366f1;"></i> Calendario Reel FantaLetteratura
+                                </h3>
+                                <div id="social-fanta-subtitle" style="font-size:0.82rem; color:#475569; margin-top:4px;">
+                                    Sincronizzato in sola lettura con il calendario di FantaLetteratura: clicca "Prepara Reel" per precompilare data e titolo e allegare il video .mp4.
+                                </div>
+                            </div>
+                            <span id="social-fanta-progress-badge" class="social-badge" style="background:#eef2ff; color:#312e81; border-color:#a5b4fc;">0 / 18 Reel pronti</span>
+                        </div>
+
+                        <div class="social-filter-bar" id="social-fanta-filter-bar">
+                            <button type="button" class="social-filter-btn active" data-fanta-filter="all">Tutte (18)</button>
+                            <button type="button" class="social-filter-btn" data-fanta-filter="missing">Solo mancanti</button>
+                            <button type="button" class="social-filter-btn" data-fanta-filter="seconde">Età Medievale e Moderna</button>
+                            <button type="button" class="social-filter-btn" data-fanta-filter="terze_avanzato">Età Contemporanea &amp; Internazionali</button>
+                        </div>
+
+                        <div id="social-fanta-calendar-grid" class="social-fanta-grid">
+                            <div style="padding:18px; color:#475569; font-size:0.88rem;">Caricamento uscite FantaLetteratura...</div>
+                        </div>
+                    </div>
+
                     <!-- Coda Contenuti -->
                     <div class="glass-panel" style="padding:20px;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
@@ -327,6 +371,8 @@
             const btnCancelEdit = document.getElementById('btn-social-cancel-edit');
             const btnTestMeta = document.getElementById('btn-social-test-meta');
             const filterBar = document.getElementById('social-filter-bar');
+            const fantaFilterBar = document.getElementById('social-fanta-filter-bar');
+            const btnUnlinkFanta = document.getElementById('btn-social-unlink-fanta');
 
             if (formatSel) {
                 formatSel.addEventListener('change', () => this.syncFormatControls());
@@ -363,6 +409,23 @@
                     filterBar.querySelectorAll('.social-filter-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     this.renderQueue();
+                });
+            }
+            if (fantaFilterBar) {
+                fantaFilterBar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.social-filter-btn');
+                    if (!btn) return;
+                    this.fantaFilter = btn.getAttribute('data-fanta-filter') || 'all';
+                    fantaFilterBar.querySelectorAll('.social-filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    this.renderFantaCalendar();
+                });
+            }
+            if (btnUnlinkFanta) {
+                btnUnlinkFanta.addEventListener('click', () => {
+                    this.linkedFantaReleaseId = null;
+                    this.linkedFantaReleaseDate = null;
+                    this.updateFantaLinkBar();
                 });
             }
         },
@@ -448,6 +511,7 @@
                     this.posts = posts || [];
                     this.updateStats();
                     this.renderQueue();
+                    this.renderFantaCalendar();
                 },
                 err => {
                     const list = document.getElementById('social-queue-list');
@@ -569,6 +633,8 @@
                     media: finalMedia,
                     scheduledAt: scheduledAtIso,
                     cleanupStorageAfterPublish: cleanup,
+                    fantaReleaseId: this.linkedFantaReleaseId || null,
+                    fantaReleaseDate: this.linkedFantaReleaseDate || null,
                     status: targetStatus,
                     lastError: null
                 };
@@ -602,6 +668,8 @@
 
             this.editingPostId = post.id;
             this.editingExistingMedia = Array.isArray(post.media) ? post.media.slice() : [];
+            this.linkedFantaReleaseId = post.fantaReleaseId || null;
+            this.linkedFantaReleaseDate = post.fantaReleaseDate || null;
             this.selectedFiles = [];
 
             const fileInput = document.getElementById('social-input-files');
@@ -625,6 +693,7 @@
             this.syncFormatControls();
             this.updateCaptionCounter();
             this.renderMediaPreview();
+            this.updateFantaLinkBar();
 
             const root = document.getElementById('social-dashboard-root');
             if (root) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -633,6 +702,8 @@
         resetForm: function () {
             this.editingPostId = null;
             this.editingExistingMedia = [];
+            this.linkedFantaReleaseId = null;
+            this.linkedFantaReleaseDate = null;
             this.selectedFiles = [];
             this.clearObjectUrls();
 
@@ -655,6 +726,201 @@
             this.syncFormatControls();
             this.updateCaptionCounter();
             this.renderMediaPreview();
+            this.updateFantaLinkBar();
+        },
+
+        subscribeFantaCalendar: function () {
+            if (!window.SocialService || !window.SocialService.listenToFantaCalendar) return;
+            if (this._unsubscribeFanta) {
+                try { this._unsubscribeFanta(); } catch (e) {}
+            }
+            this._unsubscribeFanta = window.SocialService.listenToFantaCalendar((releases, isLive) => {
+                this.fantaReleases = releases || [];
+                this.fantaCalendarLive = !!isLive;
+                this.renderFantaCalendar();
+            });
+        },
+
+        formatItalianDateOnly: function (ymd) {
+            if (!ymd || String(ymd).length < 10) return ymd || 'n/d';
+            const parts = String(ymd).slice(0, 10).split('-');
+            if (parts.length !== 3) return ymd;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        },
+
+        updateFantaLinkBar: function () {
+            const bar = document.getElementById('social-fanta-link-bar');
+            const label = document.getElementById('social-fanta-link-label');
+            if (!bar || !label) return;
+            if (this.linkedFantaReleaseId) {
+                const rel = this.fantaReleases.find(r => r.id === this.linkedFantaReleaseId);
+                const desc = rel ? `${rel.groupTitle || rel.title} (${this.formatItalianDateOnly(rel.effectiveDate)})` : this.linkedFantaReleaseId;
+                label.innerHTML = `<i class="fa-solid fa-link"></i> Collegato all'uscita FantaLetteratura: ${this.escapeHtml(desc)}`;
+                bar.style.display = 'flex';
+            } else {
+                bar.style.display = 'none';
+                label.textContent = '';
+            }
+        },
+
+        prepareFantaReel: function (releaseId) {
+            const rel = this.fantaReleases.find(r => r.id === releaseId);
+            if (!rel) return;
+
+            const existingPost = this.posts.find(p => p.fantaReleaseId === releaseId);
+            if (existingPost && existingPost.status !== 'published') {
+                this.startEdit(existingPost.id);
+                return;
+            }
+
+            this.resetForm();
+            this.linkedFantaReleaseId = rel.id;
+            this.linkedFantaReleaseDate = rel.effectiveDate || rel.date || null;
+
+            const campShort = rel.mode === 'seconde' ? 'Età Medievale e Moderna' : 'Età Contemporanea & Internazionali';
+            const titleEl = document.getElementById('social-input-title');
+            const formatEl = document.getElementById('social-input-format');
+            const schedEl = document.getElementById('social-input-schedule');
+
+            if (titleEl) titleEl.value = `Reel FantaLetteratura (${campShort}) — ${rel.groupTitle || rel.id}`.slice(0, 100);
+            if (formatEl) formatEl.value = 'reel';
+            if (schedEl && rel.effectiveDate) schedEl.value = `${rel.effectiveDate}T09:00`;
+
+            document.getElementById('social-chk-ig').checked = true;
+            document.getElementById('social-chk-fb').checked = true;
+            document.getElementById('social-chk-cleanup').checked = true;
+
+            this.syncFormatControls();
+            this.updateFantaLinkBar();
+            this.showToast(`Modulo precompilato per ${rel.groupTitle || rel.id}: carica il video .mp4 e la descrizione.`);
+
+            const formEl = document.getElementById('social-post-form');
+            if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+
+        realignFantaPostDate: async function (postId, newYmd) {
+            const post = this.posts.find(p => p.id === postId);
+            if (!post || !newYmd) return;
+            const currentLocal = this.toLocalDateTimeInputValue(post.scheduledAt);
+            const timePart = (currentLocal && currentLocal.includes('T')) ? currentLocal.split('T')[1] : '09:00';
+            const updatedIso = new Date(`${newYmd}T${timePart}`).toISOString();
+            try {
+                await window.SocialService.updatePost(postId, {
+                    scheduledAt: updatedIso,
+                    fantaReleaseDate: newYmd
+                });
+                this.showToast(`Data del Reel riallineata al ${this.formatItalianDateOnly(newYmd)}.`);
+            } catch (err) {
+                this.showToast(`Errore riallineamento data: ${err && err.message ? err.message : String(err)}`, true);
+            }
+        },
+
+        renderFantaCalendar: function () {
+            const grid = document.getElementById('social-fanta-calendar-grid');
+            const badge = document.getElementById('social-fanta-progress-badge');
+            const subtitle = document.getElementById('social-fanta-subtitle');
+            if (!grid) return;
+
+            const all = this.fantaReleases || [];
+            const linkedMap = {};
+            this.posts.forEach(p => {
+                if (p.fantaReleaseId) linkedMap[p.fantaReleaseId] = p;
+            });
+
+            const readyCount = all.filter(r => !!linkedMap[r.id]).length;
+            if (badge) {
+                badge.textContent = `${readyCount} / ${all.length} Reel pronti`;
+            }
+            if (subtitle) {
+                subtitle.textContent = this.fantaCalendarLive
+                    ? 'Sincronizzato live con fanta_calendar/releases_config: le date riflettono anche eventuali spostamenti fatti su FantaLetteratura.'
+                    : 'Elenco 18 uscite FantaLetteratura: clicca "Prepara Reel" per precompilare data e titolo e allegare il file .mp4.';
+            }
+
+            const filtered = all.filter(rel => {
+                if (this.fantaFilter === 'missing') return !linkedMap[rel.id];
+                if (this.fantaFilter === 'seconde') return rel.mode === 'seconde';
+                if (this.fantaFilter === 'terze_avanzato') return rel.mode === 'terze_avanzato';
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div style="padding:18px; color:#475569; font-size:0.88rem; grid-column:1/-1; text-align:center;">Nessuna uscita in questo filtro.</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(rel => {
+                const post = linkedMap[rel.id] || null;
+                const isModerna = rel.mode === 'seconde';
+                const campBg = isModerna ? '#e0f2fe' : '#f3e8ff';
+                const campColor = isModerna ? '#075985' : '#6b21a8';
+                const campLabel = isModerna ? 'Età Medievale e Moderna' : 'Età Contemporanea & Internazionali';
+
+                const postDateYmd = post && post.scheduledAt ? this.toLocalDateTimeInputValue(post.scheduledAt).slice(0, 10) : '';
+                const dateDrifted = !!(post && post.status !== 'published' && rel.effectiveDate && postDateYmd && postDateYmd !== rel.effectiveDate);
+
+                let statusHtml = '<span class="social-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;"><i class="fa-regular fa-clock"></i> Reel mancante</span>';
+                if (post) {
+                    const st = STATUS_META[post.status] || STATUS_META.draft;
+                    statusHtml = `<span class="social-badge" style="background:${st.bg}; color:${st.color}; border-color:${st.border};"><i class="fa-solid ${st.icon}"></i> ${st.label}</span>`;
+                }
+
+                const driftHtml = dateDrifted
+                    ? `<div style="padding:8px 10px; border-radius:6px; background:#fff7ed; border:1px solid #fdba74; color:#9a3412; font-size:0.78rem; font-weight:700;">
+                            <i class="fa-solid fa-calendar-xmark"></i> Data spostata su FantaLetteratura al ${this.escapeHtml(this.formatItalianDateOnly(rel.effectiveDate))} (Reel al ${this.escapeHtml(this.formatItalianDateOnly(postDateYmd))})
+                       </div>`
+                    : '';
+
+                let actionsHtml = '';
+                if (!post) {
+                    actionsHtml = `
+                        <button type="button" class="social-btn social-btn-primary" style="width:100%;" onclick="window.SocialUI.prepareFantaReel('${this.escapeHtml(rel.id)}')">
+                            <i class="fa-solid fa-film"></i> Prepara Reel
+                        </button>
+                    `;
+                } else if (post.status === 'published') {
+                    actionsHtml = `
+                        <div style="font-size:0.8rem; color:#065f46; font-weight:700;">
+                            <i class="fa-solid fa-circle-check"></i> Già pubblicato
+                        </div>
+                    `;
+                } else {
+                    actionsHtml = `
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="social-btn social-btn-secondary" style="flex:1;" onclick="window.SocialUI.startEdit('${this.escapeHtml(post.id)}')">
+                                <i class="fa-solid fa-pen"></i> Modifica Reel
+                            </button>
+                            ${dateDrifted ? `
+                                <button type="button" class="social-btn social-btn-primary" style="flex:1;" onclick="window.SocialUI.realignFantaPostDate('${this.escapeHtml(post.id)}', '${this.escapeHtml(rel.effectiveDate)}')">
+                                    <i class="fa-solid fa-arrows-rotate"></i> Riallinea data
+                                </button>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="social-fanta-card">
+                        <div>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+                                <span style="font-weight:800; color:#0f172a; font-size:0.9rem;">
+                                    <i class="fa-regular fa-calendar"></i> ${this.escapeHtml(this.formatItalianDateOnly(rel.effectiveDate))}
+                                </span>
+                                ${statusHtml}
+                            </div>
+                            <div style="margin-bottom:6px;">
+                                <span class="social-badge" style="background:${campBg}; color:${campColor};">${campLabel}</span>
+                            </div>
+                            <div style="font-weight:700; color:#0f172a; font-size:0.88rem; line-height:1.35;">
+                                ${this.escapeHtml(rel.groupTitle || rel.title || rel.id)}
+                            </div>
+                            ${rel.isBlocked ? '<div style="margin-top:6px; font-size:0.76rem; color:#991b1b; font-weight:700;"><i class="fa-solid fa-lock"></i> Uscita bloccata su FantaLetteratura</div>' : ''}
+                            ${driftHtml}
+                        </div>
+                        <div>${actionsHtml}</div>
+                    </div>
+                `;
+            }).join('');
         },
 
         handleDelete: async function (postId) {

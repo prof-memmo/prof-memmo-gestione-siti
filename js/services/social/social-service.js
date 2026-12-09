@@ -6,6 +6,28 @@
     const COLLECTION_NAME = 'hub_social_posts';
     const STORAGE_PREFIX = 'social-media';
 
+    // Fallback sola lettura delle 18 uscite base (i dati/override live di Firestore fanta_calendar/releases_config hanno sempre priorità)
+    const FANTA_FALLBACK_RELEASES = [
+        { id: 'rel_1', date: '2027-01-19', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 1, groupTitle: 'Gruppo 1: Le Origini' },
+        { id: 'rel_2', date: '2027-01-26', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 1, groupTitle: 'Gruppo 1: Neoclassicismo e Primo Romanticismo / Settecento e Alba Ottocento' },
+        { id: 'rel_3', date: '2027-02-02', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 2, groupTitle: 'Gruppo 2: La Poesia del Duecento' },
+        { id: 'rel_4', date: '2027-02-09', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 2, groupTitle: 'Gruppo 2: Ottocento Risorgimentale / Romanticismo e Realismo' },
+        { id: 'rel_5', date: '2027-02-16', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 3, groupTitle: 'Gruppo 3: Il Dolce Stil Novo e le Origini Toscane' },
+        { id: 'rel_6', date: '2027-02-23', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 3, groupTitle: 'Gruppo 3: Verismo e Decadentismo / Metà Ottocento' },
+        { id: 'rel_7', date: '2027-03-02', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 4, groupTitle: 'Gruppo 4: Il Trecento Letterario' },
+        { id: 'rel_8', date: '2027-03-09', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 4, groupTitle: 'Gruppo 4: Primo Novecento e Avanguardie / Fine Ottocento' },
+        { id: 'rel_9', date: '2027-03-16', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 5, groupTitle: "Gruppo 5: L'Umanesimo e il Primo Rinascimento" },
+        { id: 'rel_10', date: '2027-03-23', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 5, groupTitle: 'Gruppo 5: La Grande Poesia del Novecento / Modernismo' },
+        { id: 'rel_11', date: '2027-04-06', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 6, groupTitle: 'Gruppo 6: Il Pieno Rinascimento' },
+        { id: 'rel_12', date: '2027-04-13', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 6, groupTitle: "Gruppo 6: La Prosa tra le Due Guerre / Anni '80 Ottocento" },
+        { id: 'rel_13', date: '2027-04-20', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 7, groupTitle: 'Gruppo 7: La Controriforma e la Scienza' },
+        { id: 'rel_14', date: '2027-04-27', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 7, groupTitle: 'Gruppo 7: Il Secondo Dopoguerra / Generazione Primo Novecento' },
+        { id: 'rel_15', date: '2027-05-04', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 8, groupTitle: "Gruppo 8: L'Illuminismo e la Poesia" },
+        { id: 'rel_16', date: '2027-05-11', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 8, groupTitle: 'Gruppo 8: Il Neorealismo e Calvino / Anni Dieci e Venti' },
+        { id: 'rel_17', date: '2027-05-18', title: 'Reel Fantaletteratura Campionato Età Medievale e Moderna', mode: 'seconde', groupNumber: 9, groupTitle: "Gruppo 9: L'Illuminismo Civile" },
+        { id: 'rel_18', date: '2027-05-25', title: 'Reel Fantaletteratura Campionato Età Contemporanea & Internazionali', mode: 'terze_avanzato', groupNumber: 9, groupTitle: 'Gruppo 9: Verso il Tardo Novecento / Dal Secondo Novecento a Oggi' }
+    ];
+
     function sanitizePayload(obj) {
         const clean = {};
         Object.keys(obj || {}).forEach(key => {
@@ -180,6 +202,8 @@
                 scheduledAt: scheduledIso,
                 scheduledAtMs: Number.isFinite(scheduledMs) ? scheduledMs : null,
                 cleanupStorageAfterPublish: postData.cleanupStorageAfterPublish !== false,
+                fantaReleaseId: postData.fantaReleaseId || null,
+                fantaReleaseDate: postData.fantaReleaseDate || null,
                 status: postData.status || (scheduledIso ? 'scheduled' : 'draft'),
                 publishResult: null,
                 processingState: null,
@@ -227,6 +251,44 @@
             }
             await db.collection(COLLECTION_NAME).doc(postId).delete();
             return true;
+        },
+
+        /**
+         * Legge in tempo reale il calendario delle uscite FantaLetteratura da Firestore (fanta_calendar/releases_config)
+         * senza modificare in alcun modo i dati del gioco.
+         */
+        listenToFantaCalendar: function (callback) {
+            const db = this.getDb();
+            const mapReleases = (rawReleases, overrides) => {
+                const base = (Array.isArray(rawReleases) && rawReleases.length > 0) ? rawReleases : FANTA_FALLBACK_RELEASES;
+                const ovMap = overrides || {};
+                return base.map(rel => {
+                    const ov = ovMap[rel.id] || {};
+                    const effectiveDate = ov.date || rel.date || '';
+                    return Object.assign({}, rel, {
+                        effectiveDate: effectiveDate,
+                        isBlocked: ov.blocked === true,
+                        isForced: ov.forced === true
+                    });
+                }).sort((a, b) => String(a.effectiveDate || '').localeCompare(String(b.effectiveDate || '')));
+            };
+
+            if (!db) {
+                if (typeof callback === 'function') callback(mapReleases(FANTA_FALLBACK_RELEASES, {}), false);
+                return null;
+            }
+
+            return db.collection('fanta_calendar').doc('releases_config').onSnapshot(
+                doc => {
+                    const data = (doc && doc.exists) ? (doc.data() || {}) : {};
+                    const list = mapReleases(data.releases, data.overrides);
+                    if (typeof callback === 'function') callback(list, !!(doc && doc.exists));
+                },
+                err => {
+                    console.warn('[SocialService] Avviso lettura fanta_calendar/releases_config:', err);
+                    if (typeof callback === 'function') callback(mapReleases(FANTA_FALLBACK_RELEASES, {}), false);
+                }
+            );
         },
 
         /**
