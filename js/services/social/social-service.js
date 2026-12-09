@@ -1,0 +1,259 @@
+// --- Social Service (Instagram & Facebook) ---
+// Modulo isolato per la gestione della coda social su Firestore (hub_social_posts),
+// upload/pulizia media su Firebase Storage (social-media/) e chiamate alle Cloud Functions Meta.
+
+(function () {
+    const COLLECTION_NAME = 'hub_social_posts';
+    const STORAGE_PREFIX = 'social-media';
+
+    function sanitizePayload(obj) {
+        const clean = {};
+        Object.keys(obj || {}).forEach(key => {
+            const val = obj[key];
+            if (val !== undefined) {
+                clean[key] = val;
+            }
+        });
+        return clean;
+    }
+
+    function sanitizeFilename(name) {
+        const base = String(name || 'media').trim();
+        return base
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-zA-Z0-9._-]/g, '_')
+            .replace(/_+/g, '_')
+            .slice(0, 90);
+    }
+
+    function detectMediaKind(file) {
+        const type = String((file && file.type) || '').toLowerCase();
+        const name = String((file && file.name) || '').toLowerCase();
+        if (type.startsWith('video/') || name.endsWith('.mp4') || name.endsWith('.mov')) {
+            return 'video';
+        }
+        return 'image';
+    }
+
+    const SocialService = {
+        COLLECTION_NAME: COLLECTION_NAME,
+        STORAGE_PREFIX: STORAGE_PREFIX,
+
+        getDb: function () {
+            return (window.fbDb && window.fbDb.hub) || window.db || null;
+        },
+
+        getCurrentUid: function () {
+            const auth = window.fbAuth || window.auth || (window.firebase && window.firebase.auth ? window.firebase.auth() : null);
+            return (auth && auth.currentUser && auth.currentUser.uid) ? auth.currentUser.uid : null;
+        },
+
+        /**
+         * Ascolta in tempo reale la coda dei contenuti social (ordinamento client-side senza indici compositi)
+         */
+        listenToPosts: function (callback, onError) {
+            const db = this.getDb();
+            if (!db) {
+                if (typeof onError === 'function') onError(new Error('Database Firestore Hub non inizializzato.'));
+                return null;
+            }
+
+            return db.collection(COLLECTION_NAME).onSnapshot(
+                snapshot => {
+                    const posts = [];
+                    snapshot.forEach(doc => {
+                        posts.push(Object.assign({ id: doc.id }, doc.data()));
+                    });
+                    posts.sort((a, b) => {
+                        const tA = Number(a.scheduledAtMs || 0) || (a.createdAt ? Date.parse(a.createdAt) : 0);
+                        const tB = Number(b.scheduledAtMs || 0) || (b.createdAt ? Date.parse(b.createdAt) : 0);
+                        return tB - tA;
+                    });
+                    if (typeof callback === 'function') callback(posts);
+                },
+                err => {
+                    console.error('[SocialService] Errore ascolto hub_social_posts:', err);
+                    if (typeof onError === 'function') onError(err);
+                }
+            );
+        },
+
+        /**
+         * Carica uno o più file media su Firebase Storage nella cartella dedicata social-media/
+         */
+        uploadMediaFiles: async function (files, onProgress) {
+            if (!window.firebase || !window.firebase.storage) {
+                throw new Error('Firebase Storage non disponibile nell\'Hub.');
+            }
+            const fileArray = Array.from(files || []);
+            if (fileArray.length === 0) {
+                throw new Error('Nessun file selezionato.');
+            }
+
+            const storageRef = window.firebase.storage().ref();
+            const uploaded = [];
+
+            for (let i = 0; i < fileArray.length; i++) {
+                const file = fileArray[i];
+                const mediaKind = detectMediaKind(file);
+                const safeName = sanitizeFilename(file.name);
+                const storagePath = `${STORAGE_PREFIX}/${Date.now()}_${i}_${safeName}`;
+                const fileRef = storageRef.child(storagePath);
+
+                const metadata = {
+                    contentType: file.type || (mediaKind === 'video' ? 'video/mp4' : 'image/jpeg')
+                };
+
+                await new Promise((resolve, reject) => {
+                    const uploadTask = fileRef.put(file, metadata);
+                    uploadTask.on(
+                        'state_changed',
+                        snap => {
+                            if (typeof onProgress === 'function' && snap.totalBytes > 0) {
+                                const filePct = Math.round((snap.bytesTransferred / snap.totalBytes) * 100);
+                                onProgress({
+                                    index: i,
+                                    total: fileArray.length,
+                                    fileName: file.name,
+                                    percent: filePct
+                                });
+                            }
+                        },
+                        err => reject(err),
+                        () => resolve()
+                    );
+                });
+
+                const url = await fileRef.getDownloadURL();
+                uploaded.push({
+                    url: url,
+                    storagePath: storagePath,
+                    name: file.name || safeName,
+                    contentType: metadata.contentType,
+                    size: Number(file.size || 0),
+                    mediaKind: mediaKind
+                });
+            }
+
+            return uploaded;
+        },
+
+        /**
+         * Elimina da Firebase Storage i file associati a un post (best-effort)
+         */
+        deleteMediaFiles: async function (mediaList) {
+            if (!window.firebase || !window.firebase.storage) return;
+            const list = Array.isArray(mediaList) ? mediaList : [];
+            const storageRef = window.firebase.storage().ref();
+
+            for (let i = 0; i < list.length; i++) {
+                const item = list[i];
+                if (!item || !item.storagePath) continue;
+                try {
+                    await storageRef.child(item.storagePath).delete();
+                } catch (err) {
+                    if (!err || err.code !== 'storage/object-not-found') {
+                        console.warn('[SocialService] Avviso pulizia Storage:', item.storagePath, err);
+                    }
+                }
+            }
+        },
+
+        /**
+         * Crea un nuovo elemento nella coda social su Firestore
+         */
+        createPost: async function (postData) {
+            const db = this.getDb();
+            if (!db) throw new Error('Database Firestore Hub non inizializzato.');
+
+            const nowIso = new Date().toISOString();
+            const scheduledIso = postData.scheduledAt || null;
+            const scheduledMs = scheduledIso ? Date.parse(scheduledIso) : null;
+
+            const payload = sanitizePayload({
+                title: String(postData.title || '').trim(),
+                format: postData.format || 'post',
+                platforms: Array.isArray(postData.platforms) ? postData.platforms : ['instagram', 'facebook'],
+                caption: String(postData.caption || ''),
+                media: Array.isArray(postData.media) ? postData.media : [],
+                scheduledAt: scheduledIso,
+                scheduledAtMs: Number.isFinite(scheduledMs) ? scheduledMs : null,
+                cleanupStorageAfterPublish: postData.cleanupStorageAfterPublish !== false,
+                status: postData.status || (scheduledIso ? 'scheduled' : 'draft'),
+                publishResult: null,
+                processingState: null,
+                lastError: null,
+                uid: this.getCurrentUid(),
+                createdAt: nowIso,
+                updatedAt: nowIso
+            });
+
+            const docRef = await db.collection(COLLECTION_NAME).add(payload);
+            return Object.assign({ id: docRef.id }, payload);
+        },
+
+        /**
+         * Aggiorna un post esistente preservando i campi non toccati (Art. 10.4)
+         */
+        updatePost: async function (postId, patchData) {
+            const db = this.getDb();
+            if (!db) throw new Error('Database Firestore Hub non inizializzato.');
+            if (!postId) throw new Error('ID post mancante.');
+
+            const patch = sanitizePayload(patchData);
+            if ('scheduledAt' in patch) {
+                const ms = patch.scheduledAt ? Date.parse(patch.scheduledAt) : null;
+                patch.scheduledAtMs = Number.isFinite(ms) ? ms : null;
+            }
+            patch.updatedAt = new Date().toISOString();
+            const uid = this.getCurrentUid();
+            if (uid) patch.uid = uid;
+
+            await db.collection(COLLECTION_NAME).doc(postId).set(patch, { merge: true });
+            return true;
+        },
+
+        /**
+         * Elimina il post da Firestore e (opzionalmente) i suoi media da Storage
+         */
+        deletePost: async function (postId, mediaList) {
+            const db = this.getDb();
+            if (!db) throw new Error('Database Firestore Hub non inizializzato.');
+            if (!postId) throw new Error('ID post mancante.');
+
+            if (Array.isArray(mediaList) && mediaList.length > 0) {
+                await this.deleteMediaFiles(mediaList);
+            }
+            await db.collection(COLLECTION_NAME).doc(postId).delete();
+            return true;
+        },
+
+        /**
+         * Verifica connessione Meta (Cloud Function riservata al Super Admin)
+         */
+        testMetaConnection: async function () {
+            if (!window.firebase || !window.firebase.functions) {
+                throw new Error('Firebase Functions SDK non caricato.');
+            }
+            const fn = window.firebase.functions().httpsCallable('testMetaSocialConnection');
+            const res = await fn({});
+            return (res && res.data) ? res.data : { ok: false };
+        },
+
+        /**
+         * Pubblica immediatamente un post dalla coda tramite Cloud Function dedicata
+         */
+        publishPostNow: async function (postId) {
+            if (!window.firebase || !window.firebase.functions) {
+                throw new Error('Firebase Functions SDK non caricato.');
+            }
+            if (!postId) throw new Error('ID post mancante.');
+            const fn = window.firebase.functions().httpsCallable('publishSocialPostNow');
+            const res = await fn({ postId: postId });
+            return (res && res.data) ? res.data : { ok: false };
+        }
+    };
+
+    window.SocialService = SocialService;
+})();

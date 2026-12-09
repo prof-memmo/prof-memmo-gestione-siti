@@ -622,5 +622,12 @@ service cloud.firestore {
       );
     }
 
+    // ==============================================================
+    // CODA PUBBLICAZIONE SOCIAL (Instagram & Facebook — Solo Super Admin)
+    // ==============================================================
+    match /hub_social_posts/{postId} {
+      allow read, write: if isAdmin();
+    }
+
   }
 }

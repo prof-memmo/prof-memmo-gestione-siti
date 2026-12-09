@@ -1,0 +1,872 @@
+// js/dashboard/social-ui.js
+// Interfaccia utente dedicata "Social (IG & FB)" nell'Hub Admin Prof. Memmo.
+// Puramente additiva, stile coerente con l'Hub, WCAG AA ad alto contrasto.
+
+(function () {
+    'use strict';
+
+    const FORMAT_META = {
+        post: {
+            label: 'Post (Foto)',
+            icon: 'fa-image',
+            accept: 'image/jpeg,image/png,image/webp',
+            multiple: false,
+            hint: 'Carica 1 immagine (JPG, PNG o WEBP). Pubblicabile su Instagram e Facebook con didascalia.'
+        },
+        carousel: {
+            label: 'Carosello',
+            icon: 'fa-images',
+            accept: 'image/jpeg,image/png,image/webp,video/mp4,video/quicktime',
+            multiple: true,
+            hint: 'Seleziona da 2 a 10 file (foto o video .mp4). Su Instagram e Facebook viene pubblicato come carosello/album.'
+        },
+        reel: {
+            label: 'Reel (Video .mp4)',
+            icon: 'fa-film',
+            accept: 'video/mp4,video/quicktime',
+            multiple: false,
+            hint: 'Carica 1 video verticale 9:16 (.mp4 H.264 + audio AAC) con la musica già montata dentro il file.'
+        },
+        story: {
+            label: 'Storia (IG / FB)',
+            icon: 'fa-clock-rotate-left',
+            accept: 'video/mp4,video/quicktime,image/jpeg,image/png,image/webp',
+            multiple: false,
+            hint: 'Carica 1 video .mp4 9:16 (con musica già inclusa) o 1 immagine 9:16. Le Storie via API non pubblicano didascalia né sticker interattivi.'
+        }
+    };
+
+    const STATUS_META = {
+        scheduled: { label: 'Programmato', bg: '#dbeafe', color: '#1e40af', border: '#93c5fd', icon: 'fa-calendar-check' },
+        draft: { label: 'Bozza', bg: '#f1f5f9', color: '#334155', border: '#cbd5e1', icon: 'fa-pen-to-square' },
+        processing: { label: 'In elaborazione Meta', bg: '#fef3c7', color: '#92400e', border: '#fcd34d', icon: 'fa-spinner fa-spin' },
+        published: { label: 'Pubblicato', bg: '#d1fae5', color: '#065f46', border: '#6ee7b7', icon: 'fa-circle-check' },
+        failed: { label: 'Errore', bg: '#fee2e2', color: '#991b1b', border: '#fca5a5', icon: 'fa-triangle-exclamation' }
+    };
+
+    const SocialUI = {
+        posts: [],
+        filterStatus: 'all',
+        editingPostId: null,
+        editingExistingMedia: [],
+        selectedFiles: [],
+        objectUrls: [],
+        isSaving: false,
+        _hasInitialized: false,
+        _unsubscribe: null,
+
+        init: function () {
+            const root = document.getElementById('social-dashboard-root');
+            if (!root) return;
+
+            if (!this._hasInitialized) {
+                this._hasInitialized = true;
+                this.injectScopedStyles();
+                this.renderShell();
+                this.bindFormEvents();
+                this.subscribePosts();
+            } else {
+                this.renderQueue();
+            }
+        },
+
+        escapeHtml: function (str) {
+            return String(str == null ? '' : str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        },
+
+        formatDateTime: function (iso) {
+            if (!iso) return 'Non programmata';
+            try {
+                const d = new Date(iso);
+                if (isNaN(d.getTime())) return String(iso);
+                return `${d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' })} alle ${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
+            } catch (e) {
+                return String(iso);
+            }
+        },
+
+        toLocalDateTimeInputValue: function (iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return '';
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        },
+
+        showToast: function (message, isError) {
+            let toast = document.getElementById('social-hub-toast');
+            if (!toast) {
+                toast = document.createElement('div');
+                toast.id = 'social-hub-toast';
+                toast.style.cssText = 'position:fixed; bottom:84px; right:24px; background:#0f172a; color:#f8fafc; padding:12px 18px; border-radius:10px; font-size:0.86rem; font-weight:600; box-shadow:0 10px 25px rgba(15,23,42,0.28); z-index:10050; display:none; align-items:center; gap:8px; border:1px solid #334155; max-width:90vw;';
+                document.body.appendChild(toast);
+            }
+            const icon = isError ? 'fa-circle-exclamation' : 'fa-check-circle';
+            const color = isError ? '#f87171' : '#34d399';
+            toast.innerHTML = `<i class="fa-solid ${icon}" style="color:${color};"></i> <span>${this.escapeHtml(message)}</span>`;
+            toast.style.display = 'flex';
+            clearTimeout(this._toastTimer);
+            this._toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        },
+
+        injectScopedStyles: function () {
+            if (document.getElementById('social-ui-scoped-styles')) return;
+            const style = document.createElement('style');
+            style.id = 'social-ui-scoped-styles';
+            style.textContent = `
+                #social-dashboard-root { box-sizing: border-box; width: 100%; max-width: 100%; overflow-x: hidden; padding-bottom: 48px; }
+                #social-dashboard-root *, #social-dashboard-root *::before, #social-dashboard-root *::after { box-sizing: border-box; }
+                .social-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
+                .social-layout-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+                .social-form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+                .social-field label { display: block; font-size: 0.85rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+                .social-input, .social-select, .social-textarea { width: 100%; padding: 10px 12px; border: 1px solid #94a3b8; border-radius: 8px; font-size: 0.92rem; color: #0f172a; background: #ffffff; font-family: inherit; min-height: 44px; }
+                .social-textarea { min-height: 110px; resize: vertical; line-height: 1.45; }
+                .social-input:focus-visible, .social-select:focus-visible, .social-textarea:focus-visible, .social-btn:focus-visible, .social-filter-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+                .social-check-group { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+                .social-check-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 8px; border: 1px solid #94a3b8; background: #f8fafc; color: #0f172a; font-weight: 700; font-size: 0.88rem; cursor: pointer; min-height: 44px; user-select: none; }
+                .social-check-pill input { width: 18px; height: 18px; accent-color: #1d4ed8; cursor: pointer; }
+                .social-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; cursor: pointer; border: 1px solid transparent; min-height: 44px; transition: background 0.15s ease, transform 0.1s ease; }
+                .social-btn:active:not(:disabled) { transform: scale(0.98); }
+                .social-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+                .social-btn-primary { background: #1d4ed8; color: #ffffff; }
+                .social-btn-primary:hover:not(:disabled) { background: #1e40af; }
+                .social-btn-success { background: #047857; color: #ffffff; }
+                .social-btn-success:hover:not(:disabled) { background: #065f46; }
+                .social-btn-secondary { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+                .social-btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+                .social-btn-danger { background: #b91c1c; color: #ffffff; }
+                .social-btn-danger:hover:not(:disabled) { background: #991b1b; }
+                .social-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+                .social-filter-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid #94a3b8; background: #ffffff; color: #1e293b; font-weight: 700; font-size: 0.82rem; cursor: pointer; min-height: 40px; }
+                .social-filter-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+                .social-preview-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+                .social-media-thumb { width: 84px; height: 84px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; background: #0f172a; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+                .social-media-thumb img, .social-media-thumb video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; display: block; }
+                .social-media-badge { position: absolute; bottom: 4px; right: 4px; background: rgba(15,23,42,0.88); color: #ffffff; font-size: 0.68rem; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+                .social-queue-card { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; padding: 16px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; margin-bottom: 12px; }
+                .social-queue-main { display: flex; gap: 14px; align-items: flex-start; flex: 1 1 320px; min-width: 0; }
+                .social-queue-body { flex: 1 1 auto; min-width: 0; }
+                .social-queue-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+                .social-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; border: 1px solid transparent; }
+                .social-progress-wrap { margin-top: 10px; background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; display: none; }
+                .social-progress-bar { height: 100%; width: 0%; background: #1d4ed8; transition: width 0.2s ease; }
+            `;
+            document.head.appendChild(style);
+        },
+
+        renderShell: function () {
+            const root = document.getElementById('social-dashboard-root');
+            if (!root) return;
+
+            root.innerHTML = `
+                <div class="hub-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <h2 style="margin:0;"><i class="fa-solid fa-share-nodes" style="color:#db2777;"></i> Social (Instagram &amp; Facebook)</h2>
+                    <button type="button" id="btn-social-test-meta" class="social-btn social-btn-secondary">
+                        <i class="fa-solid fa-plug-circle-check"></i> Verifica connessione Meta
+                    </button>
+                </div>
+
+                <div id="social-meta-status-banner" class="glass-panel" style="padding:14px 18px; margin-bottom:18px; display:none; border-left:4px solid #1d4ed8;"></div>
+
+                <!-- KPI Summary Cards -->
+                <div class="social-kpi-grid">
+                    <div class="glass-panel" style="padding:16px; border-left:4px solid #1d4ed8;">
+                        <div style="font-size:0.78rem; font-weight:700; color:#1e40af; text-transform:uppercase;">Programmati</div>
+                        <div id="social-stat-scheduled" style="font-size:1.8rem; font-weight:800; color:#0f172a; margin-top:4px;">0</div>
+                        <div style="font-size:0.75rem; color:#475569;">In coda automatica (senza limite 29gg)</div>
+                    </div>
+                    <div class="glass-panel" style="padding:16px; border-left:4px solid #d97706;">
+                        <div style="font-size:0.78rem; font-weight:700; color:#92400e; text-transform:uppercase;">In elaborazione / Bozze</div>
+                        <div id="social-stat-pending" style="font-size:1.8rem; font-weight:800; color:#0f172a; margin-top:4px;">0</div>
+                        <div style="font-size:0.75rem; color:#475569;">Bozze salvate o video in codifica Meta</div>
+                    </div>
+                    <div class="glass-panel" style="padding:16px; border-left:4px solid #047857;">
+                        <div style="font-size:0.78rem; font-weight:700; color:#065f46; text-transform:uppercase;">Pubblicati</div>
+                        <div id="social-stat-published" style="font-size:1.8rem; font-weight:800; color:#065f46; margin-top:4px;">0</div>
+                        <div style="font-size:0.75rem; color:#475569;">Usciti su IG / Facebook</div>
+                    </div>
+                    <div class="glass-panel" style="padding:16px; border-left:4px solid #b91c1c;">
+                        <div style="font-size:0.78rem; font-weight:700; color:#991b1b; text-transform:uppercase;">Errori</div>
+                        <div id="social-stat-failed" style="font-size:1.8rem; font-weight:800; color:#991b1b; margin-top:4px;">0</div>
+                        <div style="font-size:0.75rem; color:#475569;">Da verificare o riprovare</div>
+                    </div>
+                </div>
+
+                <div class="social-layout-grid">
+                    <!-- Form Nuovo / Modifica Contenuto -->
+                    <div class="glass-panel" style="padding:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                            <h3 id="social-form-heading" style="margin:0; color:#0f172a; font-size:1.1rem; font-weight:800;">
+                                <i class="fa-solid fa-calendar-plus" style="color:#1d4ed8;"></i> Nuovo contenuto Social
+                            </h3>
+                            <button type="button" id="btn-social-cancel-edit" class="social-btn social-btn-secondary" style="display:none;">
+                                <i class="fa-solid fa-xmark"></i> Annulla modifica
+                            </button>
+                        </div>
+
+                        <form id="social-post-form" novalidate>
+                            <div class="social-form-row">
+                                <div class="social-field">
+                                    <label for="social-input-title">Titolo interno (opzionale)</label>
+                                    <input type="text" id="social-input-title" class="social-input" maxlength="100" placeholder="Es. Reel Lancio FantaLetteratura #1">
+                                </div>
+                                <div class="social-field">
+                                    <label for="social-input-format">Formato contenuto</label>
+                                    <select id="social-input-format" class="social-select">
+                                        <option value="post">Post (Foto singola)</option>
+                                        <option value="carousel">Carosello (2–10 foto/video)</option>
+                                        <option value="reel">Reel (Video .mp4 con musica)</option>
+                                        <option value="story">Storia (Video .mp4 con musica o Foto)</option>
+                                    </select>
+                                </div>
+                                <div class="social-field">
+                                    <label for="social-input-schedule">Data e ora di pubblicazione</label>
+                                    <input type="datetime-local" id="social-input-schedule" class="social-input">
+                                </div>
+                            </div>
+
+                            <div class="social-form-row">
+                                <div class="social-field">
+                                    <label>Canali di pubblicazione</label>
+                                    <div class="social-check-group">
+                                        <label class="social-check-pill">
+                                            <input type="checkbox" id="social-chk-ig" checked>
+                                            <i class="fa-brands fa-instagram" style="color:#c026d3;"></i> Instagram
+                                        </label>
+                                        <label class="social-check-pill">
+                                            <input type="checkbox" id="social-chk-fb" checked>
+                                            <i class="fa-brands fa-facebook" style="color:#1d4ed8;"></i> Facebook (Pagina)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="social-field">
+                                    <label>Gestione spazio Firebase Storage</label>
+                                    <div class="social-check-group">
+                                        <label class="social-check-pill" style="font-weight:600;">
+                                            <input type="checkbox" id="social-chk-cleanup" checked>
+                                            Elimina il file da Storage dopo la pubblicazione confermata
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="social-field" style="margin-bottom:14px;">
+                                <label for="social-input-files">File media già pronti</label>
+                                <input type="file" id="social-input-files" class="social-input" accept="image/jpeg,image/png,image/webp" style="padding:8px;">
+                                <div id="social-format-hint" style="font-size:0.82rem; color:#334155; margin-top:6px;"></div>
+                                <div id="social-media-preview" class="social-preview-strip"></div>
+                                <div id="social-upload-progress-wrap" class="social-progress-wrap">
+                                    <div id="social-upload-progress-bar" class="social-progress-bar"></div>
+                                </div>
+                                <div id="social-upload-progress-text" style="font-size:0.8rem; color:#1e40af; font-weight:700; margin-top:4px;"></div>
+                            </div>
+
+                            <div class="social-field" id="social-caption-wrapper" style="margin-bottom:16px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                    <label for="social-input-caption" style="margin-bottom:6px;">Descrizione / Didascalia</label>
+                                    <span id="social-caption-counter" style="font-size:0.78rem; color:#475569; font-weight:600;">0 / 2200</span>
+                                </div>
+                                <textarea id="social-input-caption" class="social-textarea" maxlength="2200" placeholder="Incolla qui la descrizione e gli hashtag del post o del Reel..."></textarea>
+                            </div>
+
+                            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                                <button type="submit" id="btn-social-save-scheduled" class="social-btn social-btn-primary">
+                                    <i class="fa-solid fa-calendar-check"></i> Programma contenuto
+                                </button>
+                                <button type="button" id="btn-social-save-draft" class="social-btn social-btn-secondary">
+                                    <i class="fa-solid fa-floppy-disk"></i> Salva come Bozza
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Coda Contenuti -->
+                    <div class="glass-panel" style="padding:20px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+                            <h3 style="margin:0; color:#0f172a; font-size:1.1rem; font-weight:800;">
+                                <i class="fa-solid fa-list-check" style="color:#047857;"></i> Coda e Storico Pubblicazioni
+                            </h3>
+                            <span id="social-queue-count" style="font-size:0.82rem; font-weight:700; color:#334155;">0 contenuti</span>
+                        </div>
+
+                        <div class="social-filter-bar" id="social-filter-bar">
+                            <button type="button" class="social-filter-btn active" data-filter="all">Tutti</button>
+                            <button type="button" class="social-filter-btn" data-filter="scheduled">Programmati</button>
+                            <button type="button" class="social-filter-btn" data-filter="draft">Bozze</button>
+                            <button type="button" class="social-filter-btn" data-filter="processing">In elaborazione</button>
+                            <button type="button" class="social-filter-btn" data-filter="published">Pubblicati</button>
+                            <button type="button" class="social-filter-btn" data-filter="failed">Errori</button>
+                        </div>
+
+                        <div id="social-queue-list">
+                            <div style="padding:24px; text-align:center; color:#475569; font-size:0.9rem;">
+                                Caricamento coda social...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            this.syncFormatControls();
+        },
+
+        bindFormEvents: function () {
+            const formatSel = document.getElementById('social-input-format');
+            const fileInput = document.getElementById('social-input-files');
+            const captionEl = document.getElementById('social-input-caption');
+            const form = document.getElementById('social-post-form');
+            const btnDraft = document.getElementById('btn-social-save-draft');
+            const btnCancelEdit = document.getElementById('btn-social-cancel-edit');
+            const btnTestMeta = document.getElementById('btn-social-test-meta');
+            const filterBar = document.getElementById('social-filter-bar');
+
+            if (formatSel) {
+                formatSel.addEventListener('change', () => this.syncFormatControls());
+            }
+            if (fileInput) {
+                fileInput.addEventListener('change', (e) => {
+                    this.selectedFiles = Array.from(e.target.files || []);
+                    this.renderMediaPreview();
+                });
+            }
+            if (captionEl) {
+                captionEl.addEventListener('input', () => this.updateCaptionCounter());
+            }
+            if (form) {
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.handleSave('scheduled');
+                });
+            }
+            if (btnDraft) {
+                btnDraft.addEventListener('click', () => this.handleSave('draft'));
+            }
+            if (btnCancelEdit) {
+                btnCancelEdit.addEventListener('click', () => this.resetForm());
+            }
+            if (btnTestMeta) {
+                btnTestMeta.addEventListener('click', () => this.handleTestMetaConnection());
+            }
+            if (filterBar) {
+                filterBar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.social-filter-btn');
+                    if (!btn) return;
+                    this.filterStatus = btn.getAttribute('data-filter') || 'all';
+                    filterBar.querySelectorAll('.social-filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    this.renderQueue();
+                });
+            }
+        },
+
+        syncFormatControls: function () {
+            const formatSel = document.getElementById('social-input-format');
+            const fileInput = document.getElementById('social-input-files');
+            const hintEl = document.getElementById('social-format-hint');
+            const captionWrap = document.getElementById('social-caption-wrapper');
+            if (!formatSel || !fileInput) return;
+
+            const fmt = formatSel.value || 'post';
+            const meta = FORMAT_META[fmt] || FORMAT_META.post;
+            fileInput.setAttribute('accept', meta.accept);
+            fileInput.multiple = !!meta.multiple;
+            if (hintEl) hintEl.textContent = meta.hint;
+            if (captionWrap) {
+                captionWrap.style.opacity = fmt === 'story' ? '0.65' : '1';
+            }
+        },
+
+        updateCaptionCounter: function () {
+            const captionEl = document.getElementById('social-input-caption');
+            const counterEl = document.getElementById('social-caption-counter');
+            if (captionEl && counterEl) {
+                counterEl.textContent = `${captionEl.value.length} / 2200`;
+            }
+        },
+
+        clearObjectUrls: function () {
+            this.objectUrls.forEach(u => {
+                try { URL.revokeObjectURL(u); } catch (e) {}
+            });
+            this.objectUrls = [];
+        },
+
+        renderMediaPreview: function () {
+            const container = document.getElementById('social-media-preview');
+            if (!container) return;
+            this.clearObjectUrls();
+
+            const items = [];
+            if (this.selectedFiles.length > 0) {
+                this.selectedFiles.forEach(file => {
+                    const objUrl = URL.createObjectURL(file);
+                    this.objectUrls.push(objUrl);
+                    const isVideo = (file.type || '').startsWith('video/') || /\.mp4$|\.mov$/i.test(file.name || '');
+                    items.push({ url: objUrl, isVideo: isVideo, label: isVideo ? 'VIDEO' : 'FOTO', name: file.name });
+                });
+            } else if (this.editingExistingMedia.length > 0) {
+                this.editingExistingMedia.forEach(m => {
+                    const isVideo = m.mediaKind === 'video' || String(m.contentType || '').startsWith('video/');
+                    items.push({ url: m.url, isVideo: isVideo, label: isVideo ? 'VIDEO' : 'FOTO', name: m.name || 'media' });
+                });
+            }
+
+            if (items.length === 0) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="social-media-thumb" title="${this.escapeHtml(item.name)}">
+                    ${item.isVideo
+                        ? `<video src="${this.escapeHtml(item.url)}" muted playsinline preload="metadata"></video>`
+                        : `<img src="${this.escapeHtml(item.url)}" alt="${this.escapeHtml(item.name)}">`}
+                    <span class="social-media-badge">${item.label}</span>
+                </div>
+            `).join('');
+        },
+
+        subscribePosts: function () {
+            if (!window.SocialService) {
+                const list = document.getElementById('social-queue-list');
+                if (list) list.innerHTML = '<div style="padding:20px; color:#991b1b; font-weight:700;">SocialService non caricato.</div>';
+                return;
+            }
+            if (this._unsubscribe) {
+                try { this._unsubscribe(); } catch (e) {}
+            }
+            this._unsubscribe = window.SocialService.listenToPosts(
+                posts => {
+                    this.posts = posts || [];
+                    this.updateStats();
+                    this.renderQueue();
+                },
+                err => {
+                    const list = document.getElementById('social-queue-list');
+                    if (list) {
+                        const msg = err && err.code === 'permission-denied'
+                            ? 'Permessi Firestore non ancora deployati per la collection hub_social_posts (verranno attivati nel Blocco 4).'
+                            : `Errore caricamento coda: ${this.escapeHtml(err && err.message ? err.message : String(err))}`;
+                        list.innerHTML = `<div style="padding:18px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:8px; font-weight:600;">${msg}</div>`;
+                    }
+                }
+            );
+        },
+
+        updateStats: function () {
+            const counts = { scheduled: 0, pending: 0, published: 0, failed: 0 };
+            this.posts.forEach(p => {
+                if (p.status === 'scheduled') counts.scheduled++;
+                else if (p.status === 'draft' || p.status === 'processing') counts.pending++;
+                else if (p.status === 'published') counts.published++;
+                else if (p.status === 'failed') counts.failed++;
+            });
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = String(val); };
+            setTxt('social-stat-scheduled', counts.scheduled);
+            setTxt('social-stat-pending', counts.pending);
+            setTxt('social-stat-published', counts.published);
+            setTxt('social-stat-failed', counts.failed);
+        },
+
+        setFormBusy: function (busy, label) {
+            this.isSaving = busy;
+            const btnSched = document.getElementById('btn-social-save-scheduled');
+            const btnDraft = document.getElementById('btn-social-save-draft');
+            if (btnSched) {
+                btnSched.disabled = busy;
+                if (busy) {
+                    btnSched.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${this.escapeHtml(label || 'Salvataggio...')}`;
+                } else {
+                    btnSched.innerHTML = this.editingPostId
+                        ? '<i class="fa-solid fa-check"></i> Salva modifiche'
+                        : '<i class="fa-solid fa-calendar-check"></i> Programma contenuto';
+                }
+            }
+            if (btnDraft) btnDraft.disabled = busy;
+        },
+
+        handleSave: async function (targetStatus) {
+            if (this.isSaving) return;
+
+            const title = (document.getElementById('social-input-title').value || '').trim();
+            const format = document.getElementById('social-input-format').value || 'post';
+            const scheduleRaw = (document.getElementById('social-input-schedule').value || '').trim();
+            const useIg = !!document.getElementById('social-chk-ig').checked;
+            const useFb = !!document.getElementById('social-chk-fb').checked;
+            const cleanup = !!document.getElementById('social-chk-cleanup').checked;
+            const caption = (document.getElementById('social-input-caption').value || '').trim();
+
+            const platforms = [];
+            if (useIg) platforms.push('instagram');
+            if (useFb) platforms.push('facebook');
+
+            if (platforms.length === 0) {
+                this.showToast('Seleziona almeno un canale (Instagram o Facebook).', true);
+                return;
+            }
+
+            if (targetStatus === 'scheduled' && !scheduleRaw) {
+                this.showToast('Imposta data e ora di pubblicazione oppure usa "Salva come Bozza".', true);
+                return;
+            }
+
+            let scheduledAtIso = null;
+            if (scheduleRaw) {
+                const parsed = new Date(scheduleRaw);
+                if (isNaN(parsed.getTime())) {
+                    this.showToast('Data/ora non valida.', true);
+                    return;
+                }
+                scheduledAtIso = parsed.toISOString();
+            }
+
+            const totalMediaCount = this.selectedFiles.length > 0 ? this.selectedFiles.length : this.editingExistingMedia.length;
+            if (totalMediaCount === 0) {
+                this.showToast('Carica almeno un file media (foto o video .mp4).', true);
+                return;
+            }
+            if (format === 'carousel' && (totalMediaCount < 2 || totalMediaCount > 10)) {
+                this.showToast('Il Carosello richiede da 2 a 10 file.', true);
+                return;
+            }
+
+            const progWrap = document.getElementById('social-upload-progress-wrap');
+            const progBar = document.getElementById('social-upload-progress-bar');
+            const progText = document.getElementById('social-upload-progress-text');
+
+            this.setFormBusy(true, 'Caricamento media...');
+
+            try {
+                let finalMedia = this.editingExistingMedia.slice();
+                let oldMediaToCleanup = [];
+
+                if (this.selectedFiles.length > 0) {
+                    if (progWrap) progWrap.style.display = 'block';
+                    finalMedia = await window.SocialService.uploadMediaFiles(this.selectedFiles, info => {
+                        if (progBar) progBar.style.width = `${info.percent}%`;
+                        if (progText) progText.textContent = `Caricamento file ${info.index + 1}/${info.total}: ${info.fileName} (${info.percent}%)`;
+                    });
+                    if (this.editingPostId && this.editingExistingMedia.length > 0) {
+                        oldMediaToCleanup = this.editingExistingMedia.slice();
+                    }
+                }
+
+                this.setFormBusy(true, 'Salvataggio su Firestore...');
+
+                const payload = {
+                    title: title || (caption ? caption.slice(0, 60) : `${(FORMAT_META[format] || FORMAT_META.post).label}`),
+                    format: format,
+                    platforms: platforms,
+                    caption: caption,
+                    media: finalMedia,
+                    scheduledAt: scheduledAtIso,
+                    cleanupStorageAfterPublish: cleanup,
+                    status: targetStatus,
+                    lastError: null
+                };
+
+                if (this.editingPostId) {
+                    await window.SocialService.updatePost(this.editingPostId, payload);
+                    if (oldMediaToCleanup.length > 0) {
+                        await window.SocialService.deleteMediaFiles(oldMediaToCleanup);
+                    }
+                    this.showToast('Contenuto aggiornato con successo.');
+                } else {
+                    await window.SocialService.createPost(payload);
+                    this.showToast(targetStatus === 'scheduled' ? 'Contenuto programmato in coda!' : 'Bozza salvata!');
+                }
+
+                this.resetForm();
+            } catch (err) {
+                console.error('[SocialUI] Errore salvataggio contenuto:', err);
+                this.showToast(`Errore: ${err && err.message ? err.message : String(err)}`, true);
+            } finally {
+                if (progWrap) progWrap.style.display = 'none';
+                if (progBar) progBar.style.width = '0%';
+                if (progText) progText.textContent = '';
+                this.setFormBusy(false);
+            }
+        },
+
+        startEdit: function (postId) {
+            const post = this.posts.find(p => p.id === postId);
+            if (!post) return;
+
+            this.editingPostId = post.id;
+            this.editingExistingMedia = Array.isArray(post.media) ? post.media.slice() : [];
+            this.selectedFiles = [];
+
+            const fileInput = document.getElementById('social-input-files');
+            if (fileInput) fileInput.value = '';
+
+            document.getElementById('social-input-title').value = post.title || '';
+            document.getElementById('social-input-format').value = post.format || 'post';
+            document.getElementById('social-input-schedule').value = this.toLocalDateTimeInputValue(post.scheduledAt);
+            document.getElementById('social-chk-ig').checked = Array.isArray(post.platforms) && post.platforms.includes('instagram');
+            document.getElementById('social-chk-fb').checked = Array.isArray(post.platforms) && post.platforms.includes('facebook');
+            document.getElementById('social-chk-cleanup').checked = post.cleanupStorageAfterPublish !== false;
+            document.getElementById('social-input-caption').value = post.caption || '';
+
+            const heading = document.getElementById('social-form-heading');
+            if (heading) heading.innerHTML = '<i class="fa-solid fa-pen-to-square" style="color:#d97706;"></i> Modifica contenuto in coda';
+            const btnCancel = document.getElementById('btn-social-cancel-edit');
+            if (btnCancel) btnCancel.style.display = 'inline-flex';
+            const btnSave = document.getElementById('btn-social-save-scheduled');
+            if (btnSave) btnSave.innerHTML = '<i class="fa-solid fa-check"></i> Salva modifiche';
+
+            this.syncFormatControls();
+            this.updateCaptionCounter();
+            this.renderMediaPreview();
+
+            const root = document.getElementById('social-dashboard-root');
+            if (root) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        },
+
+        resetForm: function () {
+            this.editingPostId = null;
+            this.editingExistingMedia = [];
+            this.selectedFiles = [];
+            this.clearObjectUrls();
+
+            const form = document.getElementById('social-post-form');
+            if (form) form.reset();
+            const chkIg = document.getElementById('social-chk-ig');
+            const chkFb = document.getElementById('social-chk-fb');
+            const chkCleanup = document.getElementById('social-chk-cleanup');
+            if (chkIg) chkIg.checked = true;
+            if (chkFb) chkFb.checked = true;
+            if (chkCleanup) chkCleanup.checked = true;
+
+            const heading = document.getElementById('social-form-heading');
+            if (heading) heading.innerHTML = '<i class="fa-solid fa-calendar-plus" style="color:#1d4ed8;"></i> Nuovo contenuto Social';
+            const btnCancel = document.getElementById('btn-social-cancel-edit');
+            if (btnCancel) btnCancel.style.display = 'none';
+            const btnSave = document.getElementById('btn-social-save-scheduled');
+            if (btnSave) btnSave.innerHTML = '<i class="fa-solid fa-calendar-check"></i> Programma contenuto';
+
+            this.syncFormatControls();
+            this.updateCaptionCounter();
+            this.renderMediaPreview();
+        },
+
+        handleDelete: async function (postId) {
+            const post = this.posts.find(p => p.id === postId);
+            if (!post) return;
+            const ok = window.confirm(`Eliminare "${post.title || 'questo contenuto'}" dalla coda${post.media && post.media.length ? ' (e i relativi file su Storage)' : ''}?`);
+            if (!ok) return;
+
+            try {
+                await window.SocialService.deletePost(postId, post.media || []);
+                if (this.editingPostId === postId) this.resetForm();
+                this.showToast('Contenuto eliminato.');
+            } catch (err) {
+                console.error('[SocialUI] Errore eliminazione:', err);
+                this.showToast(`Errore eliminazione: ${err && err.message ? err.message : String(err)}`, true);
+            }
+        },
+
+        handlePublishNow: async function (postId, btnEl) {
+            const post = this.posts.find(p => p.id === postId);
+            if (!post) return;
+            const ok = window.confirm(`Pubblicare ORA "${post.title || 'questo contenuto'}" su ${(post.platforms || []).join(' + ').toUpperCase()}?`);
+            if (!ok) return;
+
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Invio...';
+            }
+
+            try {
+                const res = await window.SocialService.publishPostNow(postId);
+                if (res && res.status === 'processing') {
+                    this.showToast('Video inviato a Meta: in elaborazione, verrà finalizzato automaticamente.');
+                } else if (res && res.ok) {
+                    this.showToast('Pubblicazione completata con successo!');
+                } else {
+                    this.showToast((res && res.error) ? `Errore Meta: ${res.error}` : 'Risposta non valida dal server.', true);
+                }
+            } catch (err) {
+                console.error('[SocialUI] Errore publishPostNow:', err);
+                this.showToast(`Errore pubblicazione: ${err && err.message ? err.message : String(err)}`, true);
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Pubblica ora';
+                }
+            }
+        },
+
+        handleTestMetaConnection: async function () {
+            const btn = document.getElementById('btn-social-test-meta');
+            const banner = document.getElementById('social-meta-status-banner');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifica...';
+            }
+
+            try {
+                const res = await window.SocialService.testMetaConnection();
+                if (banner) {
+                    banner.style.display = 'block';
+                    if (res && res.ok) {
+                        banner.style.borderLeftColor = '#047857';
+                        banner.style.background = '#ecfdf5';
+                        banner.innerHTML = `
+                            <div style="color:#065f46; font-weight:800; font-size:0.92rem;">
+                                <i class="fa-solid fa-circle-check"></i> Connessione Meta attiva!
+                            </div>
+                            <div style="color:#0f172a; font-size:0.85rem; margin-top:4px;">
+                                Pagina Facebook: <strong>${this.escapeHtml(res.fbPageName || res.fbPageId || 'OK')}</strong> &nbsp;|&nbsp;
+                                Instagram: <strong>@${this.escapeHtml(res.igUsername || res.igAccountId || 'OK')}</strong>
+                            </div>
+                        `;
+                    } else {
+                        banner.style.borderLeftColor = '#b91c1c';
+                        banner.style.background = '#fef2f2';
+                        banner.innerHTML = `
+                            <div style="color:#991b1b; font-weight:800; font-size:0.92rem;">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Connessione Meta non configurata o non valida
+                            </div>
+                            <div style="color:#0f172a; font-size:0.85rem; margin-top:4px;">
+                                ${this.escapeHtml((res && res.error) || 'Verifica le credenziali Meta nelle Cloud Functions (Blocco 3 e 4).')}
+                            </div>
+                        `;
+                    }
+                }
+            } catch (err) {
+                if (banner) {
+                    banner.style.display = 'block';
+                    banner.style.borderLeftColor = '#d97706';
+                    banner.style.background = '#fffbeb';
+                    banner.innerHTML = `
+                        <div style="color:#92400e; font-weight:800; font-size:0.92rem;">
+                            <i class="fa-solid fa-circle-info"></i> Cloud Function Meta non ancora deployata
+                        </div>
+                        <div style="color:#0f172a; font-size:0.85rem; margin-top:4px;">
+                            ${this.escapeHtml(err && err.message ? err.message : String(err))}
+                        </div>
+                    `;
+                }
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fa-solid fa-plug-circle-check"></i> Verifica connessione Meta';
+                }
+            }
+        },
+
+        renderQueue: function () {
+            const listEl = document.getElementById('social-queue-list');
+            const countEl = document.getElementById('social-queue-count');
+            if (!listEl) return;
+
+            const filtered = this.posts.filter(p => {
+                if (this.filterStatus === 'all') return true;
+                return p.status === this.filterStatus;
+            });
+
+            if (countEl) {
+                countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'contenuto' : 'contenuti'}`;
+            }
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div style="padding:28px; text-align:center; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; font-size:0.92rem;">
+                        <i class="fa-solid fa-calendar-days" style="font-size:1.5rem; color:#64748b; margin-bottom:8px; display:block;"></i>
+                        Nessun contenuto in questa vista. Carica il primo Post, Carosello, Reel o Storia qui sopra.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(post => {
+                const st = STATUS_META[post.status] || STATUS_META.draft;
+                const fmt = FORMAT_META[post.format] || FORMAT_META.post;
+                const mediaArr = Array.isArray(post.media) ? post.media : [];
+                const firstMedia = mediaArr[0] || null;
+                const isVideo = firstMedia && (firstMedia.mediaKind === 'video' || String(firstMedia.contentType || '').startsWith('video/'));
+
+                const thumbHtml = firstMedia && firstMedia.url
+                    ? `<div class="social-media-thumb">
+                            ${isVideo
+                                ? `<video src="${this.escapeHtml(firstMedia.url)}" muted playsinline preload="metadata"></video>`
+                                : `<img src="${this.escapeHtml(firstMedia.url)}" alt="${this.escapeHtml(post.title || 'media')}">`}
+                            <span class="social-media-badge">${mediaArr.length > 1 ? `${mediaArr.length} FILE` : (isVideo ? 'VIDEO' : 'FOTO')}</span>
+                       </div>`
+                    : `<div class="social-media-thumb" style="background:#e2e8f0; color:#475569;">
+                            <i class="fa-solid ${fmt.icon}" style="font-size:1.4rem;"></i>
+                       </div>`;
+
+                const platformsHtml = (Array.isArray(post.platforms) ? post.platforms : []).map(pl => {
+                    if (pl === 'instagram') {
+                        return '<span class="social-badge" style="background:#fae8ff; color:#86198f; border-color:#e879f9;"><i class="fa-brands fa-instagram"></i> IG</span>';
+                    }
+                    return '<span class="social-badge" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;"><i class="fa-brands fa-facebook"></i> FB</span>';
+                }).join(' ');
+
+                const canEditOrPublish = post.status === 'draft' || post.status === 'scheduled' || post.status === 'failed';
+                const errorHtml = post.lastError
+                    ? `<div style="margin-top:8px; padding:8px 10px; background:#fef2f2; border:1px solid #fca5a5; border-radius:6px; color:#991b1b; font-size:0.8rem; font-weight:600; word-break:break-word;">
+                            <i class="fa-solid fa-circle-exclamation"></i> ${this.escapeHtml(post.lastError)}
+                       </div>`
+                    : '';
+
+                const storageCleanedNote = post.publishResult && post.publishResult.storageCleaned
+                    ? ' &bull; <span style="color:#065f46; font-weight:700;">Storage pulito</span>'
+                    : '';
+
+                return `
+                    <div class="social-queue-card">
+                        <div class="social-queue-main">
+                            ${thumbHtml}
+                            <div class="social-queue-body">
+                                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+                                    <span class="social-badge" style="background:${st.bg}; color:${st.color}; border-color:${st.border};">
+                                        <i class="fa-solid ${st.icon}"></i> ${st.label}
+                                    </span>
+                                    <span class="social-badge" style="background:#f1f5f9; color:#0f172a; border-color:#cbd5e1;">
+                                        <i class="fa-solid ${fmt.icon}"></i> ${fmt.label}
+                                    </span>
+                                    ${platformsHtml}
+                                </div>
+                                <div style="font-weight:800; color:#0f172a; font-size:0.98rem; margin-bottom:4px; word-break:break-word;">
+                                    ${this.escapeHtml(post.title || fmt.label)}
+                                </div>
+                                ${post.caption
+                                    ? `<div style="font-size:0.86rem; color:#334155; margin-bottom:6px; white-space:pre-line; max-height:64px; overflow:hidden; word-break:break-word;">${this.escapeHtml(post.caption)}</div>`
+                                    : ''}
+                                <div style="font-size:0.8rem; color:#475569; font-weight:600;">
+                                    <i class="fa-regular fa-clock"></i> ${this.escapeHtml(this.formatDateTime(post.scheduledAt))}${storageCleanedNote}
+                                </div>
+                                ${errorHtml}
+                            </div>
+                        </div>
+                        <div class="social-queue-actions">
+                            ${canEditOrPublish ? `
+                                <button type="button" class="social-btn social-btn-success" onclick="window.SocialUI.handlePublishNow('${this.escapeHtml(post.id)}', this)">
+                                    <i class="fa-solid fa-paper-plane"></i> Pubblica ora
+                                </button>
+                                <button type="button" class="social-btn social-btn-secondary" onclick="window.SocialUI.startEdit('${this.escapeHtml(post.id)}')">
+                                    <i class="fa-solid fa-pen"></i> Modifica
+                                </button>
+                            ` : ''}
+                            <button type="button" class="social-btn social-btn-danger" onclick="window.SocialUI.handleDelete('${this.escapeHtml(post.id)}')">
+                                <i class="fa-solid fa-trash"></i> Elimina
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    };
+
+    window.SocialUI = SocialUI;
+})();

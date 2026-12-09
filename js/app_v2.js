@@ -68,6 +68,7 @@ const HubApp = {
         if(window.GamesUI) window.GamesUI.init();
         if(window.PaymentsUI) window.PaymentsUI.init();
         if(window.NewsletterUI) window.NewsletterUI.init();
+        if(window.SocialUI) window.SocialUI.init();
         if(window.EcosistemaUI) window.EcosistemaUI.init();
         if(window.ImpostazioniUI) window.ImpostazioniUI.init();
         if(window.DiagnosticsUI) window.DiagnosticsUI.init();

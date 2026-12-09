@@ -1830,6 +1830,614 @@ exports.onClassWriteNotifyCollaborators = functions.runWith({
     return null;
 });
 
+// =========================================================================
+// 7. GESTIONE SOCIAL HUB (INSTAGRAM & FACEBOOK — META GRAPH API + SCHEDULER)
+//    Puramente additivo e isolato: nessuna interferenza con Stripe/Brevo/Studenti
+// =========================================================================
+
+const SOCIAL_COLLECTION = "hub_social_posts";
+const SOCIAL_ADMIN_EMAIL = "prof.memmo@gmail.com";
+const SOCIAL_STORAGE_BUCKET = "prof-memmo-hub.firebasestorage.app";
+
+function assertSocialSuperAdmin(context) {
+    if (!context || !context.auth || !context.auth.token || !context.auth.token.email) {
+        throw new functions.https.HttpsError("unauthenticated", "Autenticazione richiesta.");
+    }
+    if (String(context.auth.token.email).toLowerCase() !== SOCIAL_ADMIN_EMAIL) {
+        throw new functions.https.HttpsError("permission-denied", "Accesso riservato al Super Admin.");
+    }
+}
+
+function getMetaSocialConfig() {
+    const metaCfg = (functions.config && functions.config().meta) ? functions.config().meta : {};
+    return {
+        token: String(process.env.META_SYSTEM_USER_TOKEN || metaCfg.token || "").trim(),
+        fbPageId: String(process.env.META_FB_PAGE_ID || metaCfg.fb_page_id || "").trim(),
+        igBusinessId: String(process.env.META_IG_BUSINESS_ID || metaCfg.ig_business_id || "").trim(),
+        graphVersion: String(process.env.META_GRAPH_VERSION || metaCfg.graph_version || "v21.0").trim()
+    };
+}
+
+async function metaGraphRequest(endpointPath, method, params, accessToken, graphVersion) {
+    const ver = graphVersion || "v21.0";
+    const cleanPath = String(endpointPath || "").replace(/^\/+/, "");
+    const url = new URL(`https://graph.facebook.com/${ver}/${cleanPath}`);
+    const upperMethod = String(method || "GET").toUpperCase();
+
+    const payload = Object.assign({}, params || {});
+    if (accessToken) {
+        payload.access_token = accessToken;
+    }
+
+    const fetchOpts = { method: upperMethod };
+    if (upperMethod === "GET") {
+        Object.keys(payload).forEach(k => {
+            if (payload[k] !== undefined && payload[k] !== null) {
+                url.searchParams.set(k, String(payload[k]));
+            }
+        });
+    } else {
+        const bodyParams = new URLSearchParams();
+        Object.keys(payload).forEach(k => {
+            if (payload[k] !== undefined && payload[k] !== null) {
+                bodyParams.set(k, String(payload[k]));
+            }
+        });
+        fetchOpts.headers = { "Content-Type": "application/x-www-form-urlencoded" };
+        fetchOpts.body = bodyParams.toString();
+    }
+
+    const response = await fetch(url.toString(), fetchOpts);
+    const rawText = await response.text();
+    let json = {};
+    try {
+        json = rawText ? JSON.parse(rawText) : {};
+    } catch (_) {
+        json = { raw: rawText };
+    }
+
+    if (!response.ok || json.error) {
+        const errObj = json.error || {};
+        const detail = errObj.error_user_msg || errObj.message || rawText || `HTTP ${response.status}`;
+        const codePart = errObj.code ? ` [code ${errObj.code}${errObj.error_subcode ? `/${errObj.error_subcode}` : ""}]` : "";
+        throw new Error(`Meta API${codePart}: ${detail}`);
+    }
+
+    return json;
+}
+
+async function resolveMetaContext(cfg) {
+    if (!cfg.token) {
+        throw new Error("Variabile META_SYSTEM_USER_TOKEN non configurata in functions/.env.");
+    }
+    if (!cfg.fbPageId) {
+        throw new Error("Variabile META_FB_PAGE_ID non configurata in functions/.env.");
+    }
+
+    const pageInfo = await metaGraphRequest(
+        cfg.fbPageId,
+        "GET",
+        { fields: "id,name,access_token,instagram_business_account{id,username}" },
+        cfg.token,
+        cfg.graphVersion
+    );
+
+    const pageAccessToken = pageInfo.access_token || cfg.token;
+    const igAccountId = cfg.igBusinessId || (pageInfo.instagram_business_account && pageInfo.instagram_business_account.id) || "";
+    let igUsername = (pageInfo.instagram_business_account && pageInfo.instagram_business_account.username) || "";
+
+    if (igAccountId && !igUsername) {
+        try {
+            const igInfo = await metaGraphRequest(igAccountId, "GET", { fields: "id,username" }, cfg.token, cfg.graphVersion);
+            igUsername = igInfo.username || "";
+        } catch (_) {}
+    }
+
+    return {
+        systemToken: cfg.token,
+        pageAccessToken,
+        fbPageId: pageInfo.id || cfg.fbPageId,
+        fbPageName: pageInfo.name || "",
+        igAccountId,
+        igUsername,
+        graphVersion: cfg.graphVersion
+    };
+}
+
+function sleepMs(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function waitForIgContainer(containerId, systemToken, graphVersion, maxAttempts, delayMs) {
+    const tries = maxAttempts || 10;
+    const wait = delayMs || 4000;
+    let lastStatus = "IN_PROGRESS";
+
+    for (let i = 0; i < tries; i++) {
+        const info = await metaGraphRequest(
+            containerId,
+            "GET",
+            { fields: "status_code,status" },
+            systemToken,
+            graphVersion
+        );
+        lastStatus = String(info.status_code || "").toUpperCase();
+        if (lastStatus === "FINISHED" || lastStatus === "PUBLISHED") {
+            return { ready: true, statusCode: lastStatus };
+        }
+        if (lastStatus === "ERROR" || lastStatus === "EXPIRED") {
+            throw new Error(`Container Instagram ${containerId} fallito (${lastStatus}: ${info.status || "errore elaborazione"}).`);
+        }
+        if (i < tries - 1) {
+            await sleepMs(wait);
+        }
+    }
+
+    return { ready: false, statusCode: lastStatus || "IN_PROGRESS" };
+}
+
+async function publishToInstagram(post, ctx, existingContainerId) {
+    if (!ctx.igAccountId) {
+        throw new Error("Account Instagram Business non trovato o non collegato alla Pagina Facebook.");
+    }
+
+    const media = Array.isArray(post.media) ? post.media : [];
+    if (!existingContainerId && media.length === 0) {
+        throw new Error("Nessun file media allegato al contenuto.");
+    }
+
+    const format = post.format || "post";
+    const caption = String(post.caption || "");
+    let creationId = existingContainerId || null;
+
+    if (!creationId) {
+        if (format === "carousel") {
+            if (media.length < 2) {
+                throw new Error("Il Carosello Instagram richiede almeno 2 file.");
+            }
+            const childIds = [];
+            for (const item of media) {
+                const isVideo = item.mediaKind === "video" || String(item.contentType || "").startsWith("video/");
+                const childParams = isVideo
+                    ? { is_carousel_item: "true", media_type: "VIDEO", video_url: item.url }
+                    : { is_carousel_item: "true", image_url: item.url };
+                const childRes = await metaGraphRequest(`${ctx.igAccountId}/media`, "POST", childParams, ctx.systemToken, ctx.graphVersion);
+                if (isVideo) {
+                    const childWait = await waitForIgContainer(childRes.id, ctx.systemToken, ctx.graphVersion, 12, 4000);
+                    if (!childWait.ready) {
+                        throw new Error(`Video nel carosello ancora in codifica su Instagram (${childRes.id}). Riprova tra poco.`);
+                    }
+                }
+                childIds.push(childRes.id);
+            }
+            const parentRes = await metaGraphRequest(
+                `${ctx.igAccountId}/media`,
+                "POST",
+                { media_type: "CAROUSEL", children: childIds.join(","), caption },
+                ctx.systemToken,
+                ctx.graphVersion
+            );
+            creationId = parentRes.id;
+        } else if (format === "reel") {
+            const first = media[0];
+            const res = await metaGraphRequest(
+                `${ctx.igAccountId}/media`,
+                "POST",
+                { media_type: "REELS", video_url: first.url, caption, share_to_feed: "true" },
+                ctx.systemToken,
+                ctx.graphVersion
+            );
+            creationId = res.id;
+        } else if (format === "story") {
+            const first = media[0];
+            const isVideo = first.mediaKind === "video" || String(first.contentType || "").startsWith("video/");
+            const params = isVideo
+                ? { media_type: "STORIES", video_url: first.url }
+                : { media_type: "STORIES", image_url: first.url };
+            const res = await metaGraphRequest(`${ctx.igAccountId}/media`, "POST", params, ctx.systemToken, ctx.graphVersion);
+            creationId = res.id;
+        } else {
+            // Post foto singola
+            const first = media[0];
+            const isVideo = first.mediaKind === "video" || String(first.contentType || "").startsWith("video/");
+            const params = isVideo
+                ? { media_type: "REELS", video_url: first.url, caption, share_to_feed: "true" }
+                : { image_url: first.url, caption };
+            const res = await metaGraphRequest(`${ctx.igAccountId}/media`, "POST", params, ctx.systemToken, ctx.graphVersion);
+            creationId = res.id;
+        }
+    }
+
+    const isVideoFlow = format === "reel" || (media[0] && (media[0].mediaKind === "video" || String(media[0].contentType || "").startsWith("video/")));
+    const waitResult = await waitForIgContainer(
+        creationId,
+        ctx.systemToken,
+        ctx.graphVersion,
+        isVideoFlow ? 12 : 4,
+        isVideoFlow ? 4000 : 2000
+    );
+
+    if (!waitResult.ready) {
+        return {
+            ok: false,
+            pending: true,
+            containerId: creationId,
+            statusCode: waitResult.statusCode
+        };
+    }
+
+    const pubRes = await metaGraphRequest(
+        `${ctx.igAccountId}/media_publish`,
+        "POST",
+        { creation_id: creationId },
+        ctx.systemToken,
+        ctx.graphVersion
+    );
+
+    return {
+        ok: true,
+        pending: false,
+        id: pubRes.id,
+        containerId: creationId
+    };
+}
+
+async function uploadHostedVideoToMetaUrl(uploadUrl, fileUrl, pageAccessToken) {
+    const resp = await fetch(uploadUrl, {
+        method: "POST",
+        headers: {
+            "Authorization": `OAuth ${pageAccessToken}`,
+            "file_url": fileUrl
+        }
+    });
+    const text = await resp.text();
+    let json = {};
+    try { json = text ? JSON.parse(text) : {}; } catch (_) { json = { raw: text }; }
+    if (!resp.ok || json.error || json.success === false) {
+        const msg = (json.error && json.error.message) || json.debug_info || text || `HTTP ${resp.status}`;
+        throw new Error(`Upload video ospitato Meta fallito: ${msg}`);
+    }
+    return json;
+}
+
+async function publishToFacebook(post, ctx) {
+    const media = Array.isArray(post.media) ? post.media : [];
+    if (media.length === 0) {
+        throw new Error("Nessun file media allegato al contenuto.");
+    }
+
+    const format = post.format || "post";
+    const caption = String(post.caption || "");
+    const first = media[0];
+    const firstIsVideo = first.mediaKind === "video" || String(first.contentType || "").startsWith("video/");
+
+    if (format === "reel") {
+        const startRes = await metaGraphRequest(
+            `${ctx.fbPageId}/video_reels`,
+            "POST",
+            { upload_phase: "start" },
+            ctx.pageAccessToken,
+            ctx.graphVersion
+        );
+        await uploadHostedVideoToMetaUrl(startRes.upload_url, first.url, ctx.pageAccessToken);
+        const finishRes = await metaGraphRequest(
+            `${ctx.fbPageId}/video_reels`,
+            "POST",
+            {
+                upload_phase: "finish",
+                video_id: startRes.video_id,
+                video_state: "PUBLISHED",
+                description: caption
+            },
+            ctx.pageAccessToken,
+            ctx.graphVersion
+        );
+        return { ok: true, id: finishRes.post_id || startRes.video_id };
+    }
+
+    if (format === "story") {
+        if (firstIsVideo) {
+            const startRes = await metaGraphRequest(
+                `${ctx.fbPageId}/video_stories`,
+                "POST",
+                { upload_phase: "start" },
+                ctx.pageAccessToken,
+                ctx.graphVersion
+            );
+            await uploadHostedVideoToMetaUrl(startRes.upload_url, first.url, ctx.pageAccessToken);
+            const finishRes = await metaGraphRequest(
+                `${ctx.fbPageId}/video_stories`,
+                "POST",
+                { upload_phase: "finish", video_id: startRes.video_id },
+                ctx.pageAccessToken,
+                ctx.graphVersion
+            );
+            return { ok: true, id: finishRes.post_id || startRes.video_id };
+        }
+        const photoRes = await metaGraphRequest(
+            `${ctx.fbPageId}/photos`,
+            "POST",
+            { url: first.url, published: "false" },
+            ctx.pageAccessToken,
+            ctx.graphVersion
+        );
+        const storyRes = await metaGraphRequest(
+            `${ctx.fbPageId}/photo_stories`,
+            "POST",
+            { photo_id: photoRes.id },
+            ctx.pageAccessToken,
+            ctx.graphVersion
+        );
+        return { ok: true, id: storyRes.post_id || photoRes.id };
+    }
+
+    if (format === "carousel" && media.length > 1) {
+        const photoItems = media.filter(m => !(m.mediaKind === "video" || String(m.contentType || "").startsWith("video/")));
+        if (photoItems.length > 0) {
+            const feedParams = { message: caption };
+            for (let i = 0; i < photoItems.length; i++) {
+                const up = await metaGraphRequest(
+                    `${ctx.fbPageId}/photos`,
+                    "POST",
+                    { url: photoItems[i].url, published: "false" },
+                    ctx.pageAccessToken,
+                    ctx.graphVersion
+                );
+                feedParams[`attached_media[${i}]`] = JSON.stringify({ media_fbid: up.id });
+            }
+            const feedRes = await metaGraphRequest(`${ctx.fbPageId}/feed`, "POST", feedParams, ctx.pageAccessToken, ctx.graphVersion);
+            return { ok: true, id: feedRes.id };
+        }
+    }
+
+    if (firstIsVideo) {
+        const vidRes = await metaGraphRequest(
+            `${ctx.fbPageId}/videos`,
+            "POST",
+            { file_url: first.url, description: caption },
+            ctx.pageAccessToken,
+            ctx.graphVersion
+        );
+        return { ok: true, id: vidRes.id };
+    }
+
+    const photoPub = await metaGraphRequest(
+        `${ctx.fbPageId}/photos`,
+        "POST",
+        { url: first.url, caption, published: "true" },
+        ctx.pageAccessToken,
+        ctx.graphVersion
+    );
+    return { ok: true, id: photoPub.post_id || photoPub.id };
+}
+
+async function cleanupSocialPostStorage(mediaList) {
+    const list = Array.isArray(mediaList) ? mediaList : [];
+    if (list.length === 0) return false;
+    let cleanedCount = 0;
+    const bucket = admin.storage().bucket(SOCIAL_STORAGE_BUCKET);
+    for (const item of list) {
+        if (!item || !item.storagePath) continue;
+        try {
+            await bucket.file(item.storagePath).delete({ ignoreNotFound: true });
+            cleanedCount++;
+        } catch (err) {
+            console.warn(`[SocialCleanup] Impossibile eliminare ${item.storagePath}:`, err.message);
+        }
+    }
+    return cleanedCount > 0;
+}
+
+async function executeSocialPublish(docRef, postData) {
+    const cfg = getMetaSocialConfig();
+    const ctx = await resolveMetaContext(cfg);
+    const platforms = Array.isArray(postData.platforms) ? postData.platforms : [];
+    if (platforms.length === 0) {
+        throw new Error("Nessun canale (Instagram o Facebook) selezionato.");
+    }
+
+    const publishResult = Object.assign({}, postData.publishResult || {});
+    const processingState = Object.assign({}, postData.processingState || {});
+    const errors = [];
+    let isStillProcessing = false;
+
+    if (platforms.includes("facebook") && !(publishResult.facebook && publishResult.facebook.ok)) {
+        try {
+            publishResult.facebook = await publishToFacebook(postData, ctx);
+        } catch (fbErr) {
+            console.error(`[Social] Errore Facebook per ${docRef.id}:`, fbErr);
+            publishResult.facebook = { ok: false, error: fbErr.message };
+            errors.push(`Facebook: ${fbErr.message}`);
+        }
+    }
+
+    if (platforms.includes("instagram") && !(publishResult.instagram && publishResult.instagram.ok)) {
+        try {
+            const igRes = await publishToInstagram(postData, ctx, processingState.instagramContainerId || null);
+            if (igRes.pending) {
+                isStillProcessing = true;
+                processingState.instagramContainerId = igRes.containerId;
+                processingState.attempts = Number(processingState.attempts || 0) + 1;
+                processingState.lastCheckedAt = new Date().toISOString();
+            } else {
+                publishResult.instagram = igRes;
+                processingState.instagramContainerId = null;
+            }
+        } catch (igErr) {
+            console.error(`[Social] Errore Instagram per ${docRef.id}:`, igErr);
+            publishResult.instagram = { ok: false, error: igErr.message };
+            processingState.instagramContainerId = null;
+            errors.push(`Instagram: ${igErr.message}`);
+        }
+    }
+
+    const allDone = platforms.every(pl => publishResult[pl] && publishResult[pl].ok === true);
+    const nowIso = new Date().toISOString();
+
+    if (allDone) {
+        let storageCleaned = false;
+        if (postData.cleanupStorageAfterPublish !== false) {
+            storageCleaned = await cleanupSocialPostStorage(postData.media || []);
+        }
+        publishResult.publishedAt = nowIso;
+        publishResult.storageCleaned = storageCleaned;
+
+        await docRef.set({
+            status: "published",
+            publishResult,
+            processingState: null,
+            lastError: null,
+            updatedAt: nowIso
+        }, { merge: true });
+
+        return { ok: true, status: "published", publishResult };
+    }
+
+    if (isStillProcessing && errors.length === 0) {
+        await docRef.set({
+            status: "processing",
+            publishResult,
+            processingState,
+            lastError: null,
+            updatedAt: nowIso
+        }, { merge: true });
+
+        return { ok: true, status: "processing", processingState };
+    }
+
+    const errMsg = errors.join(" | ") || "Pubblicazione non completata.";
+    await docRef.set({
+        status: "failed",
+        publishResult,
+        processingState: isStillProcessing ? processingState : null,
+        lastError: errMsg,
+        updatedAt: nowIso
+    }, { merge: true });
+
+    return { ok: false, status: "failed", error: errMsg, publishResult };
+}
+
+/**
+ * 7A. Callable (Solo Super Admin): Verifica connessione Meta Graph API (Pagina FB + Account IG)
+ */
+exports.testMetaSocialConnection = functions.runWith({
+    timeoutSeconds: 30,
+    memory: "256MB"
+}).https.onCall(async (data, context) => {
+    assertSocialSuperAdmin(context);
+    try {
+        const cfg = getMetaSocialConfig();
+        const ctx = await resolveMetaContext(cfg);
+        return {
+            ok: true,
+            fbPageId: ctx.fbPageId,
+            fbPageName: ctx.fbPageName,
+            igAccountId: ctx.igAccountId,
+            igUsername: ctx.igUsername,
+            graphVersion: ctx.graphVersion
+        };
+    } catch (err) {
+        return {
+            ok: false,
+            error: err && err.message ? err.message : String(err)
+        };
+    }
+});
+
+/**
+ * 7B. Callable (Solo Super Admin): Pubblica immediatamente un post dalla coda hub_social_posts
+ */
+exports.publishSocialPostNow = functions.runWith({
+    timeoutSeconds: 300,
+    memory: "256MB"
+}).https.onCall(async (data, context) => {
+    assertSocialSuperAdmin(context);
+    const postId = data && data.postId ? String(data.postId).trim() : "";
+    if (!postId) {
+        throw new functions.https.HttpsError("invalid-argument", "postId mancante.");
+    }
+
+    const docRef = db.collection(SOCIAL_COLLECTION).doc(postId);
+    const snap = await docRef.get();
+    if (!snap.exists) {
+        throw new functions.https.HttpsError("not-found", "Contenuto social non trovato in Firestore.");
+    }
+
+    try {
+        return await executeSocialPublish(docRef, snap.data() || {});
+    } catch (err) {
+        const msg = err && err.message ? err.message : String(err);
+        await docRef.set({
+            status: "failed",
+            lastError: msg,
+            updatedAt: new Date().toISOString()
+        }, { merge: true });
+        return { ok: false, status: "failed", error: msg };
+    }
+});
+
+/**
+ * 7C. Scheduled Function (ogni 15 minuti): pubblica i contenuti programmati scaduti
+ *     e finalizza eventuali video Reel/Storie in stato "processing" su Meta.
+ */
+exports.scheduledSocialPublisher = functions.runWith({
+    timeoutSeconds: 300,
+    memory: "256MB"
+}).pubsub.schedule("every 15 minutes").timeZone("Europe/Rome").onRun(async () => {
+    const nowMs = Date.now();
+    const cfg = getMetaSocialConfig();
+    if (!cfg.token || !cfg.fbPageId) {
+        console.log("ℹ️ scheduledSocialPublisher: credenziali Meta non ancora configurate, ciclo saltato.");
+        return null;
+    }
+
+    // 1. Finalizza eventuali video rimasti in elaborazione su Meta
+    const processingSnap = await db.collection(SOCIAL_COLLECTION)
+        .where("status", "==", "processing")
+        .get();
+
+    for (const doc of processingSnap.docs) {
+        const data = doc.data() || {};
+        try {
+            await executeSocialPublish(doc.ref, data);
+        } catch (err) {
+            console.error(`[scheduledSocialPublisher] Errore finalizzazione processing ${doc.id}:`, err);
+            await doc.ref.set({
+                status: "failed",
+                lastError: err && err.message ? err.message : String(err),
+                updatedAt: new Date().toISOString()
+            }, { merge: true });
+        }
+    }
+
+    // 2. Pubblica i post programmati la cui data/ora è arrivata (filtro in memoria, zero indici compositi)
+    const scheduledSnap = await db.collection(SOCIAL_COLLECTION)
+        .where("status", "==", "scheduled")
+        .get();
+
+    for (const doc of scheduledSnap.docs) {
+        const data = doc.data() || {};
+        const dueMs = Number(data.scheduledAtMs || (data.scheduledAt ? Date.parse(data.scheduledAt) : NaN));
+        if (!Number.isFinite(dueMs) || dueMs > nowMs) {
+            continue;
+        }
+        console.log(`📣 scheduledSocialPublisher: avvio pubblicazione ${doc.id} ("${data.title || data.format}")`);
+        try {
+            await executeSocialPublish(doc.ref, data);
+        } catch (err) {
+            console.error(`[scheduledSocialPublisher] Errore pubblicazione ${doc.id}:`, err);
+            await doc.ref.set({
+                status: "failed",
+                lastError: err && err.message ? err.message : String(err),
+                updatedAt: new Date().toISOString()
+            }, { merge: true });
+        }
+    }
+
+    return null;
+});
+
+
 
 
 
