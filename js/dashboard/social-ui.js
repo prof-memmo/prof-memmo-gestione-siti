@@ -52,9 +52,13 @@
         filterStatus: 'all',
         editingPostId: null,
         editingExistingMedia: [],
+        removedExistingMedia: [],
         linkedFantaReleaseId: null,
         linkedFantaReleaseDate: null,
         selectedFiles: [],
+        previewMediaItems: [],
+        previewPlatform: 'instagram',
+        previewSlideIndex: 0,
         objectUrls: [],
         isSaving: false,
         _hasInitialized: false,
@@ -169,6 +173,34 @@
                 .social-fanta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
                 .social-fanta-card { padding: 14px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
                 .social-fanta-link-bar { display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 14px; border-radius: 8px; background: #eef2ff; border: 1px solid #a5b4fc; color: #312e81; font-size: 0.85rem; font-weight: 700; }
+                .social-composer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+                @media (min-width: 1060px) { .social-composer-grid { grid-template-columns: minmax(0, 1.4fr) minmax(300px, 380px); } }
+                .social-thumb-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f8fafc; width: 102px; flex-shrink: 0; }
+                .social-thumb-controls { display: flex; gap: 4px; width: 100%; justify-content: space-between; }
+                .social-mini-btn { flex: 1; min-height: 36px; min-width: 28px; padding: 4px; border-radius: 6px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-weight: 800; font-size: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+                .social-mini-btn:hover:not(:disabled) { background: #e2e8f0; }
+                .social-mini-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+                .social-mini-btn-del { color: #991b1b; border-color: #fca5a5; background: #fef2f2; }
+                .social-mini-btn-del:hover:not(:disabled) { background: #fee2e2; }
+                .social-media-order-badge { position: absolute; top: 4px; left: 4px; background: #1d4ed8; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+                .social-preview-panel { border: 1px solid #cbd5e1; border-radius: 14px; background: #f8fafc; padding: 14px; }
+                .social-preview-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+                .social-preview-tab { flex: 1; min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+                .social-preview-tab.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+                .social-phone-card { border: 1px solid #cbd5e1; border-radius: 12px; background: #ffffff; overflow: hidden; box-shadow: 0 4px 14px rgba(15,23,42,0.08); }
+                .social-phone-header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+                .social-phone-avatar { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 1px solid #cbd5e1; background: #e2e8f0; flex-shrink: 0; }
+                .social-phone-avatar img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; display: block; }
+                .social-phone-stage { position: relative; width: 100%; background: #0f172a; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+                .social-phone-stage.square { aspect-ratio: 1 / 1; max-height: 360px; }
+                .social-phone-stage.vertical { aspect-ratio: 9 / 16; max-height: 440px; }
+                .social-phone-stage img, .social-phone-stage video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; background: #0f172a; }
+                .social-carousel-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(15,23,42,0.82); color: #ffffff; font-size: 1rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; z-index: 2; }
+                .social-carousel-arrow:hover { background: #0f172a; }
+                .social-carousel-dots { display: flex; justify-content: center; gap: 6px; padding: 8px 0 4px 0; }
+                .social-carousel-dot { width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0; background: #cbd5e1; cursor: pointer; }
+                .social-carousel-dot.active { background: #1d4ed8; transform: scale(1.2); }
+                .social-phone-caption { padding: 10px 12px 12px 12px; font-size: 0.84rem; color: #0f172a; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
             `;
             document.head.appendChild(style);
         },
@@ -230,6 +262,7 @@
                             </button>
                         </div>
 
+                        <div class="social-composer-grid">
                         <form id="social-post-form" novalidate>
                             <div class="social-form-row">
                                 <div class="social-field">
@@ -277,7 +310,12 @@
                             </div>
 
                             <div class="social-field" style="margin-bottom:14px;">
-                                <label for="social-input-files">File media già pronti</label>
+                                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+                                    <label for="social-input-files" style="margin:0;">File media già pronti</label>
+                                    <button type="button" id="btn-social-reverse-media" class="social-btn social-btn-secondary" style="display:none; padding:6px 12px; min-height:44px; font-size:0.8rem;">
+                                        <i class="fa-solid fa-arrow-right-arrow-left"></i> Inverti ordine foto
+                                    </button>
+                                </div>
                                 <input type="file" id="social-input-files" class="social-input" accept="image/jpeg,image/png,image/webp" style="padding:8px;">
                                 <div id="social-format-hint" style="font-size:0.82rem; color:#334155; margin-top:6px;"></div>
                                 <div id="social-media-preview" class="social-preview-strip"></div>
@@ -304,6 +342,23 @@
                                 </button>
                             </div>
                         </form>
+
+                        <!-- Anteprima Live stile Instagram & Facebook -->
+                        <div class="social-preview-panel" id="social-live-preview-panel">
+                            <div style="font-size:0.82rem; font-weight:800; color:#334155; text-transform:uppercase; margin-bottom:10px;">
+                                <i class="fa-solid fa-mobile-screen-button" style="color:#1d4ed8;"></i> Anteprima sui Social
+                            </div>
+                            <div class="social-preview-tabs" id="social-preview-tabs">
+                                <button type="button" class="social-preview-tab active" data-preview-platform="instagram">
+                                    <i class="fa-brands fa-instagram"></i> Instagram
+                                </button>
+                                <button type="button" class="social-preview-tab" data-preview-platform="facebook">
+                                    <i class="fa-brands fa-facebook"></i> Facebook
+                                </button>
+                            </div>
+                            <div id="social-live-preview-card"></div>
+                        </div>
+                        </div>
                     </div>
 
                     <!-- Calendario Uscite Reel FantaLetteratura (Sola Lettura Live da Firestore) -->
@@ -373,18 +428,47 @@
             const filterBar = document.getElementById('social-filter-bar');
             const fantaFilterBar = document.getElementById('social-fanta-filter-bar');
             const btnUnlinkFanta = document.getElementById('btn-social-unlink-fanta');
+            const btnReverseMedia = document.getElementById('btn-social-reverse-media');
+            const previewTabs = document.getElementById('social-preview-tabs');
 
             if (formatSel) {
-                formatSel.addEventListener('change', () => this.syncFormatControls());
+                formatSel.addEventListener('change', () => {
+                    this.syncFormatControls();
+                    this.renderLiveSocialPreview();
+                });
             }
             if (fileInput) {
                 fileInput.addEventListener('change', (e) => {
-                    this.selectedFiles = Array.from(e.target.files || []);
+                    const picked = Array.from(e.target.files || []);
+                    if (picked.length === 0) return;
+                    const fmt = (formatSel && formatSel.value) || 'post';
+                    if (fmt === 'carousel' && this.selectedFiles.length > 0) {
+                        this.selectedFiles = this.selectedFiles.concat(picked).slice(0, 10);
+                    } else {
+                        this.selectedFiles = fmt === 'carousel' ? picked.slice(0, 10) : [picked[0]];
+                    }
+                    this.previewSlideIndex = 0;
                     this.renderMediaPreview();
                 });
             }
+            if (btnReverseMedia) {
+                btnReverseMedia.addEventListener('click', () => this.reverseMediaOrder());
+            }
+            if (previewTabs) {
+                previewTabs.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.social-preview-tab');
+                    if (!btn) return;
+                    this.previewPlatform = btn.getAttribute('data-preview-platform') || 'instagram';
+                    previewTabs.querySelectorAll('.social-preview-tab').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    this.renderLiveSocialPreview();
+                });
+            }
             if (captionEl) {
-                captionEl.addEventListener('input', () => this.updateCaptionCounter());
+                captionEl.addEventListener('input', () => {
+                    this.updateCaptionCounter();
+                    this.renderLiveSocialPreview();
+                });
             }
             if (form) {
                 form.addEventListener('submit', (e) => {
@@ -445,6 +529,7 @@
             if (captionWrap) {
                 captionWrap.style.opacity = fmt === 'story' ? '0.65' : '1';
             }
+            this.renderLiveSocialPreview();
         },
 
         updateCaptionCounter: function () {
@@ -462,8 +547,60 @@
             this.objectUrls = [];
         },
 
+        moveMediaItem: function (index, delta) {
+            const list = this.selectedFiles.length > 0 ? this.selectedFiles : this.editingExistingMedia;
+            const target = index + delta;
+            if (index < 0 || target < 0 || index >= list.length || target >= list.length) return;
+            const tmp = list[index];
+            list[index] = list[target];
+            list[target] = tmp;
+            this.previewSlideIndex = target;
+            this.renderMediaPreview();
+        },
+
+        reverseMediaOrder: function () {
+            const list = this.selectedFiles.length > 0 ? this.selectedFiles : this.editingExistingMedia;
+            if (list.length < 2) return;
+            list.reverse();
+            this.previewSlideIndex = 0;
+            this.renderMediaPreview();
+            this.showToast('Ordine delle slide invertito!');
+        },
+
+        removeMediaItem: function (index) {
+            if (this.selectedFiles.length > 0) {
+                if (index < 0 || index >= this.selectedFiles.length) return;
+                this.selectedFiles.splice(index, 1);
+                if (this.selectedFiles.length === 0) {
+                    const fi = document.getElementById('social-input-files');
+                    if (fi) fi.value = '';
+                }
+            } else if (this.editingExistingMedia.length > 0) {
+                if (index < 0 || index >= this.editingExistingMedia.length) return;
+                const removed = this.editingExistingMedia.splice(index, 1)[0];
+                if (removed && removed.storagePath) {
+                    this.removedExistingMedia.push(removed);
+                }
+            }
+            this.previewSlideIndex = Math.max(0, Math.min(this.previewSlideIndex, Math.max(0, (this.selectedFiles.length || this.editingExistingMedia.length) - 1)));
+            this.renderMediaPreview();
+        },
+
+        setPreviewSlide: function (index) {
+            const total = this.previewMediaItems.length;
+            if (total === 0) return;
+            this.previewSlideIndex = ((index % total) + total) % total;
+            this.renderLiveSocialPreview();
+        },
+
+        formatCaptionPreviewHtml: function (rawText) {
+            const escaped = this.escapeHtml(rawText || '');
+            return escaped.replace(/(#[a-zA-Z0-9_À-ÿ]+)/g, '<span style="color:#1d4ed8; font-weight:600;">$1</span>');
+        },
+
         renderMediaPreview: function () {
             const container = document.getElementById('social-media-preview');
+            const btnReverse = document.getElementById('btn-social-reverse-media');
             if (!container) return;
             this.clearObjectUrls();
 
@@ -482,19 +619,137 @@
                 });
             }
 
+            this.previewMediaItems = items;
+            if (this.previewSlideIndex >= items.length) {
+                this.previewSlideIndex = Math.max(0, items.length - 1);
+            }
+
+            if (btnReverse) {
+                btnReverse.style.display = items.length >= 2 ? 'inline-flex' : 'none';
+            }
+
             if (items.length === 0) {
                 container.innerHTML = '';
+                this.renderLiveSocialPreview();
                 return;
             }
 
-            container.innerHTML = items.map(item => `
-                <div class="social-media-thumb" title="${this.escapeHtml(item.name)}">
-                    ${item.isVideo
-                        ? `<video src="${this.escapeHtml(item.url)}" muted playsinline preload="metadata"></video>`
-                        : `<img src="${this.escapeHtml(item.url)}" alt="${this.escapeHtml(item.name)}">`}
-                    <span class="social-media-badge">${item.label}</span>
+            container.innerHTML = items.map((item, idx) => `
+                <div class="social-thumb-card" title="${this.escapeHtml(item.name)}">
+                    <div class="social-media-thumb" onclick="window.SocialUI.setPreviewSlide(${idx})" style="cursor:pointer; ${idx === this.previewSlideIndex ? 'border:2px solid #1d4ed8;' : ''}">
+                        ${item.isVideo
+                            ? `<video src="${this.escapeHtml(item.url)}" muted playsinline preload="metadata"></video>`
+                            : `<img src="${this.escapeHtml(item.url)}" alt="${this.escapeHtml(item.name)}">`}
+                        ${items.length > 1 ? `<span class="social-media-order-badge">#${idx + 1}</span>` : ''}
+                        <span class="social-media-badge">${item.label}</span>
+                    </div>
+                    <div class="social-thumb-controls">
+                        ${items.length > 1 ? `
+                            <button type="button" class="social-mini-btn" title="Sposta prima" ${idx === 0 ? 'disabled' : ''} onclick="window.SocialUI.moveMediaItem(${idx}, -1)">&larr;</button>
+                            <button type="button" class="social-mini-btn" title="Sposta dopo" ${idx === items.length - 1 ? 'disabled' : ''} onclick="window.SocialUI.moveMediaItem(${idx}, 1)">&rarr;</button>
+                        ` : ''}
+                        <button type="button" class="social-mini-btn social-mini-btn-del" title="Rimuovi file" onclick="window.SocialUI.removeMediaItem(${idx})">&times;</button>
+                    </div>
                 </div>
             `).join('');
+
+            this.renderLiveSocialPreview();
+        },
+
+        renderLiveSocialPreview: function () {
+            const cardEl = document.getElementById('social-live-preview-card');
+            if (!cardEl) return;
+
+            const formatEl = document.getElementById('social-input-format');
+            const captionEl = document.getElementById('social-input-caption');
+            const fmt = (formatEl && formatEl.value) || 'post';
+            const caption = (captionEl && captionEl.value) || '';
+            const platform = this.previewPlatform || 'instagram';
+            const isVertical = fmt === 'reel' || fmt === 'story';
+            const items = this.previewMediaItems || [];
+            const total = items.length;
+            const idx = total > 0 ? Math.min(this.previewSlideIndex, total - 1) : 0;
+            const current = total > 0 ? items[idx] : null;
+
+            const accountName = platform === 'instagram' ? 'profmemmo' : 'Prof. Memmo Games&Co';
+            const subLabel = `${(FORMAT_META[fmt] || FORMAT_META.post).label} • ${platform === 'instagram' ? 'Instagram' : 'Facebook'}`;
+
+            let stageContent = `
+                <div style="padding:28px 18px; text-align:center; color:#cbd5e1; font-size:0.84rem;">
+                    <i class="fa-regular fa-images" style="font-size:1.8rem; display:block; margin-bottom:8px; color:#94a3b8;"></i>
+                    Carica una foto, un carosello o un video .mp4 per vedere l'anteprima qui.
+                </div>
+            `;
+
+            if (current) {
+                stageContent = current.isVideo
+                    ? `<video src="${this.escapeHtml(current.url)}" controls playsinline preload="metadata"></video>`
+                    : `<img src="${this.escapeHtml(current.url)}" alt="${this.escapeHtml(current.name)}">`;
+            }
+
+            const storyBarHtml = fmt === 'story'
+                ? `<div style="position:absolute; top:8px; left:10px; right:10px; height:3px; background:rgba(255,255,255,0.4); border-radius:4px; z-index:2;"><div style="width:45%; height:100%; background:#ffffff; border-radius:4px;"></div></div>`
+                : '';
+
+            const carouselControlsHtml = total > 1
+                ? `
+                    <span style="position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.84); color:#ffffff; font-size:0.74rem; font-weight:800; padding:3px 8px; border-radius:999px; z-index:2;">
+                        ${idx + 1} / ${total}
+                    </span>
+                    <button type="button" class="social-carousel-arrow" style="left:8px;" aria-label="Slide precedente" onclick="window.SocialUI.setPreviewSlide(${idx - 1})">&lsaquo;</button>
+                    <button type="button" class="social-carousel-arrow" style="right:8px;" aria-label="Slide successiva" onclick="window.SocialUI.setPreviewSlide(${idx + 1})">&rsaquo;</button>
+                `
+                : '';
+
+            const dotsHtml = total > 1
+                ? `<div class="social-carousel-dots">${items.map((_, i) => `<button type="button" class="social-carousel-dot ${i === idx ? 'active' : ''}" aria-label="Slide ${i + 1}" onclick="window.SocialUI.setPreviewSlide(${i})"></button>`).join('')}</div>`
+                : '';
+
+            const captionBody = fmt === 'story'
+                ? `<div class="social-phone-caption" style="color:#475569; font-style:italic; font-size:0.78rem;">Le Storie mostrano solo il file verticale 9:16 (eventuale musica già inclusa nel video).</div>`
+                : (caption.trim()
+                    ? `<div class="social-phone-caption">${platform === 'instagram' ? `<strong>${this.escapeHtml(accountName)}</strong> ` : ''}${this.formatCaptionPreviewHtml(caption)}</div>`
+                    : `<div class="social-phone-caption" style="color:#64748b; font-style:italic;">La tua descrizione apparirà qui in tempo reale...</div>`);
+
+            const fbCaptionTop = (platform === 'facebook' && fmt !== 'story') ? captionBody : '';
+            const igActionsRow = (platform === 'instagram' && fmt !== 'story')
+                ? `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px 2px 12px; color:#0f172a; font-size:1.05rem;">
+                        <div style="display:flex; gap:14px;"><i class="fa-regular fa-heart"></i><i class="fa-regular fa-comment"></i><i class="fa-regular fa-paper-plane"></i></div>
+                        <i class="fa-regular fa-bookmark"></i>
+                   </div>`
+                : '';
+            const bottomCaption = (platform === 'instagram' || fmt === 'story') ? captionBody : '';
+            const fbFooterRow = (platform === 'facebook' && fmt !== 'story')
+                ? `<div style="display:flex; justify-content:space-around; padding:8px 10px; border-top:1px solid #e2e8f0; color:#475569; font-size:0.78rem; font-weight:700;">
+                        <span><i class="fa-regular fa-thumbs-up"></i> Mi piace</span>
+                        <span><i class="fa-regular fa-comment"></i> Commenta</span>
+                        <span><i class="fa-solid fa-share"></i> Condividi</span>
+                   </div>`
+                : '';
+
+            cardEl.innerHTML = `
+                <div class="social-phone-card">
+                    <div class="social-phone-header">
+                        <div class="social-phone-avatar">
+                            <img src="favicon.png" alt="Prof. Memmo">
+                        </div>
+                        <div style="min-width:0;">
+                            <div style="font-weight:800; color:#0f172a; font-size:0.86rem; line-height:1.2;">${this.escapeHtml(accountName)}</div>
+                            <div style="font-size:0.73rem; color:#475569; font-weight:600;">${this.escapeHtml(subLabel)}</div>
+                        </div>
+                    </div>
+                    ${fbCaptionTop}
+                    <div class="social-phone-stage ${isVertical ? 'vertical' : 'square'}">
+                        ${storyBarHtml}
+                        ${stageContent}
+                        ${carouselControlsHtml}
+                    </div>
+                    ${dotsHtml}
+                    ${igActionsRow}
+                    ${bottomCaption}
+                    ${fbFooterRow}
+                </div>
+            `;
         },
 
         subscribePosts: function () {
@@ -610,7 +865,7 @@
 
             try {
                 let finalMedia = this.editingExistingMedia.slice();
-                let oldMediaToCleanup = [];
+                let oldMediaToCleanup = this.removedExistingMedia.slice();
 
                 if (this.selectedFiles.length > 0) {
                     if (progWrap) progWrap.style.display = 'block';
@@ -619,7 +874,7 @@
                         if (progText) progText.textContent = `Caricamento file ${info.index + 1}/${info.total}: ${info.fileName} (${info.percent}%)`;
                     });
                     if (this.editingPostId && this.editingExistingMedia.length > 0) {
-                        oldMediaToCleanup = this.editingExistingMedia.slice();
+                        oldMediaToCleanup = oldMediaToCleanup.concat(this.editingExistingMedia);
                     }
                 }
 
@@ -668,6 +923,8 @@
 
             this.editingPostId = post.id;
             this.editingExistingMedia = Array.isArray(post.media) ? post.media.slice() : [];
+            this.removedExistingMedia = [];
+            this.previewSlideIndex = 0;
             this.linkedFantaReleaseId = post.fantaReleaseId || null;
             this.linkedFantaReleaseDate = post.fantaReleaseDate || null;
             this.selectedFiles = [];
@@ -702,6 +959,8 @@
         resetForm: function () {
             this.editingPostId = null;
             this.editingExistingMedia = [];
+            this.removedExistingMedia = [];
+            this.previewSlideIndex = 0;
             this.linkedFantaReleaseId = null;
             this.linkedFantaReleaseDate = null;
             this.selectedFiles = [];
