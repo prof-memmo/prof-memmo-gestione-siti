@@ -1910,17 +1910,47 @@ async function resolveMetaContext(cfg) {
     if (!cfg.token) {
         throw new Error("Variabile META_SYSTEM_USER_TOKEN non configurata in functions/.env.");
     }
-    if (!cfg.fbPageId) {
-        throw new Error("Variabile META_FB_PAGE_ID non configurata in functions/.env.");
+
+    let pageInfo = null;
+    try {
+        const accountsRes = await metaGraphRequest(
+            "me/accounts",
+            "GET",
+            { fields: "id,name,access_token,instagram_business_account{id,username}", limit: "50" },
+            cfg.token,
+            cfg.graphVersion
+        );
+        const pages = Array.isArray(accountsRes && accountsRes.data) ? accountsRes.data : [];
+        if (cfg.fbPageId) {
+            pageInfo = pages.find(p => String(p.id) === String(cfg.fbPageId))
+                || pages.find(p => p.instagram_business_account && String(p.instagram_business_account.id) === String(cfg.fbPageId))
+                || null;
+        }
+        if (!pageInfo && pages.length === 1) {
+            pageInfo = pages[0];
+        } else if (!pageInfo && pages.length > 1) {
+            const avail = pages.map(p => `${p.name} (${p.id})`).join(", ");
+            throw new Error(`META_FB_PAGE_ID (${cfg.fbPageId || "vuoto"}) non corrisponde alle Pagine assegnate: ${avail}`);
+        }
+    } catch (accErr) {
+        if (accErr && accErr.message && accErr.message.includes("non corrisponde alle Pagine")) {
+            throw accErr;
+        }
+        console.warn("[Social] Avviso fallback me/accounts:", accErr.message);
     }
 
-    const pageInfo = await metaGraphRequest(
-        cfg.fbPageId,
-        "GET",
-        { fields: "id,name,access_token,instagram_business_account{id,username}" },
-        cfg.token,
-        cfg.graphVersion
-    );
+    if (!pageInfo) {
+        if (!cfg.fbPageId) {
+            throw new Error("Nessuna Pagina Facebook trovata per l'Utente di sistema. Verifica in Meta Business Settings -> Utenti di sistema -> Assegna risorse -> Pagine.");
+        }
+        pageInfo = await metaGraphRequest(
+            cfg.fbPageId,
+            "GET",
+            { fields: "id,name,instagram_business_account{id,username}" },
+            cfg.token,
+            cfg.graphVersion
+        );
+    }
 
     const pageAccessToken = pageInfo.access_token || cfg.token;
     const igAccountId = cfg.igBusinessId || (pageInfo.instagram_business_account && pageInfo.instagram_business_account.id) || "";
