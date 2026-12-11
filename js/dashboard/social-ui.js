@@ -28,11 +28,11 @@
             hint: 'Carica 1 video verticale 9:16 (.mp4 H.264 + audio AAC) con la musica già montata dentro il file.'
         },
         story: {
-            label: 'Storia (IG / FB)',
+            label: 'Storia (1–10 foto/video)',
             icon: 'fa-clock-rotate-left',
             accept: 'video/mp4,video/quicktime,image/jpeg,image/png,image/webp',
-            multiple: false,
-            hint: 'Carica 1 video .mp4 9:16 (con musica già inclusa) o 1 immagine 9:16. Le Storie via API non pubblicano didascalia né sticker interattivi.'
+            multiple: true,
+            hint: 'Carica da 1 a 10 file verticali 9:16 (video .mp4 con musica o foto). Se selezioni più file, verranno pubblicati come Storie in sequenza esatta (#1, #2, ...) e puoi riordinarli o invertirli.'
         }
     };
 
@@ -275,7 +275,7 @@
                                         <option value="post">Post (Foto singola)</option>
                                         <option value="carousel">Carosello (2–10 foto/video)</option>
                                         <option value="reel">Reel (Video .mp4 con musica)</option>
-                                        <option value="story">Storia (Video .mp4 con musica o Foto)</option>
+                                        <option value="story">Storia (1–10 foto o video .mp4 con musica)</option>
                                     </select>
                                 </div>
                                 <div class="social-field">
@@ -442,10 +442,11 @@
                     const picked = Array.from(e.target.files || []);
                     if (picked.length === 0) return;
                     const fmt = (formatSel && formatSel.value) || 'post';
-                    if (fmt === 'carousel' && this.selectedFiles.length > 0) {
+                    const isMulti = fmt === 'carousel' || fmt === 'story';
+                    if (isMulti && this.selectedFiles.length > 0) {
                         this.selectedFiles = this.selectedFiles.concat(picked).slice(0, 10);
                     } else {
-                        this.selectedFiles = fmt === 'carousel' ? picked.slice(0, 10) : [picked[0]];
+                        this.selectedFiles = isMulti ? picked.slice(0, 10) : [picked[0]];
                     }
                     this.previewSlideIndex = 0;
                     this.renderMediaPreview();
@@ -688,7 +689,13 @@
             }
 
             const storyBarHtml = fmt === 'story'
-                ? `<div style="position:absolute; top:8px; left:10px; right:10px; height:3px; background:rgba(255,255,255,0.4); border-radius:4px; z-index:2;"><div style="width:45%; height:100%; background:#ffffff; border-radius:4px;"></div></div>`
+                ? `<div style="position:absolute; top:8px; left:10px; right:10px; display:flex; gap:4px; z-index:2;">
+                        ${Array.from({ length: Math.max(1, total) }).map((_, sIdx) => `
+                            <div style="flex:1; height:3px; background:rgba(255,255,255,0.35); border-radius:4px; overflow:hidden;">
+                                <div style="width:${sIdx < idx ? '100%' : (sIdx === idx ? '60%' : '0%')}; height:100%; background:#ffffff; border-radius:4px;"></div>
+                            </div>
+                        `).join('')}
+                   </div>`
                 : '';
 
             const carouselControlsHtml = total > 1
@@ -854,6 +861,10 @@
             }
             if (format === 'carousel' && (totalMediaCount < 2 || totalMediaCount > 10)) {
                 this.showToast('Il Carosello richiede da 2 a 10 file.', true);
+                return;
+            }
+            if (format === 'story' && totalMediaCount > 10) {
+                this.showToast('Una sequenza di Storie supporta al massimo 10 file.', true);
                 return;
             }
 

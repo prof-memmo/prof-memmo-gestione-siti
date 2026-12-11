@@ -2006,7 +2006,7 @@ async function waitForIgContainer(containerId, systemToken, graphVersion, maxAtt
     return { ready: false, statusCode: lastStatus || "IN_PROGRESS" };
 }
 
-async function publishToInstagram(post, ctx, existingContainerId) {
+async function publishToInstagram(post, ctx, existingContainerId, storyState) {
     if (!ctx.igAccountId) {
         throw new Error("Account Instagram Business non trovato o non collegato alla Pagina Facebook.");
     }
@@ -2018,6 +2018,71 @@ async function publishToInstagram(post, ctx, existingContainerId) {
 
     const format = post.format || "post";
     const caption = String(post.caption || "");
+
+    // Sequenza di Storie multi-slide (pubblicate una dietro l'altra nell'ordine esatto #1, #2, ...)
+    if (format === "story" && media.length > 1) {
+        const state = Object.assign({ publishedIds: [], pendingIndex: null, pendingContainerId: null }, storyState || {});
+        const publishedIds = Array.isArray(state.publishedIds) ? state.publishedIds.slice() : [];
+
+        for (let i = 0; i < media.length; i++) {
+            if (publishedIds[i]) continue;
+            const item = media[i];
+            const isVideo = item.mediaKind === "video" || String(item.contentType || "").startsWith("video/");
+            let slideContainerId = (state.pendingIndex === i && state.pendingContainerId) ? state.pendingContainerId : null;
+
+            if (!slideContainerId) {
+                const params = isVideo
+                    ? { media_type: "STORIES", video_url: item.url }
+                    : { media_type: "STORIES", image_url: item.url };
+                const res = await metaGraphRequest(`${ctx.igAccountId}/media`, "POST", params, ctx.systemToken, ctx.graphVersion);
+                slideContainerId = res.id;
+            }
+
+            const waitRes = await waitForIgContainer(
+                slideContainerId,
+                ctx.systemToken,
+                ctx.graphVersion,
+                isVideo ? 12 : 4,
+                isVideo ? 4000 : 2000
+            );
+            if (!waitRes.ready) {
+                return {
+                    ok: false,
+                    pending: true,
+                    containerId: slideContainerId,
+                    statusCode: waitRes.statusCode,
+                    storyState: {
+                        publishedIds,
+                        pendingIndex: i,
+                        pendingContainerId: slideContainerId
+                    }
+                };
+            }
+
+            const pubRes = await metaGraphRequest(
+                `${ctx.igAccountId}/media_publish`,
+                "POST",
+                { creation_id: slideContainerId },
+                ctx.systemToken,
+                ctx.graphVersion
+            );
+            publishedIds[i] = pubRes.id;
+            state.pendingIndex = null;
+            state.pendingContainerId = null;
+
+            if (i < media.length - 1) {
+                await sleepMs(1500);
+            }
+        }
+
+        return {
+            ok: true,
+            pending: false,
+            id: publishedIds[0] || null,
+            ids: publishedIds
+        };
+    }
+
     let creationId = existingContainerId || null;
 
     if (!creationId) {
@@ -2166,39 +2231,49 @@ async function publishToFacebook(post, ctx) {
     }
 
     if (format === "story") {
-        if (firstIsVideo) {
-            const startRes = await metaGraphRequest(
-                `${ctx.fbPageId}/video_stories`,
-                "POST",
-                { upload_phase: "start" },
-                ctx.pageAccessToken,
-                ctx.graphVersion
-            );
-            await uploadHostedVideoToMetaUrl(startRes.upload_url, first.url, ctx.pageAccessToken);
-            const finishRes = await metaGraphRequest(
-                `${ctx.fbPageId}/video_stories`,
-                "POST",
-                { upload_phase: "finish", video_id: startRes.video_id },
-                ctx.pageAccessToken,
-                ctx.graphVersion
-            );
-            return { ok: true, id: finishRes.post_id || startRes.video_id };
+        const storyIds = [];
+        for (let i = 0; i < media.length; i++) {
+            const item = media[i];
+            const itemIsVideo = item.mediaKind === "video" || String(item.contentType || "").startsWith("video/");
+            if (itemIsVideo) {
+                const startRes = await metaGraphRequest(
+                    `${ctx.fbPageId}/video_stories`,
+                    "POST",
+                    { upload_phase: "start" },
+                    ctx.pageAccessToken,
+                    ctx.graphVersion
+                );
+                await uploadHostedVideoToMetaUrl(startRes.upload_url, item.url, ctx.pageAccessToken);
+                const finishRes = await metaGraphRequest(
+                    `${ctx.fbPageId}/video_stories`,
+                    "POST",
+                    { upload_phase: "finish", video_id: startRes.video_id },
+                    ctx.pageAccessToken,
+                    ctx.graphVersion
+                );
+                storyIds.push(finishRes.post_id || startRes.video_id);
+            } else {
+                const photoRes = await metaGraphRequest(
+                    `${ctx.fbPageId}/photos`,
+                    "POST",
+                    { url: item.url, published: "false" },
+                    ctx.pageAccessToken,
+                    ctx.graphVersion
+                );
+                const storyRes = await metaGraphRequest(
+                    `${ctx.fbPageId}/photo_stories`,
+                    "POST",
+                    { photo_id: photoRes.id },
+                    ctx.pageAccessToken,
+                    ctx.graphVersion
+                );
+                storyIds.push(storyRes.post_id || photoRes.id);
+            }
+            if (i < media.length - 1) {
+                await sleepMs(1500);
+            }
         }
-        const photoRes = await metaGraphRequest(
-            `${ctx.fbPageId}/photos`,
-            "POST",
-            { url: first.url, published: "false" },
-            ctx.pageAccessToken,
-            ctx.graphVersion
-        );
-        const storyRes = await metaGraphRequest(
-            `${ctx.fbPageId}/photo_stories`,
-            "POST",
-            { photo_id: photoRes.id },
-            ctx.pageAccessToken,
-            ctx.graphVersion
-        );
-        return { ok: true, id: storyRes.post_id || photoRes.id };
+        return { ok: true, id: storyIds[0] || null, ids: storyIds };
     }
 
     if (format === "carousel" && media.length > 1) {
@@ -2283,20 +2358,30 @@ async function executeSocialPublish(docRef, postData) {
 
     if (platforms.includes("instagram") && !(publishResult.instagram && publishResult.instagram.ok)) {
         try {
-            const igRes = await publishToInstagram(postData, ctx, processingState.instagramContainerId || null);
+            const igRes = await publishToInstagram(
+                postData,
+                ctx,
+                processingState.instagramContainerId || null,
+                processingState.instagramStoryState || null
+            );
             if (igRes.pending) {
                 isStillProcessing = true;
                 processingState.instagramContainerId = igRes.containerId;
+                if (igRes.storyState) {
+                    processingState.instagramStoryState = igRes.storyState;
+                }
                 processingState.attempts = Number(processingState.attempts || 0) + 1;
                 processingState.lastCheckedAt = new Date().toISOString();
             } else {
                 publishResult.instagram = igRes;
                 processingState.instagramContainerId = null;
+                processingState.instagramStoryState = null;
             }
         } catch (igErr) {
             console.error(`[Social] Errore Instagram per ${docRef.id}:`, igErr);
             publishResult.instagram = { ok: false, error: igErr.message };
             processingState.instagramContainerId = null;
+            processingState.instagramStoryState = null;
             errors.push(`Instagram: ${igErr.message}`);
         }
     }
