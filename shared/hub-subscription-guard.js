@@ -247,7 +247,7 @@
                 try {
                     this.statusListenerUnsubscribe = db.collection('games_status').doc(this.gameId).onSnapshot(doc => {
                         const isInternalGame = ['fantaletteratura', 'palestra-di-riflessione', 'fuori-registro'].includes(this.gameId);
-                        const isEcosistemaGame = ['parla-con-me', 'il-mio-quaderno-alternativo'].includes(this.gameId);
+                        const isEcosistemaGame = ['parla-con-me', 'il-mio-quaderno-alternativo', 'quindici-minuti-scrittura'].includes(this.gameId);
                         const defaultFallbackPlans = isEcosistemaGame ? {
                             base: false,
                             viandante: false,

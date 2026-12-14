@@ -16,7 +16,8 @@
         { id: 'ops_storia', name: 'Ops! Operazione Storia', repo: 'ops-storia', url: 'https://prof-memmo.github.io/ops-storia/', type: 'gioco' },
         { id: 'l_oratore', name: "L'Oratore", repo: 'l-oratore', url: 'https://prof-memmo.github.io/l-oratore/', type: 'gioco' },
         { id: 'historygram', name: 'HistoryGram', repo: 'historygram', url: 'https://prof-memmo.github.io/historygram/', type: 'gioco' },
-        { id: 'la-ruota-geografica', name: 'La Ruota Geografica', repo: 'la-ruota-geografica', url: 'https://prof-memmo.github.io/la-ruota-geografica/', type: 'gioco' }
+        { id: 'la-ruota-geografica', name: 'La Ruota Geografica', repo: 'la-ruota-geografica', url: 'https://prof-memmo.github.io/la-ruota-geografica/', type: 'gioco' },
+        { id: 'quindici-minuti-scrittura', name: '15 Minuti di Laboratorio', repo: 'quindici-minuti-scrittura', url: 'https://prof-memmo.github.io/quindici-minuti-scrittura/', type: 'gioco' }
     ];
 
     const SaluteService = {

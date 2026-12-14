@@ -103,6 +103,16 @@ const ReleasesUI = {
             icon: 'fa-earth-europe',
             color: '#0ea5e9',
             description: 'Sfida a squadre per esplorare e spiegare la geografia generale in modo attivo e coinvolgente.'
+        },
+        {
+            id: 'quindici-minuti-scrittura',
+            name: '15 Minuti di Laboratorio',
+            repo: 'quindici-minuti-scrittura',
+            liveUrl: 'https://prof-memmo.github.io/quindici-minuti-scrittura/',
+            previewUrl: 'https://prof-memmo.github.io/quindici-minuti-scrittura/preview/',
+            icon: 'fa-pen-nib',
+            color: '#b45309',
+            description: 'Quindici minuti di laboratorio quotidiano di grammatica, corsivo NAI, analisi completa e scrittura alla LIM.'
         }
     ],
 
@@ -960,7 +970,8 @@ const ReleasesUI = {
                     'ops_storia': ['ops_users', 'ops_settings', 'hub_settings'],
                     'oratore': ['oratore_users', 'oratore_debates', 'hub_settings'],
                     'historygram': ['historygram_users', 'historygram_posts', 'hub_settings'],
-                    'ruota_geografica': ['la-ruota-geografica_settings', 'hub_settings']
+                    'ruota_geografica': ['la-ruota-geografica_settings', 'hub_settings'],
+                    'quindici-minuti-scrittura': ['games_status', 'hub_settings']
                 };
 
                 const targetCols = projectCollections[project.id] || ['hub_settings'];

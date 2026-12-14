@@ -910,6 +910,13 @@
                   <div class="materia-label" style="font-size: 0.75rem;">HistoryGram</div>
                   <div class="materia-value" id="counter-historygram" style="font-size: 1.2rem; margin-top: 2px;">--</div>
               </div>
+              <div class="hub-card hub-game-filter" id="game-filter-quindici-minuti" onclick="HubApp.filterByGameCard('15 Minuti di Laboratorio')" title="Filtra 15 Minuti di Laboratorio">
+                  <div class="game-filter-icon-wrap">
+                      <img src="shared/assets/branding/games/quindici-minuti-scrittura-badge.png" alt="15 Minuti di Laboratorio">
+                  </div>
+                  <div class="materia-label" style="font-size: 0.75rem;">15 Minuti</div>
+                  <div class="materia-value" id="counter-quindici-minuti" style="font-size: 1.2rem; margin-top: 2px;">--</div>
+              </div>
             </div>
             <button type="button" class="game-scroll-btn game-scroll-btn-right" onclick="document.getElementById('hub-game-filter-track').scrollBy({left: 240, behavior: 'smooth'})" aria-label="Scorri a destra" title="Scorri a destra">
               <i class="fa-solid fa-chevron-right"></i>
@@ -1006,6 +1013,7 @@
                     <option value="Il mio quaderno alternativo">Quaderno</option>
                     <option value="Fuori Registro">Fuori Reg.</option>
                     <option value="HistoryGram">HistoryGram</option>
+                    <option value="15 Minuti di Laboratorio">15 Minuti</option>
                   </select>
                 </th>
                 <th style="cursor:pointer; padding: 8px 6px; width: 130px; max-width: 135px;" onclick="HubApp.sortIscritti('piano')">
@@ -1212,6 +1220,7 @@
                 <option value="La Ruota Geografica">La Ruota Geografica</option>
                 <option value="Travel Agency">Travel Agency</option>
                 <option value="Il mio quaderno alternativo">Il mio quaderno alternativo</option>
+                <option value="15 Minuti di Laboratorio">15 Minuti di Laboratorio</option>
                 <option value="Fuori Registro">Fuori Registro</option>
               </optgroup>
               <optgroup label="Abbonamenti">
@@ -1373,6 +1382,10 @@
                   <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; color: #334155;">
                     <input type="checkbox" class="notif-game-cb" value="Il mio quaderno alternativo" checked onchange="window.NotificationsUI.onGameCbChange()">
                     <span>Il mio quaderno alternativo</span>
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; color: #334155;">
+                    <input type="checkbox" class="notif-game-cb" value="15 Minuti di Laboratorio" checked onchange="window.NotificationsUI.onGameCbChange()">
+                    <span>15 Minuti di Laboratorio</span>
                   </label>
                   <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; color: #334155;">
                     <input type="checkbox" class="notif-game-cb" value="Fuori Registro" checked onchange="window.NotificationsUI.onGameCbChange()">
@@ -1822,6 +1835,7 @@ I presenti Termini sono regolati dalla legge italiana e dal Regolamento UE 2016/
               <option value="La Ruota Geografica">La Ruota Geografica</option>
               <option value="Travel Agency">Travel Agency</option>
               <option value="Il mio quaderno alternativo">Il mio quaderno alternativo</option>
+              <option value="15 Minuti di Laboratorio">15 Minuti di Laboratorio</option>
               <option value="Fuori Registro">Fuori Registro</option>
             </select>
           </div>
@@ -1885,6 +1899,7 @@ I presenti Termini sono regolati dalla legge italiana e dal Regolamento UE 2016/
             <option value="La Ruota Geografica">🌍 La Ruota Geografica</option>
             <option value="Travel Agency">✈️ Travel Agency</option>
             <option value="Il mio quaderno alternativo">📖 Il mio quaderno alternativo</option>
+            <option value="15 Minuti di Laboratorio">✍️ 15 Minuti di Laboratorio</option>
             <option value="Fuori Registro">📝 Fuori Registro</option>
             <option value="Hub">🌐 Hub Centrale</option>
           </select>
@@ -3177,6 +3192,7 @@ Stiamo migliorando l'ecosistema. Torna tra poco!</textarea>
           <option value="oratore">🗣️ L'Oratore</option>
           <option value="historygram">📸 HistoryGram</option>
           <option value="la-ruota-geografica">🌍 La Ruota Geografica</option>
+          <option value="quindici-minuti-scrittura">✍️ 15 Minuti di Laboratorio</option>
         </select>
       </div>
 

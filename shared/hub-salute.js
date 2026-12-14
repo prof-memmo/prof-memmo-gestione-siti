@@ -31,7 +31,9 @@
         'l-oratore': 'l-oratore',
         'historygram': 'historygram',
         'la-ruota-geografica': 'la-ruota-geografica',
-        'la_ruota_geografica': 'la-ruota-geografica'
+        'la_ruota_geografica': 'la-ruota-geografica',
+        'quindici-minuti-scrittura': 'quindici-minuti-scrittura',
+        'quindici_minuti_scrittura': 'quindici-minuti-scrittura'
     };
 
     function detectProjectId() {
@@ -51,6 +53,7 @@
             if (path.includes('/l-oratore') || host.includes('oratore')) return 'l_oratore';
             if (path.includes('/historygram') || host.includes('historygram')) return 'historygram';
             if (path.includes('/la-ruota-geografica') || host.includes('ruota')) return 'la-ruota-geografica';
+            if (path.includes('/quindici-minuti-scrittura') || host.includes('quindici-minuti')) return 'quindici-minuti-scrittura';
             if (path.includes('/prof-memmo-gestione-siti') || host.includes('gestionesiti')) return 'hub_admin';
             if (path.includes('/prof-memmo-games') || path.includes('/games') || host.includes('profmemmo')) return 'hub_vetrina';
         } catch (e) {}

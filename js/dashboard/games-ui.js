@@ -21,7 +21,8 @@ const GamesUI = {
             { id: 'parla-con-me', name: 'Parla con Me' },
             { id: 'la-ruota-geografica', name: 'La Ruota Geografica' },
             { id: 'fuori-registro', name: 'Fuori Registro' },
-            { id: 'historygram', name: 'HistoryGram' }
+            { id: 'historygram', name: 'HistoryGram' },
+            { id: 'quindici-minuti-scrittura', name: '15 Minuti di Laboratorio' }
         ];
 
         this.defaultGames = defaultGames;
@@ -165,7 +166,8 @@ const GamesUI = {
                 'l-oratore': { shortDesc: "192 carte, mazzi tematici e sfide di retorica, oratoria e debate per LIM e classe (QCER A1-C2).", longDesc: "Sfide di oratoria, retorica viva e pensiero critico. 192 incipit persuasivi suddivisi su 8 mazzi tematici per la scuola secondaria.", materia: "Retorica / Debate / Italiano", giocatori: "Classe / LIM / Squadre", durata: "15-45 min", obiettivi: "Argomentazione, public speaking, pensiero critico", classe: "Sec. 1° e 2° grado", uso: "Classe, LIM" },
                 'la-ruota-geografica': { shortDesc: "Sfida a squadre per imparare la geografia generale in modo attivo tra ruote, sfide e creatività.", longDesc: "Sfida a squadre per imparare la geografia generale in modo attivo e coinvolgente. Due ruote (Modalità e Categorie), 192 prove e timer per spiegare, mimare, disegnare e sfidarsi in classe o alla LIM.", materia: "Geografia", giocatori: "Classe / Squadre", durata: "30-45 min", obiettivi: "Geografia generale, competenze comunicative, debate, creatività", classe: "Scuola secondaria di 1° grado", uso: "Classe, LIM" },
                 'la-roulette': { shortDesc: "Sfida a squadre per esplorare in modo casuale e interattivo diverse destinazioni del mondo.", longDesc: "Sfida a squadre per esplorare in modo casuale e interattivo diverse destinazioni del mondo.", materia: "Geografia", giocatori: "Classe intera (squadre)", durata: "30-45 min", obiettivi: "Ripasso, esplorazione rapida", classe: "Sec. di 1° grado", uso: "Classe, Ripasso" },
-                'historygram': { shortDesc: "Il social network didattico della storia tra moti dell'800 e sfide del XVI secolo.", longDesc: "Il social network della storia: Revolution Influencer ('800) e Riforma vs Controriforma ('500). Post, like-follower e flame storici con supervisione del docente.", materia: "Storia", giocatori: "Squadre / Classe", durata: "1-2 ore", obiettivi: "Pensiero critico, fonti, debate", classe: "2ª e 3ª Sec. di 1° grado", uso: "LIM, Classe, Smartphone" }
+                'historygram': { shortDesc: "Il social network didattico della storia tra moti dell'800 e sfide del XVI secolo.", longDesc: "Il social network della storia: Revolution Influencer ('800) e Riforma vs Controriforma ('500). Post, like-follower e flame storici con supervisione del docente.", materia: "Storia", giocatori: "Squadre / Classe", durata: "1-2 ore", obiettivi: "Pensiero critico, fonti, debate", classe: "2ª e 3ª Sec. di 1° grado", uso: "LIM, Classe, Smartphone" },
+                'quindici-minuti-scrittura': { shortDesc: "Quindici minuti al giorno di grammatica, corsivo, analisi completa e scrittura alla LIM o su scheda A4.", longDesc: "Il laboratorio quotidiano di grammatica e riflessione sulla lingua italiana per la Secondaria di 1° grado e l'alfabetizzazione NAI (Modulo 0, Classe Prima, Seconda e Terza): slide LIM passo-passo, soluzioni immediate per il docente, Variante Sfida +, cooperative learning orale e stampa A4 su foglio singolo.", materia: "Italiano / Grammatica / NAI", giocatori: "Classe / Coppie / LIM", durata: "15 min al giorno", obiettivi: "Alfabetizzazione, morfologia, analisi logica e del periodo, lessico e stile", classe: "Sec. di 1° grado e NAI", uso: "Classe, LIM, Quaderno, Stampa A4" }
             };
             const defs = defaultGamesData[gameId] || {};
 
@@ -241,8 +243,8 @@ const GamesUI = {
                     if (data.isFreeBaseVersion !== undefined) {
                         allowed.base = data.isFreeBaseVersion === true;
                     }
-                    if (gameId === 'l-oratore' || gameId === 'il-mio-quaderno-alternativo' || gameId === 'historygram' || gameId === 'parla-con-me') {
-                        // L'Oratore, Il mio quaderno alternativo, HistoryGram e Parla con Me sono rigorosamente esclusivi di Piano Ecosistema Completo
+                    if (gameId === 'l-oratore' || gameId === 'il-mio-quaderno-alternativo' || gameId === 'historygram' || gameId === 'parla-con-me' || gameId === 'quindici-minuti-scrittura') {
+                        // L'Oratore, Il mio quaderno alternativo, HistoryGram, Parla con Me e 15 Minuti di Laboratorio sono rigorosamente esclusivi di Piano Ecosistema Completo
                         allowed.base = false;
                         allowed.viandante = false;
                         allowed.docente_didattico = false;
