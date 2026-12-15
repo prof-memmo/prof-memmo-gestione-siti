@@ -655,7 +655,8 @@ const PortalApp = {
                             ops_storia: { enabled: true },
                             l_oratore: { enabled: true },
                             historygram: { enabled: true },
-                            la_ruota_geografica: { enabled: true }
+                            la_ruota_geografica: { enabled: true },
+                            quindici_minuti_scrittura: { enabled: true }
                         }
                     };
                     await window.fbDb.hub.collection("hub_users").doc(this.user.uid).set(adminProfile, {merge: true});
@@ -793,6 +794,8 @@ const PortalApp = {
                     'quaderno_alternativo': isPreview ? 'https://prof-memmo.github.io/games/preview/quaderno-alternativo.html' : 'https://prof-memmo.github.io/games/quaderno-alternativo.html',
                     'parla-con-me': isPreview ? 'https://prof-memmo.github.io/games/preview/parla-con-me.html' : 'https://prof-memmo.github.io/games/parla-con-me.html',
                     'parla_con_me': isPreview ? 'https://prof-memmo.github.io/games/preview/parla-con-me.html' : 'https://prof-memmo.github.io/games/parla-con-me.html',
+                    'quindici-minuti-scrittura': isPreview ? 'https://prof-memmo.github.io/quindici-minuti-scrittura/preview/' : 'https://prof-memmo.github.io/quindici-minuti-scrittura/',
+                    'quindici_minuti_scrittura': isPreview ? 'https://prof-memmo.github.io/quindici-minuti-scrittura/preview/' : 'https://prof-memmo.github.io/quindici-minuti-scrittura/',
                     'prezzi': isPreview ? 'https://prof-memmo.github.io/games/preview/prezzi.html' : 'https://prof-memmo.github.io/games/prezzi.html',
                     'prezzi.html': isPreview ? 'https://prof-memmo.github.io/games/preview/prezzi.html' : 'https://prof-memmo.github.io/games/prezzi.html',
                     'profilo': isPreview ? 'https://prof-memmo.github.io/games/preview/profilo.html' : 'https://prof-memmo.github.io/games/profilo.html',
@@ -1091,7 +1094,8 @@ const PortalApp = {
             { id: 'ops_storia', title: 'OPS Storia', icon: 'fa-hourglass', color: '#eab308', desc: 'Missioni storiche a tempo.' },
             { id: 'l_oratore', title: "L'Oratore", icon: 'fa-microphone-lines', color: '#d97706', desc: 'Sfide di retorica, oratoria e debate (QCER A1-C2).' },
             { id: 'historygram', title: 'HistoryGram', icon: 'fa-feather-pointed', color: '#833ab4', desc: "Social network della storia: Revolution Influencer ('800) e Riforma vs Controriforma ('500)." },
-            { id: 'la_ruota_geografica', title: 'La Ruota Geografica', icon: 'fa-earth-europe', color: '#0ea5e9', desc: 'Sfida a squadre per esplorare la geografia generale in modo attivo e coinvolgente.' }
+            { id: 'la_ruota_geografica', title: 'La Ruota Geografica', icon: 'fa-earth-europe', color: '#0ea5e9', desc: 'Sfida a squadre per esplorare la geografia generale in modo attivo e coinvolgente.' },
+            { id: 'quindici_minuti_scrittura', title: '15 Minuti di Laboratorio', icon: 'fa-pen-nib', color: '#b45309', desc: 'Laboratorio quotidiano di grammatica, scrittura e riflessione sulla lingua per LIM e quaderno.' }
         ];
 
         allPlatforms.forEach(p => {
@@ -1131,7 +1135,9 @@ const PortalApp = {
             'l_oratore': 'https://prof-memmo.github.io/l-oratore/index.html',
             'historygram': 'https://prof-memmo.github.io/historygram/index.html',
             'la_ruota_geografica': 'https://prof-memmo.github.io/la-ruota-geografica/index.html',
-            'la-ruota-geografica': 'https://prof-memmo.github.io/la-ruota-geografica/index.html'
+            'la-ruota-geografica': 'https://prof-memmo.github.io/la-ruota-geografica/index.html',
+            'quindici_minuti_scrittura': 'https://prof-memmo.github.io/quindici-minuti-scrittura/index.html',
+            'quindici-minuti-scrittura': 'https://prof-memmo.github.io/quindici-minuti-scrittura/index.html'
         };
         if (urls[gameId]) {
             window.location.href = urls[gameId];

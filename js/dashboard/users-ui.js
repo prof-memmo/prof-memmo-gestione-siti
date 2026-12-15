@@ -51,6 +51,7 @@ const UsersUI = {
         setHtml('counter-quaderno', stats.quaderno);
         setHtml('counter-fuoriregistro', stats.fuoriregistro);
         setHtml('counter-historygram', stats.historygram);
+        setHtml('counter-quindici-minuti', stats.quindiciminuti);
         setHtml('counter-studenti', stats.studenti);
         setHtml('counter-docenti', stats.docenti);
         setHtml('counter-viandanti', stats.viandanti);
@@ -181,6 +182,7 @@ const UsersUI = {
                 .replace("La Roulette", 'Ruota Geo')
                 .replace("Travel Agency", 'Travel')
                 .replace("Il mio quaderno alternativo", 'Quaderno')
+                .replace("15 Minuti di Laboratorio", '15 Minuti')
                 .replace("Fuori Registro", 'Fuori Reg.');
 
             const gameParts = rawGioco.split(' / ').map(s => s.trim()).filter(Boolean);
@@ -194,6 +196,7 @@ const UsersUI = {
                 'Ruota Geo': { name: 'La Ruota Geografica', color: '#0ea5e9', icon: 'fa-earth-europe' },
                 'Travel': { name: 'Travel Agency', color: '#06b6d4', icon: 'fa-plane' },
                 'Quaderno': { name: 'Il mio quaderno alternativo', color: '#84cc16', icon: 'fa-book-bookmark' },
+                '15 Minuti': { name: '15 Minuti di Laboratorio', color: '#b45309', icon: 'fa-pen-nib' },
                 'Fuori Reg.': { name: 'Fuori Registro', color: '#f43f5e', icon: 'fa-file-lines' },
                 'Ecosistema': { name: 'Ecosistema Globale', color: '#6366f1', icon: 'fa-globe' }
             };
@@ -597,7 +600,7 @@ const UsersUI = {
                     const planLower = String(newPlan).toLowerCase();
                     let updatedGiochi = [];
                     if (planLower === 'docente_ecosistema' || planLower.includes('ecosistema')) {
-                        updatedGiochi = ['La Rotta degli Eroi', 'La Corte della Commedia', 'FantaLetteratura', 'Palestra di Riflessione', 'Ops! Operazione Storia', "L'Oratore", 'HistoryGram', 'La Ruota Geografica', 'Travel Agency', 'Il mio quaderno alternativo', 'Fuori Registro'];
+                        updatedGiochi = ['La Rotta degli Eroi', 'La Corte della Commedia', 'FantaLetteratura', 'Palestra di Riflessione', 'Ops! Operazione Storia', "L'Oratore", 'HistoryGram', 'La Ruota Geografica', 'Travel Agency', 'Il mio quaderno alternativo', '15 Minuti di Laboratorio', 'Fuori Registro'];
                     } else if (planLower === 'docente_didattico' || planLower.includes('didattic')) {
                         updatedGiochi = ['FantaLetteratura', 'Palestra di Riflessione', 'Ops! Operazione Storia', 'Fuori Registro'];
                     } else if (planLower === 'viandante' || planLower.includes('viandante')) {

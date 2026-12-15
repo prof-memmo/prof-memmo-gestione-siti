@@ -206,6 +206,7 @@ const CrossProjectsService = {
                     if (data.platforms.travel_agency?.enabled || data.platforms.travel_users?.enabled || data.platforms['travel-agency']?.enabled) userGiochi.push('Travel Agency');
                     if (data.platforms.quaderno_alternativo?.enabled || data.platforms['il-mio-quaderno-alternativo']?.enabled || data.platforms.quaderno_users?.enabled) userGiochi.push('Il mio quaderno alternativo');
                     if (data.platforms.parla_con_me?.enabled || data.platforms['parla-con-me']?.enabled) userGiochi.push('Parla con Me');
+                    if (data.platforms.quindici_minuti_scrittura?.enabled || data.platforms['quindici-minuti-scrittura']?.enabled) userGiochi.push('15 Minuti di Laboratorio');
                     if (data.platforms.fuori_registro?.enabled || data.platforms['fuori-registro']?.enabled || data.platforms.fuoriregistro_users?.enabled) userGiochi.push('Fuori Registro');
                 }
 
@@ -215,7 +216,7 @@ const CrossProjectsService = {
                 const planLower = String(userPlan).toLowerCase();
                 let planDefault = [];
                 if (userRole === 'admin' || planLower === 'docente_ecosistema' || planLower.includes('ecosistema') || planLower.includes('completo')) {
-                    planDefault = ['La Rotta degli Eroi', 'La Corte della Commedia', 'FantaLetteratura', 'Palestra di Riflessione', 'Ops! Operazione Storia', "L'Oratore", 'HistoryGram', 'La Ruota Geografica', 'Travel Agency', 'Il mio quaderno alternativo', 'Parla con Me', 'Fuori Registro'];
+                    planDefault = ['La Rotta degli Eroi', 'La Corte della Commedia', 'FantaLetteratura', 'Palestra di Riflessione', 'Ops! Operazione Storia', "L'Oratore", 'HistoryGram', 'La Ruota Geografica', 'Travel Agency', 'Il mio quaderno alternativo', 'Parla con Me', '15 Minuti di Laboratorio', 'Fuori Registro'];
                 } else if (planLower === 'docente_didattico' || planLower.includes('didattic')) {
                     planDefault = ['FantaLetteratura', 'Palestra di Riflessione', 'Ops! Operazione Storia', 'Fuori Registro'];
                 } else if (planLower === 'viandante' || planLower.includes('viandante') || planLower.includes('pellegrino')) {
@@ -298,7 +299,7 @@ const CrossProjectsService = {
 
         let cDocenti = 0, cViandanti = 0;
         let cEroi = 0, cCommedia = 0, cFanta = 0, cPalestra = 0, cOps = 0, cOratore = 0;
-        let cRuota = 0, cTravel = 0, cQuaderno = 0, cFuoriRegistro = 0, cHistorygram = 0;
+        let cRuota = 0, cTravel = 0, cQuaderno = 0, cFuoriRegistro = 0, cHistorygram = 0, cQuindiciMinuti = 0;
 
         hubUsers.forEach(u => {
             if (u.ruolo === 'docente' || u.ruolo === 'admin') {
@@ -319,6 +320,7 @@ const CrossProjectsService = {
             if (gStr.includes('quaderno')) cQuaderno++;
             if (gStr.includes('fuori') || gStr.includes('registro')) cFuoriRegistro++;
             if (gStr.includes('history') || gStr.includes('histori')) cHistorygram++;
+            if (gStr.includes('15 minuti') || gStr.includes('quindici')) cQuindiciMinuti++;
         });
 
         result.users = hubUsers;
@@ -334,6 +336,7 @@ const CrossProjectsService = {
             quaderno: cQuaderno,
             fuoriregistro: cFuoriRegistro,
             historygram: cHistorygram,
+            quindiciminuti: cQuindiciMinuti,
             studenti: totalRosterStudents,
             docenti: cDocenti,
             viandanti: cViandanti,

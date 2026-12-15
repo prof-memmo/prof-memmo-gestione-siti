@@ -68,6 +68,7 @@ const HubApp = {
         if(window.GamesUI) window.GamesUI.init();
         if(window.PaymentsUI) window.PaymentsUI.init();
         if(window.NewsletterUI) window.NewsletterUI.init();
+        if(window.SocialUI) window.SocialUI.init();
         if(window.EcosistemaUI) window.EcosistemaUI.init();
         if(window.ImpostazioniUI) window.ImpostazioniUI.init();
         if(window.DiagnosticsUI) window.DiagnosticsUI.init();
@@ -224,6 +225,7 @@ const HubApp = {
             else if (gameName.includes('Quaderno')) targetId = 'game-filter-quaderno';
             else if (gameName.includes('Fuori')) targetId = 'game-filter-fuori-registro';
             else if (gameName.includes('History') || gameName.includes('history') || gameName.includes('histori')) targetId = 'game-filter-historygram';
+            else if (gameName.includes('15 Minuti') || gameName.includes('Quindici') || gameName.includes('quindici')) targetId = 'game-filter-quindici-minuti';
         }
         const activeCard = document.getElementById(targetId);
         if (activeCard) {
@@ -347,6 +349,8 @@ const HubApp = {
         "L'Oratore": `Oggetto: Richiesta Approvata - Benvenuto su L'Oratore! 🎙️\n\nGentile Docente,\n\nla tua richiesta di accesso a L'Oratore è stata approvata con successo!\n\nPuoi ora condurre le tue classi nelle sfide di oratoria, retorica viva e debate alla LIM con le 192 carte tematiche e i livelli QCER A1-C2.\n\nAccedi alla piattaforma:\nhttps://prof-memmo.github.io/l-oratore/\n\nBuona retorica e buone sfide in classe,\nProf. Memmo`,
         
         "La Ruota Geografica": `Oggetto: Richiesta Approvata - Benvenuto su La Ruota Geografica! 🌍\n\nGentile Docente,\n\nla tua richiesta di accesso a La Ruota Geografica è stata approvata con successo!\n\nPuoi ora guidare le tue classi nella sfida a squadre per esplorare la geografia generale in modo attivo, tra le due ruote, le 192 prove didattiche e il timer alla LIM.\n\nAccedi alla piattaforma:\nhttps://prof-memmo.github.io/la-ruota-geografica/\n\nBuon viaggio didattico e buone sfide in classe,\nProf. Memmo`,
+
+        "15 Minuti di Laboratorio": `Oggetto: Richiesta Approvata - Benvenuto su 15 Minuti di Laboratorio! ✍️\n\nGentile Docente,\n\nla tua richiesta di accesso a 15 Minuti di Laboratorio (Grammatica e riflessione sulla lingua) è stata approvata con successo!\n\nPuoi ora avviare il laboratorio quotidiano alla LIM o stampare le singole schede A4 per i percorsi Modulo 0 (Alfabetizzazione NAI e corsivo), Classe Prima, Classe Seconda e Classe Terza, con soluzioni immediate e Variante Sfida +.\n\nAccedi alla piattaforma:\nhttps://prof-memmo.github.io/quindici-minuti-scrittura/\n\nBuon lavoro quotidiano in classe,\nProf. Memmo`,
 
         'abbonamento_attivo': `Oggetto: Il tuo abbonamento Prof. Memmo è attivo 🎉\n\nCiao [NOME],\n\nil tuo abbonamento all'Ecosistema Prof. Memmo è stato attivato con successo.\n\nPiano attivo: [PIANO]\n\nAccedi subito al tuo profilo e a tutte le piattaforme abilitate:\nhttps://prof-memmo.github.io/games/profilo.html\n\nA presto,\nProf. Memmo`,
 

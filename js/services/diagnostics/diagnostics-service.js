@@ -135,6 +135,19 @@ const DiagnosticsService = {
             db_collections: ['la-ruota-geografica_settings'],
             icon: 'fa-earth-europe',
             description: 'Sfida a squadre per esplorare la geografia generale in modo interattivo e coinvolgente.'
+        },
+        {
+            id: 'quindici-minuti-scrittura',
+            name: '15 Minuti di Laboratorio',
+            repo: 'quindici-minuti-scrittura',
+            url: 'https://prof-memmo.github.io/quindici-minuti-scrittura/',
+            type: 'gioco',
+            active: true,
+            diagnostics_active: true,
+            db_collection: 'games_status',
+            db_collections: ['games_status', 'hub_settings'],
+            icon: 'fa-pen-nib',
+            description: 'Quindici minuti di laboratorio quotidiano di grammatica, scrittura e riflessione sulla lingua alla LIM.'
         }
     ],
 

@@ -28,7 +28,8 @@ const NotificationsUI = {
                     { name: 'Ops! Operazione Storia' },
                     { name: "L'Oratore" },
                     { name: "HistoryGram" },
-                    { name: "La Ruota Geografica" }
+                    { name: "La Ruota Geografica" },
+                    { name: "15 Minuti di Laboratorio" }
                 ];
             }
 
