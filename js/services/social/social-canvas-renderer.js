@@ -371,30 +371,25 @@
             ...signsForPart.map(z => loadZodiacSvgImage(z.id, palette.accent, 2.8))
         ]);
 
-        // Eyebrow: PARTE 1 DI 2
+        // Main Title (senza dicitura "Parte 1 di 2")
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillStyle = palette.accent;
-        ctx.font = `800 28px ${FONT_SANS}`;
-        ctx.fillText(`PARTE ${part} DI 2`, 540, 108);
-
-        // Main Title
         ctx.fillStyle = palette.text;
-        ctx.font = `900 76px ${FONT_TITLE}`;
-        ctx.fillText("L'OROSCOPO DI", 540, 166);
-        ctx.fillText('PROF. MEMMO', 540, 250);
+        ctx.font = `900 80px ${FONT_TITLE}`;
+        ctx.fillText("L'OROSCOPO DI", 540, 118);
+        ctx.fillText('PROF. MEMMO', 540, 206);
 
         // Period
         const periodLabel = (edition && edition.periodLabel) ? String(edition.periodLabel) : '1–15 Gennaio';
-        ctx.fillStyle = palette.sub;
-        ctx.font = `700 38px ${FONT_SANS}`;
-        ctx.fillText(periodLabel, 540, 358);
+        ctx.fillStyle = palette.accent;
+        ctx.font = `800 40px ${FONT_SANS}`;
+        ctx.fillText(periodLabel, 540, 322);
 
         // 3x2 grid of the 6 zodiac signs
         const cols = [245, 540, 835];
-        const rows = [520, 755];
-        const iconW = 104;
-        const iconH = 85;
+        const rows = [492, 738];
+        const iconW = 108;
+        const iconH = 88;
 
         signsForPart.forEach((z, idx) => {
             const cx = cols[idx % 3];

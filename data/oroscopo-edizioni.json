@@ -17,7 +17,11 @@
       },
       "palette": "pearl",
       "astroNotes": "Sole e Luna Nuova (7 gennaio) in Capricorno; Venere entra in Sagittario il 7 gennaio; Marte staziona retrogrado in Vergine il 10 gennaio; Mercurio entra in Acquario il 12–13 gennaio; Giove retrogrado in Leone; Saturno in Ariete; Primo Quarto di Luna in Ariete il 15 gennaio.",
-      "storySigns": ["ariete", "bilancia", "capricorno"],
+      "storySigns": [
+        "ariete",
+        "bilancia",
+        "capricorno"
+      ],
       "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
       "storyInviteSubline": "Parte 1 (Ariete–Vergine) · Parte 2 (Bilancia–Pesci)",
       "captions": {
@@ -180,6 +184,561 @@
           "storyHook": "Fantasia accesa, ma non perdere la bussola!",
           "storyBody": "Come **Jules Verne** in *Ventimila leghe sotto i mari* (**1869–1870**), unisci immaginazione e strumenti precisi.",
           "source": "Jules Verne, Vingt mille lieues sous les mers (pubblicato a puntate 1869–1870, in volume 1870, Pierre-Jules Hetzel)."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_01b",
+      "year": 2027,
+      "month": 1,
+      "half": 2,
+      "periodLabel": "16–31 Gennaio 2027",
+      "periodShort": "16–31 Gennaio",
+      "publishDate": "2027-01-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Il Sole entra in Acquario il 20 gennaio; Luna Piena in Leone il 22 gennaio; Ultimo Quarto in Scorpione il 29 gennaio; Mercurio in Acquario (entra in Pesci il 31 gennaio); Marte retrogrado in Vergine; Venere in Sagittario.",
+      "storySigns": [
+        "toro",
+        "scorpione",
+        "acquario"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–31 Gennaio 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di gennaio tra il Sole che entra in Acquario e la Luna Piena in Leone del 22: sei storie vere tra musica, storia, scienza e letteratura per chiudere il mese con stile.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nQuale tra questi sei segni è il tuo? Ti ci ritrovi? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–31 Gennaio 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nDal Sole in Acquario fino al 31 gennaio: sei nuovi racconti veri tra teatro greco, gialli, grandi rotte e matematica, con qualche dritta ironica per questi giorni.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale episodio storico ti ha incuriosito di più 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Letteratura #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **20 gennaio** il Sole in Acquario ti restituisce aria fresca e la **Luna Piena in Leone del 22** accende la voglia di rimetterti al centro della scena. Energia altissima, ma guai a bruciarla in polemiche sterili.",
+            "Nel **1231**, con le **Costituzioni di Melfi**, **Federico II di Svevia** — chiamato dai contemporanei *Stupor Mundi* — riorganizzò il Regno di Sicilia puntando su leggi scritte, cultura e diplomazia invece che sulla sola forza delle armi, parlando sei lingue e accogliendo studiosi da tutto il Mediterraneo.",
+            "In queste due settimane il vero colpo di genio non è imporsi a voce alta: è mettere in ordine le regole del gioco e conquistare tutti con la lucidità."
+          ],
+          "storyHook": "La Luna Piena del 22 gennaio riaccende la tua grinta!",
+          "storyBody": "Come **Federico II di Svevia** nel **1231**, vinci con leggi chiare e diplomazia, non alzando la voce.",
+          "source": "Federico II di Svevia, Liber Augustalis / Costituzioni di Melfi (1231); Enciclopedia Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Il Sole che passa in Acquario il 20 gennaio ti porta qualche cambio di programma imprevisto: prima di irrigidirti, ricorda che un aggiustamento ben fatto non rovina l’opera, la accorda meglio.",
+            "Nella sua bottega di Cremona, durante il celebre periodo d’oro tra il **1700 e il 1720**, **Antonio Stradivari** costruì violini rimasti insuperati non per un trucco magico segreto, ma grazie alla selezione paziente dell’abete rosso, alla precisione degli spessori e a decenni di ascolto continuo del suono.",
+            "Non avere fretta di chiudere tutto entro fine gennaio: le cose fatte bene chiedono stagionatura, orecchio fino e la calma di chi conosce il proprio mestiere."
+          ],
+          "storyHook": "Qualche cambio di programma a fine gennaio?",
+          "storyBody": "Niente fretta: come **Antonio Stradivari** a Cremona, le opere migliori nascono dalla pazienza e dall’orecchio fino.",
+          "source": "Museo del Violino di Cremona; biografia di Antonio Stradivari (1644–1737), Enciclopedia Treccani."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Con **Sole e Mercurio in Acquario** dal 20 gennaio la mente viaggia a velocità doppia: battute brillanti, collegamenti fulminei e voglia di imparare cose nuove. Attenzione solo a non lasciare tre spartiti aperti a metà.",
+            "Il **27 gennaio 1756** nasceva a Salisburgo **Wolfgang Amadeus Mozart**. Dietro la grazia apparentemente spontanea di capolavori come *Le nozze di Figaro* (1786) c’erano ore di studio serrato, un orecchio prodigioso e una capacità ironica di cogliere i tic umani in poche battute musicali.",
+            "Sfrutta questa seconda metà di gennaio per dare ritmo alle tue idee migliori: la leggerezza più elegante è sempre quella che nasconde una preparazione impeccabile."
+          ],
+          "storyHook": "Sole e Mercurio in Acquario: mente a velocità doppia!",
+          "storyBody": "Come **Mozart** (nato il **27 gennaio 1756**), ricorda che la leggerezza più brillante poggia sempre su ottimo studio.",
+          "source": "Wolfgang Amadeus Mozart, nascita 27 gennaio 1756 (Salisburgo), Le nozze di Figaro (Vienna, 1786); Treccani."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Dopo un inizio mese un po’ faticoso, dal **20 gennaio** l’opposizione del Sole si scioglie e torni a respirare. È il momento giusto per difendere i tuoi tempi senza sentirti obbligato a dire sempre di sì a tutti.",
+            "Il **25 gennaio 1882** nasceva a Londra **Virginia Woolf**. Nel celebre saggio *Una stanza tutta per sé* (**1929**) dimostrò che il talento e la concentrazione non bastano da soli: servono anche autonomia concreta, silenzio e uno spazio protetto dove i pensieri possano prendere forma.",
+            "In questi giorni ritagliati la tua «stanza tutta per te» — anche solo mezz’ora senza notifiche — e vedrai tornare chiarezza ed entusiasmo."
+          ],
+          "storyHook": "Dal 20 gennaio si torna finalmente a respirare.",
+          "storyBody": "Prendi esempio da **Virginia Woolf** (nata il **25 gennaio 1882**): proteggi il tuo spazio e i tuoi ritmi.",
+          "source": "Virginia Woolf, A Room of One's Own (1929); nascita 25 gennaio 1882 (Londra), Encyclopaedia Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 22 gennaio** accende i riflettori su di te: energia magnetica, voglia di riconoscimento e qualche discussione vivace se qualcuno prova a metterti in ombra. Il segreto è trasformare il carisma in generosità.",
+            "A Firenze, tra il **1469 e il 1492**, **Lorenzo il Magnifico** consolidò il prestigio della sua città non solo con la politica, ma trasformandola in un laboratorio vivo di arte, poesia e diplomazia, firmando nel 1490 i versi celebri *«Chi vuol esser lieto, sia: di doman non c’è certezza»*.",
+            "Usa i riflettori di fine gennaio per valorizzare anche chi lavora accanto a te: quando sai fare squadra, la scena diventa tutta tua senza sforzo."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 22 gennaio!",
+          "storyBody": "Riflettori accesi su di te: come **Lorenzo il Magnifico**, usa il carisma per creare armonia e valorizzare chi hai vicino.",
+          "source": "Lorenzo de' Medici, Canzona di Bacco / Trionfo di Bacco e Arianna (1490); Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con **Marte retrogrado** nel tuo segno la parola d’ordine di fine gennaio è taratura fine: se qualcosa rallenta, non è un segnale di stop, ma l’occasione per eliminare interferenze inutili.",
+            "Il **12 dicembre 1901**, dopo anni di prove ostinate tra Bologna e l’Inghilterra, **Guglielmo Marconi** riuscì a ricevere a Terranova il primo segnale radio transatlantico partito dalla Cornovaglia — tre brevi punti della lettera «S» in codice Morse — sfidando chi riteneva impossibile superare la curvatura terrestre.",
+            "Non scoraggiarti se i risultati sembrano arrivare a piccoli segnali: continua a calibrare bene l’antenna, perché il messaggio sta già attraversando l’oceano."
+          ],
+          "storyHook": "Qualcosa rallenta? È solo questione di taratura.",
+          "storyBody": "Come **Guglielmo Marconi** nel **1901**, anche un piccolo segnale arriva lontanissimo se continui a calibrare bene l’antenna.",
+          "source": "Fondazione Guglielmo Marconi; trasmissione transatlantica del 12 dicembre 1901 e Premio Nobel per la Fisica (1909)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Appena il Sole entra in Acquario il **20 gennaio**, la bilancia ritrova smalto, ironia e buoni alleati. Ti verrà voglia di mettere d’accordo tutti, ma ricorda che non ogni compromesso è davvero giusto.",
+            "Nell’*Antigone*, rappresentata ad Atene intorno al **442 a.C.**, **Sofocle** mise in scena lo scontro tra il decreto del re Creonte e il dovere morale della protagonista: un capolavoro che insegna come l’equilibrio autentico non nasca dal compiacere chiunque, ma dal coraggio di assumersi le proprie ragioni.",
+            "In questi giorni scegli con eleganza la tua posizione: dire un «no» cortese e ben argomentato vale molto più di un «sì» detto a denti stretti."
+          ],
+          "storyHook": "Dal 20 gennaio il cielo torna finalmente dalla tua parte!",
+          "storyBody": "Come nell’*Antigone* di **Sofocle** (**442 a.C.**), ricorda che l’equilibrio vero non è dire sempre di sì a tutti.",
+          "source": "Sofocle, Antigone (Atene, c. 442 a.C.); Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Verso l’**Ultimo Quarto nel tuo segno del 29 gennaio** lo sguardo si fa ancora più penetrante: noti contraddizioni, sfumature e dettagli che gli altri saltano a piè pari. Usali per capire, non per processare.",
+            "Il **19 gennaio 1809** nasceva a Boston **Edgar Allan Poe**, che con *I delitti della Rue Morgue* (**1841**) inaugurò il racconto poliziesco moderno: il suo investigatore Auguste Dupin non si fida mai del primo sospetto spettacolare, ma smonta il mistero con calma, osservazione e logica ferrea.",
+            "Prima di trarre conclusioni definitive su una persona o una situazione, fai come Dupin: metti in fila gli indizi veri e lascia da parte i film mentali."
+          ],
+          "storyHook": "Occhio clinico e sospetti pronti a scattare?",
+          "storyBody": "Prima di trarre conclusioni, usa il metodo di **Edgar Allan Poe** (nato il **19 gennaio 1809**): solo indizi veri, niente film mentali.",
+          "source": "Edgar Allan Poe, The Murders in the Rue Morgue (1841); nascita 19 gennaio 1809 (Boston), Britannica."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Con **Venere nel tuo segno** per tutta questa seconda metà di gennaio e il Sole amico in Acquario, l’entusiasmo è contagioso: ottime intese, voglia di muoversi e idee che chiedono orizzonti larghi.",
+            "Tra il **1519 e il 1522** la spedizione avviata da **Ferdinando Magellano** e raccontata nel diario minuzioso del vicentino **Antonio Pigafetta** completò la prima circumnavigazione del globo, dimostrando che per trovare uno stretto sconosciuto servono sia coraggio di esplorare sia la pazienza di tenere aggiornato il diario di bordo.",
+            "Segui pure la tua sete di novità fino al 31 gennaio, ma non dimenticare la mappa e gli appunti: anche le imprese epiche hanno bisogno di rotta."
+          ],
+          "storyHook": "Venere nel tuo segno: voglia di orizzonti larghi!",
+          "storyBody": "Esplora pure senza paura, ma come **Antonio Pigafetta** nella spedizione di **Magellano**, tieni aggiornato il diario di bordo.",
+          "source": "Antonio Pigafetta, Relazione del primo viaggio intorno al mondo (1519–1522); Enciclopedia Treccani."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Il **20 gennaio** il Sole saluta il tuo segno dopo averti dato una spinta solida: ora è tempo di raccogliere i primi frutti concreti e alleggerire il tono, senza trasformare ogni giornata in un’assemblea di condominio.",
+            "Il **17 gennaio 1706** nasceva a Boston **Benjamin Franklin**: tipografo, scienziato inventore del parafulmine (**1752**) e brillante diplomatico, teneva un taccuino con tredici virtù da allenare una settimana alla volta — ma era il primo a riderci sopra quando l’ordine gli sfuggiva di mano.",
+            "Concediti la stessa intelligenza pragmatica: disciplina sì, ma condita con un po’ di autoironia, che scarica i fulmini prima ancora che cadano."
+          ],
+          "storyHook": "Disciplina al top, ma prenditi meno sul serio!",
+          "storyBody": "Come **Benjamin Franklin** (nato il **17 gennaio 1706**), unisci pragmatismo e autoironia: è il miglior parafulmine di gennaio.",
+          "source": "Benjamin Franklin, Autobiography (1791); nascita 17 gennaio 1706 (Boston), esperimenti elettrici 1752."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Buon compleanno anticipato! Dal **20 gennaio** il Sole entra nel tuo segno accanto a Mercurio: originalità a mille, voglia di ribaltare schemi vecchi e una chiarezza mentale che sorprende chi ti sta intorno.",
+            "Il **27 gennaio 1832** nasceva in Inghilterra **Charles Lutwidge Dodgson**, professore di matematica a Oxford passato alla storia come **Lewis Carroll**, autore di *Alice nel Paese delle Meraviglie* (**1865**): dietro i dialoghi assurdi del Cappellaio Matto e della Regina di Cuori si nascondeva una logica raffinatissima.",
+            "In questi giorni non avere paura delle tue idee fuori dal coro: se le costruisci con buona logica, perfino il Paese delle Meraviglie fila liscio come un teorema."
+          ],
+          "storyHook": "Dal 20 gennaio inizia ufficialmente la tua stagione!",
+          "storyBody": "Originalità e logica insieme: come **Lewis Carroll** (nato il **27 gennaio 1832**), trasforma il paradosso in genialità.",
+          "source": "Lewis Carroll (Charles Lutwidge Dodgson), Alice's Adventures in Wonderland (1865); nascita 27 gennaio 1832."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Fine gennaio scorre più raccolto e silenzioso, preparando l’ingresso di **Mercurio nel tuo segno il 31 gennaio**: è il periodo ideale per ascoltare, ricaricare le batterie e dare forma a un’idea che covi da tempo.",
+            "Il **31 gennaio 1797** nasceva a Vienna **Franz Schubert**. In appena trentun anni di vita scrisse oltre seicento *Lieder*, sinfonie e pagine da camera di rara intensità, spesso lontano dai grandi clamori mondani ma circondato da pochi amici fidati nelle celebri *Schubertiadi*.",
+            "Non inseguire il rumore di fondo in questi giorni: circondati di poche persone sincere e trasforma la tua sensibilità nella tua musica migliore."
+          ],
+          "storyHook": "Fine mese silenzioso, ma pieno di ispirazione.",
+          "storyBody": "Come **Franz Schubert** (nato il **31 gennaio 1797**), scegli poche compagnie sincere e ascolta la tua musica interiore.",
+          "source": "Franz Schubert, nascita 31 gennaio 1797 (Vienna); catalogo Deutsch dei Lieder, Enciclopedia Treccani."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_02a",
+      "year": 2027,
+      "month": 2,
+      "half": 1,
+      "periodLabel": "1–15 Febbraio 2027",
+      "periodShort": "1–15 Febbraio",
+      "publishDate": "2027-02-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Luna Nuova in Acquario il 6 febbraio; Mercurio inizia il moto retrogrado il 9 febbraio (in Pesci, tornando verso Acquario); Primo Quarto in Toro il 13 febbraio; Marte retrogrado in Vergine; Giove in Leone.",
+      "storySigns": [
+        "gemelli",
+        "sagittario",
+        "pesci"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Febbraio 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nFebbraio apre con la Luna Nuova in Acquario del 6 e Mercurio retrogrado dal 9: niente panico, solo sei storie vere tra architettura, teatro, chimica e musica per navigare bene questi giorni.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Gli altri sei segni ti aspettano nel post accanto!\n\nTu come vivi Mercurio retrogrado? Dimmi il tuo segno nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Febbraio 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco per la prima metà di febbraio: tra Luna Nuova in Acquario e Mercurio retrogrado dal 9, sei vicende autentiche di scienza, politica, viaggi e arte.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale personaggio di questo post vorresti a cena? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Scienza #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "La **Luna Nuova in Acquario del 6 febbraio** apre spiragli per collaborazioni nuove e idee coraggiose. Quando qualcuno ti dirà «non si può fare», sorridi: in questi giorni hai l’ingegno giusto per trovare una strada inedita.",
+            "Nel **1418** a Firenze nessuno sapeva come chiudere l’immensa **cupola di Santa Maria del Fiore** senza impalcature di legno impossibili da costruire. **Filippo Brunelleschi** studiò i monumenti romani, progettò una doppia calotta autoportante con mattoni a spina di pesce e dal **1420** alzò un capolavoro che ancora oggi domina la città.",
+            "Non sprecare energie cercando di sfondare un muro a testate: cambia tecnica costruttiva e lascerai tutti a bocca aperta."
+          ],
+          "storyHook": "Qualcuno ti dice che «non si può fare»?",
+          "storyBody": "Con la **Luna Nuova in Acquario del 6 febbraio**, fai come **Brunelleschi** con la cupola di Firenze: inventa una struttura nuova.",
+          "source": "Opera di Santa Maria del Fiore (Firenze); concorso del 1418 e avvio lavori della cupola di Filippo Brunelleschi (1420)."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Verso il **Primo Quarto di Luna nel tuo segno del 13 febbraio** torni a sentire terra solida sotto i piedi. Con Mercurio retrogrado dal 9, evita però gli acquisti impulsivi e ricontrolla bene cifre e appuntamenti.",
+            "Nel **1570** l’architetto vicentino **Andrea Palladio** pubblicò a Venezia *I quattro libri dell’architettura*, codificando proporzioni, simmetrie e materiali che avrebbero ispirato edifici pubblici e ville in tutta Europa e perfino negli Stati Uniti nei secoli successivi.",
+            "In queste due settimane punta sull’essenziale ben proporzionato: meno orpelli, più fondamenta solide — il tuo stile quando sei al massimo."
+          ],
+          "storyHook": "Primo Quarto nel tuo segno il 13 febbraio!",
+          "storyBody": "Meno fronzoli e più fondamenta solide: segui il principio di armonia di **Andrea Palladio** (*1570*).",
+          "source": "Andrea Palladio, I quattro libri dell'architettura (Venezia, 1570); Centro Internazionale di Studi di Architettura Andrea Palladio."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Dal **9 febbraio** il tuo pianeta guida **Mercurio inizia il moto retrogrado**: tradotto nella vita reale, rileggi due volte i messaggi prima di premere invio, salva le bozze e non dare per scontato che gli altri abbiano capito al volo.",
+            "Il teatro veneziano del Settecento viveva di canovacci improvvisati finché **Carlo Goldoni** — nato a Venezia il **25 febbraio 1707** — non introdusse la sua celebre riforma, scrivendo commedie interamente distese come *La locandiera* (**1753**), dove ogni battuta aveva un ritmo preciso e personaggi veri.",
+            "In questi giorni lascia da parte l’improvvisazione a braccio: scrivi bene il copione prima di salire sul palco e nessuno potrà fraintenderti."
+          ],
+          "storyHook": "Mercurio retrogrado dal 9 febbraio: attenzione alle sviste!",
+          "storyBody": "Rileggi prima di inviare: come nella riforma di **Carlo Goldoni**, meglio un buon copione scritto che improvvisare a braccio.",
+          "source": "Carlo Goldoni, La locandiera (1753) e Mémoires (1787); nascita 25 febbraio 1707 (Venezia), Treccani."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "La prima metà di febbraio ti chiede sincerità emotiva, soprattutto dopo il 9 con Mercurio retrogrado che riporta a galla vecchi discorsi rimasti in sospeso. Non è nostalgia inutile: è un’occasione per chiudere bene un capitolo.",
+            "Il **7 febbraio 1812** nasceva a Portsmouth **Charles Dickens**. Da ragazzino lavorò in una fabbrica di lucido da scarpe mentre il padre era in prigione per debiti; invece di farsi schiacciare da quel ricordo, lo trasformò nell’empatia indimenticabile di romanzi come *Oliver Twist* e *David Copperfield*.",
+            "Se torna a bussare un vecchio pensiero in questi giorni, guardalo con affetto e usalo per scrivere una pagina nuova molto più libera."
+          ],
+          "storyHook": "Vecchi discorsi tornano a bussare?",
+          "storyBody": "Come **Charles Dickens** (nato il **7 febbraio 1812**), trasforma i ricordi difficili in empatia e forza narrativa.",
+          "source": "Charles Dickens, nascita 7 febbraio 1812 (Portsmouth), David Copperfield (1849–1850); Encyclopaedia Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con la **Luna Nuova in Acquario del 6 febbraio** in opposizione, il confronto con gli altri diventa lo specchio più utile del mese: qualcuno ti sfida sul serio e ti spinge ad alzare il livello.",
+            "Quando nel **1820** pubblicò i *24 Capricci per violino solo*, **Niccolò Paganini** era già celebre in tutta Europa per il virtuosismo spettacolare che qualcuno chiamava quasi diabolico — ma chi lo osservava da vicino sapeva che dietro ogni acrobazia c’erano esercizio implacabile e controllo millimetrico dell’arco.",
+            "Accetta la sfida di questi giorni senza improvvisare: il vero applauso arriva quando alla presenza scenica unisci una tecnica che non trema."
+          ],
+          "storyHook": "Qualcuno ti sfida ad alzare l’asticella?",
+          "storyBody": "Accetta il confronto, ma come nei *24 Capricci* di **Niccolò Paganini** (**1820**), sostieni il talento con tecnica solida.",
+          "source": "Niccolò Paganini, 24 Capricci per violino solo, op. 1 (pubblicati da Ricordi nel 1820); Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Tra Marte retrogrado nel tuo segno e **Mercurio retrogrado dal 9 febbraio**, la tentazione di controllare ogni minimo dettaglio è fortissima. Il trucco geniale è fare spazio anche all’imprevisto dentro il tuo schema.",
+            "Nel **1869** il chimico russo **Dmitrij Mendeleev** presentò la sua **tavola periodica degli elementi**: invece di forzare i dati conosciuti per riempire tutto subito, ebbe il coraggio di lasciare caselle vuote prevedendo peso e proprietà di elementi non ancora scoperti — che la scienza confermò puntualmente negli anni seguenti.",
+            "Organizza pure le tue giornate con metodo, ma lascia qualche casella bianca: spesso le novità migliori arrivano proprio dove non avevi previsto tutto."
+          ],
+          "storyHook": "Vuoi avere tutto sotto controllo al 100%?",
+          "storyBody": "Fai come **Mendeleev** con la tavola periodica (**1869**): ordina i fatti, ma lascia caselle libere per ciò che ancora scoprirai.",
+          "source": "Dmitrij Mendeleev, presentazione della tavola periodica alla Società Chimica Russa (marzo 1869); IUPAC / Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "La **Luna Nuova in Acquario del 6 febbraio** porta leggerezza, creatività e voglia di progettare qualcosa di bello. Dopo il 9 conviene solo rallentare sugli impegni logistici per evitare sovrapposizioni.",
+            "Il **7 febbraio 1478** nasceva a Londra **Tommaso Moro** (Thomas More), l’umanista che nel **1516** inventò la parola stessa *Utopia* — letteralmente «nessun luogo» e insieme «luogo buono» — per immaginare una comunità ideale e stimolare i lettori a migliorare quella reale.",
+            "Concediti di sognare in grande in questi giorni, ma tieni sempre un ponte aperto tra il progetto ideale e il primo passo realizzabile già domani mattina."
+          ],
+          "storyHook": "Luna Nuova in Acquario: aria di progetti creativi!",
+          "storyBody": "Come **Tommaso Moro** (nato il **7 febbraio 1478**) con la sua *Utopia*, sogna in grande ma costruisci un ponte verso il reale.",
+          "source": "Thomas More, Utopia (Lovanio, 1516); nascita 7 febbraio 1478 (Londra), Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "La prima metà di febbraio mette alla prova la tua capacità di leggere le situazioni familiari o lavorative con freddezza: meno reazioni istintive, più strategia lucida.",
+            "Nel **1513**, ritirato nel suo podere dell’Albergaccio dopo essere stato allontanato dalla vita politica fiorentina, **Niccolò Machiavelli** scrisse *Il Principe*, inaugurando la scienza politica moderna con un principio netto: guardare la *«verità effettuale della cosa»* anziché l’immaginazione di essa.",
+            "Prima di giudicare un’alleanza o una promessa in questi giorni, guarda i fatti concreti sul tavolo: ti basteranno due minuti per capire come muoverti."
+          ],
+          "storyHook": "Promesse vaghe intorno a te?",
+          "storyBody": "Segui il principio di **Niccolò Machiavelli** (**1513**): guarda i fatti concreti e lascia perdere le apparenze.",
+          "source": "Niccolò Machiavelli, Il Principe, cap. XV (composto nel 1513, prima edizione 1532); Enciclopedia Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Inizio mese pieno di contatti, idee e voglia di cambiare aria: la **Luna Nuova del 6 febbraio** accende la curiosità, mentre Mercurio retrogrado dal 9 ti invita a verificare orari, coincidenze e accordi presi al volo.",
+            "Il **12 febbraio 1809** nasceva a Shrewsbury **Charles Darwin**. Imbarcatosi appena ventiduenne sul brigantino *Beagle* (**1831–1836**), raccolse campioni, fossili e appunti lungo mezzo mondo prima di formulare ne *L’origine delle specie* (**1859**) la teoria dell’evoluzione per selezione naturale.",
+            "In queste due settimane non vince il più rigido, ma chi osserva con curiosità e sa adattare il proprio piano all’ambiente che cambia."
+          ],
+          "storyHook": "Voglia di movimento e nuove scoperte!",
+          "storyBody": "Come **Charles Darwin** (nato il **12 febbraio 1809**), osserva con curiosità: vince chi sa adattarsi meglio ai cambiamenti.",
+          "source": "Charles Darwin, The Voyage of the Beagle (1839) e On the Origin of Species (1859); nascita 12 febbraio 1809."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Febbraio parte con uno sguardo pratico su risorse, priorità e risultati: il **Primo Quarto in Toro del 13** premia la costanza silenziosa di chi non molla quando gli altri cambiano idea tre volte.",
+            "Nello stesso giorno di Darwin — il **12 febbraio 1809** — nasceva in una capanna del Kentucky **Abraham Lincoln**. Quasi interamente autodidatta, studiò legge la sera dopo il lavoro, affrontò sconfitte elettorali ripetute e arrivò a guidare gli Stati Uniti nel loro momento più duro, lasciando la sintesi immortale del *Discorso di Gettysburg* (**1863**).",
+            "Se un percorso chiede più tempo del previsto, non fare drammi: la tua vera forza è costruire passo dopo passo ciò che dura."
+          ],
+          "storyHook": "Costanza silenziosa: è la tua carta vincente.",
+          "storyBody": "Come **Abraham Lincoln** (nato il **12 febbraio 1809**), le sconfitte di percorso non fermano chi costruisce passo dopo passo.",
+          "source": "Abraham Lincoln, nascita 12 febbraio 1809 (Kentucky) e Gettysburg Address (19 novembre 1863); Britannica."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Con la **Luna Nuova nel tuo segno del 6 febbraio** si apre una pagina bianca tutta tua: voglia di rinnovare, sperimentare e mettere alla prova un’idea che tieni in serbo dall’autunno.",
+            "L’**11 febbraio 1847** nasceva in Ohio **Thomas Alva Edison**, titolare di oltre mille brevetti tra cui il fonografo (**1877**) e il sistema pratico di illuminazione a incandescenza (**1879**). Nel suo laboratorio di Menlo Park i tentativi falliti non erano mai una vergogna: erano la mappa precisa di ciò che restava da perfezionare.",
+            "Usa l’energia di questi giorni per fare il primo esperimento concreto: anche se non si accende al primo colpo, stai già trovando il filamento giusto."
+          ],
+          "storyHook": "Luna Nuova nel tuo segno il 6 febbraio!",
+          "storyBody": "È tempo di sperimentare: come **Thomas Edison** (nato l’**11 febbraio 1847**), ogni prova ti avvicina alla lampadina accesa.",
+          "source": "Thomas Alva Edison, nascita 11 febbraio 1847 (Milan, Ohio); Menlo Park, fonografo (1877) e lampada a incandescenza (1879)."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Il **9 febbraio Mercurio inizia il suo moto retrogrado proprio nel tuo segno**: significa meno fretta di decidere e più attenzione ai dettagli, agli appunti e ai segnali sottili che cogli prima degli altri.",
+            "Quando intorno al **1484–1486** dipinse *La nascita di Venere*, oggi agli Uffizi di Firenze, **Sandro Botticelli** creò un’immagine sospesa e sognante che sembra nata d’incanto — ma dietro quella leggerezza ci sono disegno pulitissimo, preparazione meticolosa su tela e una regia precisa di ogni movimento.",
+            "Non confondere la fantasia con la distrazione in questi giorni: la tua creatività brilla davvero quando le regali una cornice chiara."
+          ],
+          "storyHook": "Mercurio retrogrado nel tuo segno dal 9 febbraio!",
+          "storyBody": "Sogna pure, ma con ordine: come ne *La nascita di Venere* di **Botticelli**, la grazia nasce da un disegno pulitissimo.",
+          "source": "Sandro Botticelli, La nascita di Venere (c. 1484–1486), Gallerie degli Uffizi, Firenze."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_02b",
+      "year": 2027,
+      "month": 2,
+      "half": 2,
+      "periodLabel": "16–28 Febbraio 2027",
+      "periodShort": "16–28 Febbraio",
+      "publishDate": "2027-02-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Il Sole entra in Pesci il 18–19 febbraio; Luna Piena con eclissi penombrale il 20–21 febbraio; Marte retrogrado rientra in Leone il 21 febbraio; Mercurio ancora retrogrado fino al 3 marzo; Ultimo Quarto in Scorpione il 28 febbraio.",
+      "storySigns": [
+        "cancro",
+        "leone",
+        "vergine"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–28 Febbraio 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nFine febbraio ad alta intensità tra il Sole che entra in Pesci, la Luna Piena con eclissi penombrale del 20–21 e Marte che torna in Leone: sei storie vere per chiudere il mese con una marcia in più.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come stai chiudendo questo febbraio 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Arte #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–28 Febbraio 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 28 febbraio: tra pittura, psicologia, astronomia, fisica e musica, sei racconti veri e qualche consiglio ironico per arrivare a marzo col piede giusto.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti è piaciuto di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Divulgazione #CuriositàStoriche #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **21 febbraio** Marte retrogrado rientra nel segno amico del **Leone** e ti restituisce scatto, fiducia e voglia di sbloccare una situazione rimasta ferma per settimane. Occhio solo a non rispondere prima di aver letto tutto.",
+            "Nel **333 a.C.**, giunto a Gordio in Frigia, **Alessandro Magno** si trovò davanti a un carro legato con un nodo così intricato che nessuno riusciva a scioglierlo. Secondo gli storici antichi Arriano e Plutarco non perse la giornata tirando gli stessi capi: cambiò completamente approccio e risolse l’enigma con un gesto netto rimasto proverbiale.",
+            "Se un problema ti tiene fermo da gennaio, smetti di tirare lo stesso filo: cambia punto di vista e taglia corto sulle complicazioni inutili."
+          ],
+          "storyHook": "Dal 21 febbraio torna il tuo scatto migliore!",
+          "storyBody": "Se un nodo non si scioglie, cambia approccio: come **Alessandro Magno** a Gordio (**333 a.C.**), smetti di tirare lo stesso filo.",
+          "source": "Arriano, Anabasi di Alessandro, II, 3; Plutarco, Vita di Alessandro, 18 (nodo di Gordio, 333 a.C.)."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Con il Sole che passa in Pesci dal **18–19 febbraio**, l’atmosfera si fa più morbida e amichevole: ottimo momento per coltivare alleanze, concederti un piccolo piacere e lavorare senza muso lungo.",
+            "Il **29 febbraio 1792** nasceva a Pesaro **Gioachino Rossini**, capace di comporre capolavori travolgenti come *Il barbiere di Siviglia* (**1816**) in tempi record e di ritirarsi poi dalle scene operistiche dedicandosi con lo stesso entusiasmo all’amicizia, all’ironia e alla buona cucina.",
+            "Chiudere febbraio correndo senza godersi nulla non è da te: tieni alto il ritmo dove serve, ma difendi una bella pausa che rimetta in circolo il buonumore."
+          ],
+          "storyHook": "Fine febbraio più morbido e piacevole!",
+          "storyBody": "Come **Gioachino Rossini** (nato il **29 febbraio 1792**), unisci il talento concreto al gusto per i piaceri della vita.",
+          "source": "Gioachino Rossini, nascita 29 febbraio 1792 (Pesaro), Il barbiere di Siviglia (Roma, 1816); Fondazione Rossini."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "**Mercurio** resta retrogrado fino a inizio marzo: tradotto in pratica, doppia verifica su file, mail, orari e parole scritte di fretta. Una rilettura di trenta secondi ti risparmia mezz’ora di chiarimenti.",
+            "Intorno al **1455**, nella sua officina di Magonza, **Johannes Gutenberg** completò la stampa della celebre Bibbia a quarantadue linee con i caratteri mobili in lega metallica: una rivoluzione che rese possibile diffondere i libri in tutta Europa, ma dove bastava un singolo piombo fuori posto per rovinare un’intera pagina.",
+            "In questi giorni fai il tipografo scrupoloso: controlla bene i tuoi «caratteri mobili» prima di andare in stampa — il pubblico ti ringrazierà."
+          ],
+          "storyHook": "Mercurio retrogrado ancora attivo: occhio ai refusi!",
+          "storyBody": "Fai come **Gutenberg** a Magonza (**c. 1455**): controlla bene ogni carattere prima di premere invio.",
+          "source": "Johannes Gutenberg, Bibbia a 42 linee (Magonza, c. 1455); Gutenberg-Museum Mainz / Enciclopedia Treccani."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Dal **18–19 febbraio** il Sole entra nel segno amico dei **Pesci** e l’aria cambia volto: tornano ispirazione, fiducia e la sensazione di remare finalmente a favore di corrente.",
+            "Il **26 febbraio 1802** nasceva a Besançon **Victor Hugo**, l’autore di *Notre-Dame de Paris* (**1831**) e de *I miserabili* (**1862**). Non usò mai la sua grande sensibilità per chiudersi in se stesso, ma per difendere i più deboli, battersi per l’istruzione e raccontare la dignità umana con voce potentissima.",
+            "In queste ultime settimane di febbraio non nascondere ciò che ti sta a cuore: quando parli con passione autentica, le persone ti ascoltano davvero."
+          ],
+          "storyHook": "Sole in Pesci dal 18–19 febbraio: si rema a favore!",
+          "storyBody": "Come **Victor Hugo** (nato il **26 febbraio 1802**), trasforma la sensibilità in coraggio e parole che lasciano il segno.",
+          "source": "Victor Hugo, nascita 26 febbraio 1802 (Besançon), Notre-Dame de Paris (1831) e Les Misérables (1862); Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Cielo potente sul tuo segno: tra la **Luna Piena con eclissi penombrale del 20–21 febbraio** e **Marte retrogrado che rientra in Leone il 21**, senti una spinta fortissima a rimettere mano a un progetto ambizioso.",
+            "Tra il **1508 e il 1512** **Michelangelo Buonarroti** dipinse quasi da solo i cinquecento metri quadrati della volta della **Cappella Sistina**, lavorando su ponteggi scomodissimi e lamentandosi perfino in sonetti ironici del dolore al collo — senza mai accettare un solo compromesso sulla qualità del risultato.",
+            "Se la fatica si fa sentire, ricorda che stai dipingendo una volta, non imbiancando un corridoio: pazienza, schiena dritta e orgoglio del mestiere."
+          ],
+          "storyHook": "Luna Piena del 20–21 e Marte che torna nel tuo segno!",
+          "storyBody": "Energia da grandi opere: come **Michelangelo** sulla Sistina (**1508–1512**), tieni alta la qualità anche quando la fatica si sente.",
+          "source": "Michelangelo Buonarroti, affreschi della volta della Cappella Sistina (1508–1512); Musei Vaticani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Il **21 febbraio** Marte lascia il tuo segno e la pressione scende di colpo, mentre il Sole entra in opposizione nei Pesci chiedendoti un po’ più di morbidezza verso chi ha tempi diversi dai tuoi.",
+            "Nel quartiere popolare di San Lorenzo a Roma, il **6 gennaio 1907**, **Maria Montessori** aprì la prima **Casa dei Bambini**, dimostrando al mondo che un ambiente preparato con ordine e cura non serve a controllare gli altri dall’alto, ma a metterli in condizione di imparare in autonomia e libertà.",
+            "Usa il tuo talento per l’organizzazione esattamente così in questi giorni: crea ordine per liberare tempo ed energie, non per inseguire ogni virgola altrui."
+          ],
+          "storyHook": "Il 21 febbraio Marte lascia il tuo segno: si allenta la tensione!",
+          "storyBody": "Come nel metodo di **Maria Montessori** (**1907**), usa il tuo ordine per creare libertà e respiro, non stress.",
+          "source": "Maria Montessori, Il metodo della pedagogia scientifica (1909); prima Casa dei Bambini, Roma San Lorenzo (6 gennaio 1907)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Seconda metà di febbraio fatta di piccoli gesti, dettagli curati e relazioni quotidiane che meritano attenzione. Con Mercurio retrogrado, non correre dietro ai malintesi: spesso basta un sorriso per sgonfiarli.",
+            "Il **25 febbraio 1841** nasceva a Limoges **Pierre-Auguste Renoir**, uno dei padri dell’Impressionismo. Anche nei momenti difficili scelse di dipingere luce, convivialità e pomeriggi all’aperto — come nel celebre *Bal du moulin de la Galette* (**1876**) — convinto che la bellezza ordinaria meriti tutta la nostra attenzione.",
+            "In questi giorni allena lo sguardo di Renoir: invece di fissarti sull’unica nuvola grigia, nota la luce che già hai intorno."
+          ],
+          "storyHook": "Aria più distesa nelle relazioni quotidiane.",
+          "storyBody": "Allena lo sguardo di **Renoir** (nato il **25 febbraio 1841**): cerca la luce nei dettagli di ogni giorno invece delle sole ombre.",
+          "source": "Pierre-Auguste Renoir, nascita 25 febbraio 1841 (Limoges), Bal du moulin de la Galette (1876), Musée d'Orsay."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Sole amico in Pesci dal **18–19 febbraio** e **Ultimo Quarto nel tuo segno il 28**: chiudi il mese con un’intuizione lucidissima e la voglia di andare a fondo di una questione invece di accontentarti di risposte di facciata.",
+            "Alla fine del **1899** (con data di copertina **1900**) **Sigmund Freud** pubblicò *L’interpretazione dei sogni*, aprendo una strada del tutto nuova: osservare lapsus, simboli e pensieri nascosti non per spaventarsi, ma per conoscersi meglio e smettere di ripetere sempre gli stessi schemi.",
+            "Se un piccolo lapsus o una reazione esagerata ti colpisce in questi giorni, fermati a chiederti cosa vuole dirti davvero: sarà la tua migliore intuizione del mese."
+          ],
+          "storyHook": "Sole amico in Pesci e Ultimo Quarto nel tuo segno il 28!",
+          "storyBody": "Come **Sigmund Freud** ne *L’interpretazione dei sogni* (**1899**), scava sotto la superficie per capire davvero ciò che conta.",
+          "source": "Sigmund Freud, Die Traumdeutung / L'interpretazione dei sogni (Vienna, novembre 1899, datato 1900); Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Dal **21 febbraio** Marte torna nel segno amico del **Leone** riaccendendo la tua voglia di grandi orizzonti, mentre Mercurio retrogrado consiglia solo di non prendere per oro colato la prima voce di corridoio.",
+            "Il **19 febbraio 1473** nasceva a Toruń **Niccolò Copernico**, che nel *De revolutionibus orbium coelestium* (**1543**) osò spostare la Terra dal centro dell’universo per mettervi il Sole — dimostrando che a volte basta cambiare prospettiva perché tutti i conti tornino molto meglio.",
+            "Se una situazione sembra incastrata, fai una piccola rivoluzione copernicana: cambia punto di osservazione e scoprirai soluzioni che prima non vedevi."
+          ],
+          "storyHook": "Dal 21 febbraio torna il vento in poppa!",
+          "storyBody": "Se i conti non tornano, fai come **Copernico** (nato il **19 febbraio 1473**): sposta il punto di vista e tutto cambia.",
+          "source": "Niccolò Copernico, De revolutionibus orbium coelestium (Norimberga, 1543); nascita 19 febbraio 1473 (Toruń)."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Seconda metà di febbraio sobria e produttiva: il Sole in Pesci rende più fluidi dialoghi e contatti, mentre l’importante per te resta non disperdere energia in mille commissioni secondarie.",
+            "Il **18 febbraio 1745** nasceva a Como **Alessandro Volta**, che tra il **1799 e il 1800** ideò la **pila elettrica**: per la prima volta la scienza non produceva più una sola scintilla passeggera, ma una corrente continua e affidabile capace di aprire l’era dell’elettricità moderna.",
+            "Il tuo segreto fino al 28 febbraio è proprio questo: niente scintille momentanee che si spengono subito, ma corrente continua sui tuoi obiettivi veri."
+          ],
+          "storyHook": "Niente fuochi di paglia: punta sulla continuità.",
+          "storyBody": "Come **Alessandro Volta** (nato il **18 febbraio 1745**) con la pila elettrica, scegli la corrente continua rispetto alle scintille.",
+          "source": "Alessandro Volta, lettera a Joseph Banks sulla pila elettrica (20 marzo 1800); nascita 18 febbraio 1745 (Como), Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Dopo la tua stagione di compleanno, il **18–19 febbraio** il Sole passa nei Pesci invitandoti a tradurre le grandi idee in scelte pratiche, mentre Mercurio retrogrado rimescola qualche dialogo stimolante.",
+            "Nell’Alessandria d’Egitto tra il IV e l’inizio del V secolo d.C. (fino al **415 d.C.**), la matematica, astronoma e filosofa **Ipazia** insegnava geometria e astrolabi ad allievi di fedi e provenienze diverse, diventando nei secoli il simbolo del pensiero libero, rigoroso e curioso.",
+            "Difendi la tua indipendenza di giudizio anche a fine mese, ma accompagnala sempre con dati chiari e disponibilità al confronto: è la tua firma più autentica."
+          ],
+          "storyHook": "Idee libere, ma radicate nei fatti concreti.",
+          "storyBody": "Sull’esempio di **Ipazia d’Alessandria**, unisci indipendenza di pensiero, rigore e apertura al confronto.",
+          "source": "Socrate Scolastico, Historia Ecclesiastica, VII, 15; Sinesio di Cirene, Epistole (Ipazia d'Alessandria, † 415 d.C.)."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Buon compleanno! Il **18–19 febbraio** il Sole entra nel tuo segno e porta una ventata di fiducia, creatività e presenza. Anche con Mercurio retrogrado ancora in corso, è la tua voce autentica a fare la differenza.",
+            "Il **25 febbraio 1873** nasceva a Napoli **Enrico Caruso**, uno dei più grandi tenori di tutti i tempi. Nel **1902**, a Milano, accettò di incidere la propria voce sui primi dischi del grammofono — una tecnologia allora considerata quasi un giocattolo — trasformandola in un’arte capace di attraversare gli oceani e i decenni.",
+            "In questi giorni non tenere in sordina ciò che sai fare meglio: fidati della tua voce e osa un mezzo nuovo per farla arrivare più lontano."
+          ],
+          "storyHook": "Buon compleanno! Il Sole entra nel tuo segno!",
+          "storyBody": "Come **Enrico Caruso** (nato il **25 febbraio 1873**), fidati della tua voce e osa un modo nuovo per farla arrivare lontano.",
+          "source": "Enrico Caruso, nascita 25 febbraio 1873 (Napoli); prime incisioni milanesi per la Gramophone Company (1902), Treccani."
         }
       ]
     }
