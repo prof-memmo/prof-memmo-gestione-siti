@@ -2221,6 +2221,746 @@
           "source": "Igor Stravinskij, nascita 17 giugno 1882 (Oranienbaum); Le Sacre du printemps (Parigi, 29 maggio 1913), Treccani."
         }
       ]
+    },
+    {
+      "id": "oro_2027_07a",
+      "year": 2027,
+      "month": 7,
+      "half": 1,
+      "periodLabel": "1–15 Luglio 2027",
+      "periodShort": "1–15 Luglio",
+      "publishDate": "2027-07-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Venere entra in Cancro il 3 luglio; Luna Nuova in Cancro e Mercurio torna finalmente diretto nei Gemelli il 4 luglio; Primo Quarto il 10 luglio; Marte entra in Bilancia il 15 luglio.",
+      "storySigns": [
+        "ariete",
+        "bilancia",
+        "capricorno"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Luglio 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nLuglio si sblocca subito: Venere in Cancro dal 3, Luna Nuova e Mercurio finalmente diretto dal 4! Sei storie vere dalla Stele di Rosetta a Frida Kahlo, da Rembrandt a Leibniz.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come inizia il tuo luglio 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Estate #Cultura #Divulgazione",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Luglio 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 luglio: da Gustav Klimt a Proust, da Hermann Hesse a Pablo Neruda e Giacomo Balla, sei racconti veri per la prima parte dell'estate.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti ha conquistato? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Arte #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **4 luglio** Mercurio torna finalmente diretto e i dialoghi incastrati a giugno si sciolgono di colpo. Quando qualcuno sembra parlare un’altra lingua, non alzare la voce: cerca il punto di traduzione comune.",
+            "Il **15 luglio 1799**, presso Rashid in Egitto, fu rinvenuta la celebre **Stele di Rosetta**, incisa con lo stesso decreto in tre scritture diverse (geroglifico, demotico e greco antico): proprio confrontando quelle tre versioni **Jean-François Champollion** riuscì nel **1822** a decifrare i geroglifici egizi dopo secoli di silenzio.",
+            "In questi giorni trova la tua «Stele di Rosetta» nei rapporti: appena traduci lo stesso bisogno nella lingua dell’altro, l’intesa scatta all’istante."
+          ],
+          "storyHook": "Mercurio torna diretto il 4 luglio: dialoghi sbloccati!",
+          "storyBody": "Come con la **Stele di Rosetta** (**15 luglio 1799**), cerca la chiave di traduzione comune e capirsi sarà facilissimo.",
+          "source": "Stele di Rosetta (ritrovata il 15 luglio 1799, British Museum) e decifrazione di Jean-François Champollion (1822)."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Con **Venere amica in Cancro dal 3 luglio** e la **Luna Nuova del 4**, la prima metà di luglio ha una luce calda, familiare e rassicurante: il momento perfetto per valorizzare le persone sincere intorno a te.",
+            "Il **15 luglio 1606** nasceva a Leida **Rembrandt van Rijn**, maestro assoluto della luce e del ritratto umano: nella celebre *Ronda di notte* (**1642**) non dipinse volti rigidi e imbalsamati, ma una compagnia viva in movimento, illuminando con calore proprio i dettagli più espressivi.",
+            "Concediti la stessa luce calda in queste due settimane: meno pose formali e più spontaneità autentica con chi ti vuole bene."
+          ],
+          "storyHook": "Venere e Luna Nuova in Cancro: luce calda sugli affetti!",
+          "storyBody": "Come nei ritratti vivi di **Rembrandt** (nato il **15 luglio 1606**), scegli la spontaneità vera al posto delle pose formali.",
+          "source": "Rembrandt van Rijn, nascita 15 luglio 1606 (Leida) e La ronda di notte (1642), Rijksmuseum, Amsterdam."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Via il freno a mano: il **4 luglio** il tuo pianeta guida **Mercurio torna diretto proprio nei Gemelli**! Pratiche rimaste bloccate, messaggi senza risposta e labirinti organizzativi di giugno si risolvono con un sospiro di sollievo.",
+            "Il **3 luglio 1883** nasceva a Praga **Franz Kafka**, autore de *La metamorfosi* (**1915**) e de *Il processo*: nessuno come lui ha saputo raccontare — con uno humor nero sottilissimo — quanto possano sembrare assurdi i corridoi burocratici quando li prendiamo troppo sul serio.",
+            "Adesso che Mercurio riparte in quarta, esci dal labirinto con una bella risata liberatoria e rimetti in moto i tuoi piani estivi."
+          ],
+          "storyHook": "Il 4 luglio Mercurio torna diretto proprio nel tuo segno!",
+          "storyBody": "Fine dei labirinti di giugno: saluta le complicazioni alla **Franz Kafka** (nato il **3 luglio 1883**) e riparti leggero.",
+          "source": "Franz Kafka, nascita 3 luglio 1883 (Praga); La metamorfosi (1915) e Il processo (1925), Enciclopedia Treccani."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Settimane splendide sul tuo segno: **Venere entra in Cancro il 3 luglio** e il **4 arriva la Luna Nuova proprio nel tuo segno**! Fascino autentico, voglia di rinnovarti e coraggio di mostrarti a colori pieni.",
+            "Il **6 luglio 1907** nasceva a Coyoacán, vicino a Città del Messico, **Frida Kahlo**: costretta a lunghi mesi di immobilità dopo un grave incidente, fece montare uno specchio sopra il letto e trasformò dolore, radici popolari e orgoglio personale in autoritratti di una potenza cromatica indimenticabile.",
+            "Sotto questa Luna Nuova non nascondere le tue cicatrici né i tuoi colori: sono esattamente ciò che rende unico il tuo ritratto."
+          ],
+          "storyHook": "Venere il 3 e Luna Nuova nel tuo segno il 4 luglio!",
+          "storyBody": "Mostrati a colori pieni: come **Frida Kahlo** (nata il **6 luglio 1907**), fai della tua autenticità la tua forza.",
+          "source": "Frida Kahlo, nascita 6 luglio 1907 (Coyoacán, Città del Messico); Museo Frida Kahlo / Encyclopaedia Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Prima del tuo compleanno, questi giorni preparano il terreno: Mercurio di nuovo diretto dal 4 riporta chiarezza nei progetti e negli accordi, chiedendoti di difendere con fierezza lo spazio che ti sei guadagnato.",
+            "L’**8 luglio 1593** nasceva a Roma **Artemisia Gentileschi**, pittrice di talento straordinario che nel **1616** divenne la prima donna ammessa all’Accademia delle Arti del Disegno di Firenze, imponendosi nelle grandi corti europee con uno stile drammatico, fiero e indipendente.",
+            "Non chiedere il permesso con timidezza quando conosci il valore del tuo lavoro: tieni lo sguardo alto e lascia parlare la qualità della tua firma."
+          ],
+          "storyHook": "Conosci il tuo valore? Fatti spazio con fierezza!",
+          "storyBody": "Sull’esempio di **Artemisia Gentileschi** (nata l’**8 luglio 1593**), lascia che sia il talento a parlare chiaro per te.",
+          "source": "Artemisia Gentileschi, nascita 8 luglio 1593 (Roma); ammissione all'Accademia delle Arti del Disegno di Firenze (1616), Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Mercurio torna diretto il **4 luglio** e **Marte ti accompagna fino al 15**: energia pulitissima per chiudere con ordine gli ultimi compiti prima delle vacanze, tagliando ogni complicazione superflua.",
+            "Il **1° luglio 1646** nasceva a Lipsia **Gottfried Wilhelm Leibniz**, filosofo e matematico che sviluppò il calcolo infinitesimale e descrisse nel **1703** il **sistema numerico binario**: l’idea vertiginosa che bastino due soli simboli — `0` e `1` — per rappresentare qualunque numero e aprire la strada ai computer moderni.",
+            "Semplifica anche tu le tue decisioni di inizio luglio: riduci tutto all’essenziale (`sì` o `no`, `ora` o `dopo`) e finirai in metà tempo."
+          ],
+          "storyHook": "Mercurio diretto dal 4 e Marte con te fino al 15!",
+          "storyBody": "Come il sistema binario di **Leibniz** (nato il **1° luglio 1646**), riduci tutto all’essenziale e chiudi in metà tempo.",
+          "source": "Gottfried Wilhelm Leibniz, Explication de l'Arithmétique Binaire (1703); nascita 1° luglio 1646 (Lipsia), Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Mercurio diretto dal **4 luglio** nel segno amico dei Gemelli apre viaggi, incontri e buone notizie, mentre il **15 luglio Marte entra proprio nel tuo segno**, portando una spinta decisiva che aspettavi da mesi.",
+            "Il **14 luglio 1862** nasceva vicino a Vienna **Gustav Klimt**, protagonista della Secessione Viennese e autore de *Il bacio* (**1907–1908**): usò foglie d’oro e geometrie raffinate per trasformare la pittura in un’armonia luminosa che incanta ancora oggi.",
+            "Accogli l’arrivo di Marte nel tuo segno con lo stile di Klimt: determinazione sì, ma sempre rivestita della tua inconfondibile eleganza."
+          ],
+          "storyHook": "Mercurio amico dal 4 e Marte nel tuo segno dal 15 luglio!",
+          "storyBody": "Torna la tua spinta migliore: come **Gustav Klimt** (nato il **14 luglio 1862**), unisci decisione ed eleganza dorata.",
+          "source": "Gustav Klimt, nascita 14 luglio 1862 (Baumgarten, Vienna) e Il bacio (1907–1908), Österreichische Galerie Belvedere."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Meraviglioso abbraccio d’acqua: **Venere in Cancro dal 3 luglio** e **Luna Nuova in Cancro il 4** riportano dolcezza, voglia di partire e ricordi capaci di scaldare il cuore senza malinconie pesanti.",
+            "Il **10 luglio 1871** nasceva a Parigi **Marcel Proust**. Nel primo volume di *Alla ricerca del tempo perduto* (**1913**) mostrò come il semplice profumo di una *madeleine* inzuppata nel tè basti a far riemergere d’un colpo un’intera estate dell’infanzia con tutti i suoi colori.",
+            "In questi giorni tieni svegli i cinque sensi: un profumo, una canzone o un piccolo gesto inatteso ti regaleranno una gioia molto più grande del previsto."
+          ],
+          "storyHook": "Venere e Luna Nuova in Cancro: aria d’estate dolcissima!",
+          "storyBody": "Come la *madeleine* di **Marcel Proust** (nato il **10 luglio 1871**), lascia che i piccoli dettagli risveglino la meraviglia.",
+          "source": "Marcel Proust, Du côté de chez Swann / Alla ricerca del tempo perduto (Parigi, 1913); nascita 10 luglio 1871, Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Il **4 luglio** Mercurio torna diretto in opposizione nei Gemelli sbloccando finalmente un accordo o un piano di viaggio rimasto nel limbo: ora puoi smettere di forzare le cose e lasciare che il fiume scorra.",
+            "Il **2 luglio 1877** nasceva a Calw **Hermann Hesse** (Premio Nobel **1946**). In *Siddhartha* (**1922**) il protagonista scopre solo accanto al barcaiolo Vasudeva che la saggezza più profonda non si ottiene correndo freneticamente da un maestro all’altro, ma imparando ad ascoltare le mille voci del fiume.",
+            "Abbassa il ritmo fino al 15 luglio: ascoltando bene la corrente di questi giorni capirai da solo quando è il momento esatto di tuffarti."
+          ],
+          "storyHook": "Un accordo o un piano di viaggio si sblocca dal 4 luglio!",
+          "storyBody": "Come nel *Siddhartha* di **Hermann Hesse** (nato il **2 luglio 1877**), ascolta il fiume invece di forzare la corrente.",
+          "source": "Hermann Hesse, Siddhartha (Berlino, 1922); nascita 2 luglio 1877 (Calw), Premio Nobel per la Letteratura (1946)."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Venere e la Luna Nuova del **4 luglio** in opposizione nel Cancro accendono il confronto con chi ti sta più vicino: ottimo momento per abbattere una vecchia abitudine difensiva che ormai ti sta solo stretta.",
+            "Il **14 luglio 1789** il popolo di Parigi espugnò la **Bastiglia**: dentro la celebre fortezza si trovavano ormai appena sette prigionieri, ma quel gesto ebbe un valore simbolico immenso perché abbatté l’emblema di un vecchio ordine che non rispondeva più ai tempi nuovi.",
+            "Guarda se nella tua routine c’è una piccola «Bastiglia» tenuta in piedi solo per abitudine: aprila con un sorriso e scoprirai quanto è più fresca l’aria fuori."
+          ],
+          "storyHook": "Vecchie abitudini difensive che ormai ti stanno strette?",
+          "storyBody": "Come il **14 luglio 1789**, a volte basta aprire una vecchia fortezza per far entrare aria completamente nuova.",
+          "source": "Presa della Bastiglia (Parigi, 14 luglio 1789); Archives nationales de France / Enciclopedia Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Dal **4 luglio** Mercurio torna diretto nel segno amico dei Gemelli e il **15** anche Marte passa in Bilancia: riparte la tua voglia di velocità, creatività leggera e movimento senza vincoli.",
+            "Il **18 luglio 1871** nasceva a Torino **Giacomo Balla**, tra i protagonisti del Futurismo italiano: nel celebre dipinto *Dinamismo di un cane al guinzaglio* (**1912**) riuscì a dipingere il movimento stesso moltiplicando zampette, coda e passi con uno sguardo insieme geniale e divertito.",
+            "In questi giorni non restare fermo a rimuginare: mettiti in moto con ironia e vedrai le idee correre al passo giusto."
+          ],
+          "storyHook": "Mercurio diretto dal 4 e Marte amico dal 15 luglio!",
+          "storyBody": "Torna il ritmo brillante: come nel *Dinamismo* di **Giacomo Balla** (**1912**), rimettiti in movimento con ironia.",
+          "source": "Giacomo Balla, Dinamismo di un cane al guinzaglio (1912), Buffalo AKG Art Museum; nascita 18 luglio 1871 (Torino)."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Cielo estivo incantevole per te: **Venere entra in Cancro il 3 luglio** e il **4 splende la Luna Nuova in Cancro**, riaccendendo creatività, tenerezza e il piacere genuino delle cose semplici.",
+            "Il **12 luglio 1904** nasceva in Cile **Pablo Neruda** (Premio Nobel **1971**), che nelle *Odi elementari* (**1954**) dimostrò che la poesia più alta non ha bisogno di troni o battaglie: dedicò versi memorabili al sale, al pane, a una cipolla e perfino a un paio di calzini di lana.",
+            "Fino al 15 luglio celebra la bellezza quotidiana senza aspettare grandi occasioni: spesso la felicità d’estate sta proprio nelle cose elementari."
+          ],
+          "storyHook": "Venere e Luna Nuova in Cancro: estate piena di poesia!",
+          "storyBody": "Come nelle *Odi elementari* di **Pablo Neruda** (nato il **12 luglio 1904**), goditi la meraviglia delle cose semplici.",
+          "source": "Pablo Neruda, Odas elementales (Buenos Aires, 1954); nascita 12 luglio 1904 (Parral), Premio Nobel 1971."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_07b",
+      "year": 2027,
+      "month": 7,
+      "half": 2,
+      "periodLabel": "16–31 Luglio 2027",
+      "periodShort": "16–31 Luglio",
+      "publishDate": "2027-07-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Luna Piena con eclissi penombrale in Capricorno il 18 luglio; il Sole entra in Leone il 23 luglio; Giove entra in Vergine il 26 luglio (cambio annuale di segno); Venere entra in Leone il 27 luglio; Marte in Bilancia.",
+      "storySigns": [
+        "toro",
+        "scorpione",
+        "acquario"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–31 Luglio 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di luglio ricchissima: Luna Piena del 18, Sole in Leone dal 23, Giove che entra in Vergine il 26 e Venere in Leone il 27! Dall'Apollo 11 a Petrarca, da Dumas a Gregor Mendel.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come prosegue la tua estate 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Estate #Storia #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–31 Luglio 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 31 luglio: da Emily Brontë a Primo Levi, da Amelia Earhart a Vasari, Bernard Shaw ed Edward Hopper, sei racconti veri per le sere d'estate.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti ha colpito di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **23 luglio** il Sole entra nel segno di fuoco amico del **Leone**, seguito da **Venere il 27**: torna l’entusiasmo estivo, ma con Marte in opposizione in Bilancia vinci solo collaborando bene con la tua squadra.",
+            "Il **20 luglio 1969** la missione **Apollo 11** portò per la prima volta l’uomo sulla Luna. Davanti alle telecamere c’erano Neil Armstrong e Buzz Aldrin — mentre Michael Collins orbitava sopra di loro — ma quel «piccolo passo» fu reso possibile dal lavoro coordinato di circa quattrocentomila ingegneri, informatici e tecnici a terra.",
+            "Se punti a un traguardo ambizioso a fine luglio, ringrazia e ascolta il tuo «controllo missione»: nessun grande salto si fa davvero da soli."
+          ],
+          "storyHook": "Sole e Venere in Leone: entusiasmo a mille!",
+          "storyBody": "Come nell’allunaggio dell’**Apollo 11** (**20 luglio 1969**), i grandi salti riescono sempre grazie a una squadra affiatata.",
+          "source": "Missione NASA Apollo 11 — sbarco sulla Luna (20 luglio 1969); NASA History Program Office."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Grandissima notizia celeste: il **26 luglio Giove entra nel segno di terra amico della Vergine**, aprendo un intero anno favorevole per creatività, progetti solidi e soddisfazioni concrete!",
+            "Il **20 luglio 1304** nasceva ad Arezzo **Francesco Petrarca**. Nella celebre lettera sull’ascesa al **Monte Ventoso** (**26 aprile 1336**, *Familiares* IV, 1), raccontò come la salita verso la vetta non serva solo ad ammirare il panorama lontano, ma a guadagnare uno sguardo più limpido sulla propria vita.",
+            "Festeggia l’ingresso di Giove amico concedendoti una piccola salita panoramica: dall’alto capirai subito dove investire le energie nei prossimi mesi."
+          ],
+          "storyHook": "Il 26 luglio Giove entra in Vergine: un anno d’oro per te!",
+          "storyBody": "Come **Francesco Petrarca** (nato il **20 luglio 1304**) sul Monte Ventoso, sali in alto per vedere lontano e chiaro.",
+          "source": "Francesco Petrarca, Epistolae familiares, IV, 1 (ascesa al Monte Ventoso, 26 aprile 1336); nascita 20 luglio 1304 (Arezzo)."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Con **Marte amico in Bilancia** e **Sole (dal 23) e Venere (dal 27) in Leone**, fine luglio è frizzante, socievole e piena di inviti. Ottimo momento per fare alleanza con amici veri e divertirti senza complicazioni.",
+            "Il **24 luglio 1802** nasceva **Alexandre Dumas padre**, l’inesauribile autore de *I tre moschettieri* (**1844**) e de *Il conte di Montecristo*, che regalò al mondo il motto intramontabile *«Uno per tutti, tutti per uno»* mescolando avventura, amicizia e umorismo travolgente.",
+            "Circondati dei tuoi «moschettieri» in questi giorni: con la compagnia giusta anche il contrattempo più noioso diventa un’avventura da raccontare."
+          ],
+          "storyHook": "Marte, Sole e Venere tutti amici: fine luglio frizzante!",
+          "storyBody": "Con lo spirito di **Alexandre Dumas** (nato il **24 luglio 1802**), scegli i tuoi «moschettieri» e goditi l’avventura.",
+          "source": "Alexandre Dumas, Les Trois Mousquetaires (Parigi, 1844); nascita 24 luglio 1802 (Villers-Cotterêts), BnF."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "La **Luna Piena del 18 luglio** chiude un ciclo nelle relazioni, mentre dal **26 luglio Giove amico in Vergine** promette mesi di curiosità, viaggi brevi e dialoghi ricchi di ispirazione.",
+            "Il **7 luglio 1887** nasceva a Vitebsk **Marc Chagall**: anche dopo aver attraversato mezza Europa, continuò a dipingere violinisti sui tetti, innamorati che volano in cieli blu cobalto e memorie del suo villaggio, dimostrando che portare con sé le proprie radici non impedisce affatto di volare.",
+            "In questa fine luglio tieni stretto ciò che ami senza zavorrare le ali: leggerezza e affetto stanno benissimo nello stesso quadro."
+          ],
+          "storyHook": "Dal 26 luglio Giove in Vergine ti apre nuovi dialoghi!",
+          "storyBody": "Come nei cieli blu di **Marc Chagall**, custodisci le tue radici senza mai rinunciare a volare leggero.",
+          "source": "Marc Chagall, nascita 7 luglio 1887 (Vitebsk); Musée National Marc Chagall, Nizza / Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Buon compleanno! Il **23 luglio il Sole entra nel tuo segno**, seguito il **27 da Venere**: magnetismo alle stelle, calore umano e la spinta giusta per guidare con generosità chi condivide i tuoi ideali.",
+            "Il **24 luglio 1783** nasceva a Caracas **Simón Bolívar**, il *Libertador* che immaginò l’indipendenza e l’unione dell’America Latina riuscendo a coordinare popoli, eserciti e territori lontanissimi tra le Ande grazie a una visione ostinata e contagiosa.",
+            "Inizia il tuo nuovo anno solare con una visione larga e generosa: la leadership che lascia traccia è sempre quella che sa unire."
+          ],
+          "storyHook": "Buon compleanno! Sole dal 23 e Venere dal 27 nel tuo segno!",
+          "storyBody": "Carisma alle stelle: come **Simón Bolívar** (nato il **24 luglio 1783**), usa la tua energia per unire e ispirare.",
+          "source": "Simón Bolívar, nascita 24 luglio 1783 (Caracas) e Carta de Jamaica (1815); Encyclopaedia Britannica."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Segna questa data sul calendario: il **26 luglio Giove entra nel tuo segno** dopo dodici anni! Si apre un lungo ciclo di crescita, fiducia e soddisfazioni concrete che premia la tua pazienza silenziosa.",
+            "Il **20 luglio 1822** nasceva **Gregor Mendel**. Nell’orto del monastero agostiniano di Brno, tra il **1856 e il 1863**, incrociò con pazienza quasi ventinovemila piante di pisello annotando ogni carattere con precisione matematica: da quei dati silenziosi, pubblicati nel **1866**, nacque l’intera genetica moderna.",
+            "Con Giove che ti bussa alla porta, i semi che hai coltivato con cura negli ultimi anni sono finalmente pronti a dare frutti visibili a tutti."
+          ],
+          "storyHook": "Il 26 luglio Giove entra nel tuo segno dopo 12 anni!",
+          "storyBody": "Come gli studi pazienti di **Gregor Mendel** (nato il **20 luglio 1822**), la tua semina silenziosa ora sboccia alla grande.",
+          "source": "Gregor Mendel, Versuche über Pflanzen-Hybriden (Brno, 1866); nascita 20 luglio 1822 (Heinzendorf), Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Con **Marte nel tuo segno** e il **Sole (dal 23) e Venere (dal 27) in Leone**, ti senti carico di energia, deciso e un po’ più diretto del solito. Incammina questa forza con eleganza invece di farne un temporale.",
+            "Il **30 luglio 1818** nasceva nello Yorkshire **Emily Brontë**, che nel suo unico romanzo *Cime tempestose* (**1847**) dipinse passioni impetuose come il vento della brughiera inglese — dimostrando quanto sia potente un carattere che non si piega alle convenzioni di facciata.",
+            "Usa il vento forte di Marte nel tuo segno per prendere finalmente una decisione coraggiosa, senza però lasciarti trascinare in tempeste inutili."
+          ],
+          "storyHook": "Marte nel tuo segno e Venere amica dal 27 luglio!",
+          "storyBody": "Passione e coraggio come in *Cime tempestose* di **Emily Brontë** (nata il **30 luglio 1818**): scegli bene le tue battaglie.",
+          "source": "Emily Brontë, Wuthering Heights / Cime tempestose (Londra, 1847); nascita 30 luglio 1818 (Thornton), British Library."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "La **Luna Piena del 18 luglio** favorisce chiarezza negli scambi e dal **26 luglio Giove amico in Vergine** apre nuove amicizie e collaborazioni affidabili. La tua dote migliore resta guardare i fatti con limpidezza cristallina.",
+            "Il **31 luglio 1919** nasceva a Torino **Primo Levi**, chimico e scrittore capace ne *Il sistema periodico* (**1975**) di raccontare la vita attraverso ventuno elementi chimici — dall’argon allo zinco — unendo il rigore del laboratorio a una sobrietà morale che non concede nulla alle mezze verità.",
+            "Analizza i tuoi progetti di fine luglio come un bravo chimico: separa le impurità e tieni solo gli elementi autentici che reggono alla prova."
+          ],
+          "storyHook": "Dal 26 luglio Giove in Vergine porta alleati affidabili!",
+          "storyBody": "Come ne *Il sistema periodico* di **Primo Levi** (nato il **31 luglio 1919**), scegli limpidezza e sostanza vera.",
+          "source": "Primo Levi, Il sistema periodico (Torino, Einaudi, 1975); nascita 31 luglio 1919 (Torino), Centro Internazionale di Studi Primo Levi."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Dal **23 luglio** il Sole entra nel segno di fuoco amico del **Leone** seguito da **Venere il 27**: voglia irresistibile di viaggiare, studiare qualcosa di nuovo e aprire rotte che nessuno ha ancora provato.",
+            "Il **24 luglio 1897** nasceva in Kansas **Amelia Earhart**, che nel **maggio 1932** divenne la prima donna a compiere la trasvolata atlantica in solitaria, atterrando in un prato dell’Irlanda del Nord dopo quasi quindici ore tra tempeste e ghiaccio sulle ali.",
+            "L’aria di fine luglio è tutta per i tuoi orizzonti: osa una rotta nuova con la stessa indipendenza e preparazione della grande aviatrice."
+          ],
+          "storyHook": "Sole e Venere in Leone: voglia di volare lontano!",
+          "storyBody": "Come **Amelia Earhart** (nata il **24 luglio 1897**), apri una rotta nuova con indipendenza e coraggio.",
+          "source": "Amelia Earhart, nascita 24 luglio 1897 (Atchison, Kansas); trasvolata atlantica in solitaria (20–21 maggio 1932), Smithsonian."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "La **Luna Piena con eclissi penombrale nel tuo segno del 18 luglio** ti mette davanti allo specchio di ciò che hai costruito — e appena otto giorni dopo, il **26 luglio**, **Giove entra nel segno amico della Vergine** aprendo un anno di orizzonti larghi!",
+            "Il **30 luglio 1511** nasceva ad Arezzo **Giorgio Vasari**, architetto degli Uffizi e autore delle celebri *Vite de’ più eccellenti pittori, scultori e architettori* (**1550**), l’opera che fondò la storia dell’arte moderna proprio raccogliendo e valorizzando il lavoro dei grandi maestri.",
+            "Riconosci con orgoglio ciò che hai realizzato fin qui: questo bilancio di luglio è la prefazione perfetta al nuovo capitolo fortunato che parte dal 26."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 18 e Giove amico dal 26 luglio!",
+          "storyBody": "Come nelle *Vite* di **Giorgio Vasari** (nato il **30 luglio 1511**), fai il bilancio dei tuoi successi e prepara il prossimo capitolo.",
+          "source": "Giorgio Vasari, Le vite de' più eccellenti pittori, scultori e architettori (Firenze, 1550; II ed. 1568); nascita 30 luglio 1511."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Con il Sole (dal 23) e Venere (dal 27) in opposizione nel Leone, qualcuno intorno a te può avere un ego un po’ rumoroso. Rispondi con la tua arma migliore: l’ironia brillante che disarma ogni tensione.",
+            "Il **26 luglio 1856** nasceva a Dublino **George Bernard Shaw** (Premio Nobel **1925**), autore di *Pigmalione* (**1913**) e maestro impareggiabile del paradosso teatrale: smontava i luoghi comuni della società vittoriana facendo ridere proprio chi si credeva intoccabile.",
+            "In questa fine luglio non entrare in gara di orgoglio con nessuno: una battuta intelligente e gentile ti farà vincere la scena in un secondo."
+          ],
+          "storyHook": "Qualcuno intorno a te ha l’ego un po’ troppo rumoroso?",
+          "storyBody": "Disarmalo con l’ironia brillante di **George Bernard Shaw** (nato il **26 luglio 1856**): il sorriso batte sempre l’orgoglio.",
+          "source": "George Bernard Shaw, Pygmalion (1913); nascita 26 luglio 1856 (Dublino), Premio Nobel per la Letteratura (1925)."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Fine luglio invita a ritmi più misurati e a custodire momenti di quiete vera in mezzo al brusio estivo, mentre dal **26 luglio Giove in Vergine** prepara incontri e confronti importanti per i mesi a venire.",
+            "Il **22 luglio 1882** nasceva **Edward Hopper**, autore di tele silenziose e magnetiche come *Nighthawks* (*I nottambuli*, **1942**): nessuno ha saputo raccontare meglio la luce calda di una vetrina notturna e la bellezza sospesa delle pause quando la città finalmente tace.",
+            "Concediti anche tu una sera tranquilla tutta per te entro il 31 luglio: nel silenzio scelto bene ritrovi chiarezza e pace."
+          ],
+          "storyHook": "Troppo brusio estivo intorno a te?",
+          "storyBody": "Regalati una pausa silenziosa e luminosa come nei quadri di **Edward Hopper** (nato il **22 luglio 1882**).",
+          "source": "Edward Hopper, Nighthawks (1942), Art Institute of Chicago; nascita 22 luglio 1882 (Nyack, New York)."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_08a",
+      "year": 2027,
+      "month": 8,
+      "half": 1,
+      "periodLabel": "1–15 Agosto 2027",
+      "periodShort": "1–15 Agosto",
+      "publishDate": "2027-08-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Eclissi Solare Totale (Luna Nuova in Leone) il 2 agosto 2027 — una delle più lunghe del secolo; Giove appena entrato in Vergine; Venere in Leone; Marte in Bilancia; sciame delle Perseidi intorno al 10–12 agosto.",
+      "storySigns": [
+        "gemelli",
+        "sagittario",
+        "pesci"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Agosto 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nAgosto si apre con lo spettacolo astronomico dell'Eclissi Solare Totale del 2 agosto 2027! Da Talete di Mileto a Hitchcock, da Grazia Deledda a Fleming, sei storie vere per l'inizio del mese.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e da dove guarderai l'eclissi (con gli occhiali adatti!) 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Eclissi2027 #Storia #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Agosto 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco tra l'Eclissi del 2 agosto e le stelle cadenti di San Lorenzo: da Andy Warhol a Plinio il Giovane, da Melville a Schrödinger e Pascoli, sei racconti veri d'agosto.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti ha affascinato di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Il **2 agosto 2027** brilla (e si oscura per oltre sei minuti nella fascia di totalità!) la grande **Eclissi Solare Totale** nel segno amico del **Leone**: un evento astronomico rarissimo che ti regala meraviglia, slancio creativo e voglia di stupire.",
+            "Secondo lo storico **Erodoto** (*Storie*, I, 74), il filosofo **Talete di Mileto** previde l’eclissi solare del **28 maggio 585 a.C.** durante una battaglia tra Lidi e Medi: quando il giorno diventò notte all’improvviso, gli eserciti stupiti posarono le armi e firmarono la pace.",
+            "Di fronte ai colpi di scena di agosto usa lo sguardo di Talete: conoscere le cose scaccia la paura e trasforma persino un’ombra improvvisa in un momento di pace."
+          ],
+          "storyHook": "Il 2 agosto arriva la grande Eclissi Solare Totale!",
+          "storyBody": "Come **Talete di Mileto** nell’eclissi del **585 a.C.**, trasforma lo stupore in lucidità e serenità.",
+          "source": "Erodoto, Storie, I, 74 (eclissi solare del 28 maggio 585 a.C. associata a Talete di Mileto); NASA Eclipse Catalog (2 agosto 2027)."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Con **Giove nuovo in Vergine** dalla tua parte e l’Eclissi del 2 agosto che smuove casa e programmi estivi, il segreto di questi giorni è la praticità intelligente: valigia ordinata, mente leggera.",
+            "Il **4 agosto 1821** nasceva in Francia **Louis Vuitton**, che nel **1858** rivoluzionò il modo di viaggiare inventando i primi bauli a coperchio piatto e rivestimento impermeabile, finalmente impilabili sui nuovi treni a vapore e sui piroscafi al posto dei vecchi cassoni bombati.",
+            "Prima di partire o riorganizzare casa in questa prima metà di agosto, adotta il principio dei bauli piatti: elimina le forme ingombranti e lascia spazio solo a ciò che serve davvero."
+          ],
+          "storyHook": "Giove in Vergine: praticità e valigie perfette!",
+          "storyBody": "Come **Louis Vuitton** (nato il **4 agosto 1821**), elimina gli ingombri inutili e organizza i tuoi spazi con intelligenza.",
+          "source": "Louis Vuitton, nascita 4 agosto 1821 (Anchay, Giura); introduzione del baule piatto in tela grigia Trianon (Parigi, 1858)."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "L’**Eclissi del 2 agosto** in Leone e **Marte amico in Bilancia** accendono la tua curiosità narrativa: anche stando seduto sotto l’ombrellone riesci a cogliere storie, battute e trame che gli altri non notano nemmeno.",
+            "Il **13 agosto 1899** nasceva a Londra **Alfred Hitchcock**. Nel capolavoro *La finestra sul cortile* (**1954**) dimostrò che non servono inseguimenti intorno al mondo per tenere il pubblico col fiato sospeso: basta un solo punto di vista acuto e l’arte di leggere i dettagli.",
+            "Non ti serve correre in dieci posti diversi fino a Ferragosto: guarda con attenzione la finestra davanti a te e scoprirai storie straordinarie."
+          ],
+          "storyHook": "Curiosità alle stelle fino a Ferragosto!",
+          "storyBody": "Come **Alfred Hitchcock** (nato il **13 agosto 1899**) ne *La finestra sul cortile*, cogli grandi storie osservando bene i dettagli.",
+          "source": "Alfred Hitchcock, nascita 13 agosto 1899 (Londra) e Rear Window / La finestra sul cortile (1954); British Film Institute."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Agosto inizia con il desiderio di proteggere la tua tranquillità e coltivare affetti sinceri, mentre **Giove in Vergine** ti regala lucidità e buone parole per esprimere ciò che senti.",
+            "Prima donna italiana a vincere il Premio Nobel per la Letteratura (**1926**), **Grazia Deledda** (scomparsa il **15 agosto 1936**) raccontò in *Canne al vento* (**1913**) una Sardegna severa e poetica, dove la vera forza umana sta nel piegarsi senza spezzarsi quando soffia il vento del destino.",
+            "Se a inizio agosto il vento cambia direzione sui tuoi programmi, non irrigidirti: la tua morbidezza resistente è molto più forte di qualunque muro."
+          ],
+          "storyHook": "Qualche cambio di vento sui programmi di agosto?",
+          "storyBody": "Ricorda *Canne al vento* (**1913**) del Premio Nobel **Grazia Deledda**: la vera forza è piegarsi senza spezzarsi.",
+          "source": "Grazia Deledda, Canne al vento (1913); Premio Nobel per la Letteratura (1926), scomparsa 15 agosto 1936 (Roma), Treccani."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Evento raro proprio sul tuo segno: il **2 agosto** l’**Eclissi Solare Totale in Leone** accanto a **Venere nel tuo segno** segna un vero spartiacque personale! È il momento di chiederti che impronta duratura vuoi lasciare nel nuovo anno.",
+            "Il **15 agosto 1769** nasceva ad Ajaccio **Napoleone Bonaparte**. Al di là delle campagne militari che finirono a Waterloo, ciò che davvero sopravvisse nei secoli fu il **Codice Civile** del **1804**, capace di influenzare le leggi di decine di paesi fino a oggi.",
+            "Sotto questa eclissi storica punta meno sul clamore di un giorno e più sulle scelte solide che resteranno valide anche l’estate prossima."
+          ],
+          "storyHook": "Il 2 agosto l’Eclissi Solare Totale splende nel tuo segno!",
+          "storyBody": "Un vero spartiacque personale: punta sulle scelte solide che restano nel tempo, non sul clamore di un giorno.",
+          "source": "Napoleone Bonaparte, nascita 15 agosto 1769 (Ajaccio) e Code civil des Français (21 marzo 1804); Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con **Giove appena entrato nel tuo segno**, anche un piccolo contrattempo estivo può rivelarsi una fortuna travestita — a patto di non buttare subito via ciò che esce dal tuo piano perfetto!",
+            "Il **6 agosto 1881** nasceva in Scozia **Alexander Fleming**. Tornando nel suo laboratorio londinese dopo le vacanze d’agosto del **1928**, trovò una piastra di batteri contaminata per caso da una muffa che li aveva dissolti: invece di gettarla via infastidito, la studiò e scoprì la **penicillina** (Premio Nobel **1945**).",
+            "In queste due settimane guarda con occhi aperti anche le piccole «contaminazioni» dei tuoi programmi: potrebbero nascondere una scoperta d’oro."
+          ],
+          "storyHook": "Giove nel tuo segno trasforma gli imprevisti in fortuna!",
+          "storyBody": "Come **Alexander Fleming** (nato il **6 agosto 1881**) con la penicillina (**1928**), osserva bene ciò che esce dai piani.",
+          "source": "Alexander Fleming, nascita 6 agosto 1881 (Lochfield); scoperta della penicillina (settembre 1928) e Nobel 1945."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Cielo vivace e brillante: **Marte nel tuo segno** e l’**Eclissi del 2 agosto** in Leone portano amici, inviti e una vena ironica capace di rendere speciale anche il pomeriggio più ordinario.",
+            "Il **6 agosto 1928** nasceva a Pittsburgh **Andy Warhol**, che nel **1962** espose trentadue tele dedicate ai barattoli di zuppa *Campbell’s*: prese l’oggetto più banale del supermercato e, cambiandone il contesto con ironia, lo trasformò in un’icona della Pop Art mondiale.",
+            "Non aspettare scenari da cartolina per divertirti fino a Ferragosto: col tuo gusto basta un dettaglio ben scelto per rendere memorabile la giornata."
+          ],
+          "storyHook": "Marte nel tuo segno e amici attorno: estate pop!",
+          "storyBody": "Con l’ironia di **Andy Warhol** (nato il **6 agosto 1928**), trasforma anche il dettaglio più ordinario in qualcosa di speciale.",
+          "source": "Andy Warhol, nascita 6 agosto 1928 (Pittsburgh) e Campbell's Soup Cans (1962), Museum of Modern Art (MoMA)."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "L’**Eclissi del 2 agosto** illumina obiettivi e ambizioni, mentre **Giove amico in Vergine** ti circonda di persone pratiche e leali: davanti a un cambiamento improvviso, la tua calma da osservatore fa scuola.",
+            "Durante la celebre **eruzione del Vesuvio del 79 d.C.** che seppellì Pompei ed Ercolano, il giovane **Plinio il Giovane** descrisse in due lettere lucidissime allo storico Tacito (*Epistulae*, VI, 16 e 20) la nube a forma di pino, la pioggia di cenere e il coraggio dello zio Plinio il Vecchio, lasciandoci il primo resoconto scientifico di un’eruzione vulcanica.",
+            "Anche se intorno a te l’atmosfera si scalda, mantieni la lucidità di chi osserva e annota: sarai il punto di riferimento di tutti."
+          ],
+          "storyHook": "L’atmosfera si scalda? La tua calma fa scuola.",
+          "storyBody": "Come **Plinio il Giovane** nelle lettere sul **Vesuvio del 79 d.C.**, osserva con lucidità mentre gli altri vanno in panico.",
+          "source": "Plinio il Giovane, Epistulae, VI, 16 e VI, 20 (a Tacito, sull'eruzione del Vesuvio del 79 d.C.); Enciclopedia Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "L’**Eclissi Solare Totale del 2 agosto** nel segno di fuoco amico del **Leone** ti chiama letteralmente al largo: viaggi, scoperte, letture avventurose — purché il gusto dell’impresa non diventi mai puntiglio ostinato.",
+            "Il **1° agosto 1819** nasceva a New York **Herman Melville**, autore di *Moby Dick* (**1851**): la grandezza epica del mare aperto diventa tragica solo quando il capitano Achab trasforma la caccia alla balena bianca in un’ossessione che gli fa dimenticare tutto il resto.",
+            "Goditi il mare aperto di questo agosto con spirito libero: inseguire grandi mete è bellissimo, purché sappia sempre quando virare verso un porto sereno."
+          ],
+          "storyHook": "Eclissi in Leone: il mare aperto ti chiama!",
+          "storyBody": "Come in *Moby Dick* di **Herman Melville** (nato il **1° agosto 1819**), ama le grandi sfide senza farne un’ossessione.",
+          "source": "Herman Melville, Moby-Dick; or, The Whale (1851); nascita 1° agosto 1819 (New York), Encyclopaedia Britannica."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Con **Giove nuovo nel segno amico della Vergine**, agosto ti regala visione strategica anche sotto il sole: invece di forzare le situazioni di petto, scegli la mossa giusta al momento giusto.",
+            "Il **10 agosto 1810** nasceva a Torino **Camillo Benso conte di Cavour**, il tessitore diplomatico dell’Unità d’Italia: sapeva preparare per anni alleanze, riforme economiche e mosse parlamentari, intervenendo con precisione chirurgica solo quando il quadro europeo era maturo.",
+            "In questi giorni gioca anche tu d’astuzia paziente: un’alleanza costruita con garbo ad agosto ti darà frutti enormi già in autunno."
+          ],
+          "storyHook": "Giove in Vergine premia la tua visione strategica!",
+          "storyBody": "Come la diplomazia paziente di **Cavour** (nato il **10 agosto 1810**), prepara oggi le mosse migliori per l’autunno.",
+          "source": "Camillo Benso conte di Cavour, nascita 10 agosto 1810 (Torino); Enciclopedia Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "L’**Eclissi Solare del 2 agosto** in opposizione nel Leone accende i riflettori sulle relazioni più strette: prima di supporre cosa stia pensando l’altra persona, chiediglielo apertamente!",
+            "Il **12 agosto 1887** nasceva a Vienna il fisico **Erwin Schrödinger** (Nobel **1933**), passato anche alla cultura pop per l’esperimento mentale del **1935** del celebre gatto chiuso nella scatola: finché non apri e osservi, le ipotesi restano tutte sospese in sovrapposizione.",
+            "Non tenere un dubbio chiuso nella scatola fino a Ferragosto: aprila con una domanda chiara e scoprirai subito la realtà."
+          ],
+          "storyHook": "Troppi dubbi su cosa pensa l’altra persona?",
+          "storyBody": "Come nel paradosso di **Erwin Schrödinger** (nato il **12 agosto 1887**), apri la scatola e chiedi invece di supporre!",
+          "source": "Erwin Schrödinger, Die gegenwärtige Situation in der Quantenmechanik (1935); nascita 12 agosto 1887 (Vienna), Nobel 1933."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Tra l’eclissi del 2 agosto e lo sciame delle **Perseidi** intorno al **10–12 agosto**, il cielo d’estate ti invita a guardare in alto, rallentare il respiro e dare spazio ai desideri più veri.",
+            "Nel celebre componimento *X Agosto* (**1896**, inserito in *Myricae*), **Giovanni Pascoli** trasformò le stelle cadenti della notte di San Lorenzo in un simbolo indimenticabile di memoria familiare, dolore composto e meraviglia cosmica.",
+            "Ritagliati una sera col naso all’insù in questi giorni: anche quando il mondo va di corsa, il cielo d’agosto sa sempre rimetterti in pace."
+          ],
+          "storyHook": "Notti di San Lorenzo: alza lo sguardo al cielo!",
+          "storyBody": "Come nel *X Agosto* (**1896**) di **Giovanni Pascoli**, regalati una sera di meraviglia e desideri sinceri sotto le Perseidi.",
+          "source": "Giovanni Pascoli, Myricae — X Agosto (pubblicata su Il Marzocco il 9 agosto 1896); Enciclopedia Treccani."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_08b",
+      "year": 2027,
+      "month": 8,
+      "half": 2,
+      "periodLabel": "16–31 Agosto 2027",
+      "periodShort": "16–31 Agosto",
+      "publishDate": "2027-08-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Luna Piena con eclissi penombrale in Acquario il 17 agosto; il Sole entra in Vergine il 23 agosto accanto a Giove in Vergine; seconda Luna Nuova del mese il 31 agosto; Marte in Bilancia.",
+      "storySigns": [
+        "cancro",
+        "leone",
+        "vergine"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–31 Agosto 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di agosto tra la Luna Piena del 17 in Acquario e il Sole che raggiunge Giove in Vergine il 23: da Goethe a Borges, da Mary Shelley a Coco Chanel e Lavoisier.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come ti prepari al rientro 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Estate #Letteratura #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–31 Agosto 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 31 agosto: da Leonard Bernstein a Ray Bradbury, da Ettore Majorana ai fratelli Wright e Man Ray, sei racconti veri per chiudere l'estate.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti porti verso settembre? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "La **Luna Piena amica in Acquario del 17 agosto** porta idee brillanti e buone compagnie, mentre dal **23 agosto** il Sole in Vergine ti invita a rimettere in ordine l’agenda prima del rientro di settembre.",
+            "Il **16 agosto 1888** nasceva in Galles **Thomas Edward Lawrence** (*Lawrence d’Arabia*), archeologo e autore de *I sette pilastri della saggezza* (**1926**): in mezzo al deserto dimostrò che conoscere il terreno e scegliere rotte inattese batte sempre gli assalti frontali scontati.",
+            "Prepara la ripartenza di fine agosto con astuzia leggera: una strada laterale ben studiata ti farà arrivare primo senza affannarti."
+          ],
+          "storyHook": "Luna Piena amica il 17 agosto: idee agili per il rientro!",
+          "storyBody": "Come **Lawrence d’Arabia** (nato il **16 agosto 1888**), scegli la rotta furba invece dell’assalto frontale.",
+          "source": "T. E. Lawrence, Seven Pillars of Wisdom (1926); nascita 16 agosto 1888 (Tremadog, Galles), Imperial War Museum."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Dal **23 agosto** il Sole raggiunge **Giove nel segno amico della Vergine**: un doppio abbraccio di terra che accende creatività, gioia di vivere e voglia di rientrare dalle vacanze più ricco dentro.",
+            "Il **28 agosto 1749** nasceva a Francoforte **Johann Wolfgang von Goethe**, che tra il **1786 e il 1788** compì il suo celebre *Viaggio in Italia* (pubblicato nel **1816–1817**): dalle Alpi fino a Roma, Napoli e la Sicilia riscoprì la luce, l’arte classica e la gioia di osservare il mondo con occhi nuovi.",
+            "Anche se le ferie finiscono, porta con te lo sguardo di Goethe: basta continuare a notare la bellezza intorno per prolungare l’estate fino all’autunno."
+          ],
+          "storyHook": "Sole e Giove insieme in Vergine dal 23 agosto: splendore!",
+          "storyBody": "Come nel *Viaggio in Italia* di **Goethe** (nato il **28 agosto 1749**), porta la luce dell’estate dentro i progetti nuovi.",
+          "source": "Johann Wolfgang von Goethe, Italienische Reise / Viaggio in Italia (1816–1817); nascita 28 agosto 1749 (Francoforte)."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "La **Luna Piena amica in Acquario del 17 agosto** ti regala voglia di letture, scoperte e conversazioni infinite; dal 23 conviene solo mettere un po’ d’ordine tra mille spunti sparsi.",
+            "Il **24 agosto 1899** nasceva a Buenos Aires **Jorge Luis Borges**. Nel racconto *La biblioteca di Babele* (raccolto in *Finzioni*, **1944**) immaginò un universo fatto di infinite gallerie esagonali piene di tutti i libri possibili — un modo geniale per ricordarci che in mezzo a troppe informazioni serve criterio per trovare le pagine davvero vere.",
+            "Scegli pochi libri e poche priorità buone per chiudere agosto: nella biblioteca infinita vince chi sa cosa cercare."
+          ],
+          "storyHook": "Luna Piena amica il 17 agosto: mille spunti brillanti!",
+          "storyBody": "Come ne *La biblioteca di Babele* di **Borges** (nato il **24 agosto 1899**), scegli con cura le pagine che contano davvero.",
+          "source": "Jorge Luis Borges, Ficciones — La biblioteca de Babel (Buenos Aires, 1944); nascita 24 agosto 1899."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Dal **23 agosto** il Sole si unisce a **Giove in Vergine**, regalandoti chiarezza mentale, ottimi dialoghi e voglia di far crescere bene un progetto nato durante l’estate.",
+            "Il **30 agosto 1797** nasceva a Londra **Mary Shelley**, che a soli diciotto anni — durante l’estate piovosa del **1816** sul Lago di Ginevra — concepì *Frankenstein* (**1818**): molto più di una storia gotica, una riflessione lucidissima sulla responsabilità di prendersi cura di ciò che creiamo.",
+            "In questi giorni non limitarti a lanciare un’idea nuova: dedicale cura costante e vedrai che crescerà nel modo migliore."
+          ],
+          "storyHook": "Sole e Giove amici in Vergine dal 23 agosto!",
+          "storyBody": "Come ci ricorda **Mary Shelley** (nata il **30 agosto 1797**) con *Frankenstein*, ogni bella creazione merita cura costante.",
+          "source": "Mary Shelley, Frankenstein; or, The Modern Prometheus (Londra, 1818); nascita 30 agosto 1797 (Londra), British Library."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con **Venere nel tuo segno** e la **Luna Piena in opposizione del 17 agosto**, chiudi la tua stagione di compleanno con stile magnetico e il desiderio di alleggerire tutto ciò che è diventato troppo rigido.",
+            "Il **19 agosto 1883** nasceva a Saumur **Gabrielle «Coco» Chanel**, che rivoluzionò la moda del Novecento liberando le donne dai corsetti soffocanti e lanciando nel **1926** il celebre tubino nero: dimostrò al mondo che l’eleganza vera nasce dal togliere il superfluo, mai dall’accumulare fronzoli.",
+            "Applica la regola di Chanel anche ai tuoi impegni di fine agosto: togli ciò che ti stringe e resterà solo la tua versione più comoda e luminosa."
+          ],
+          "storyHook": "Venere nel tuo segno: stile libero e luminoso!",
+          "storyBody": "Come **Coco Chanel** (nata il **19 agosto 1883**), togli tutto ciò che stringe: l’eleganza vera nasce dall’essenziale.",
+          "source": "Gabrielle 'Coco' Chanel, nascita 19 agosto 1883 (Saumur); debutto della 'petite robe noire' su Vogue (1926), Britannica."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Buon compleanno alla grandissima! Il **23 agosto** il **Sole entra nel tuo segno** abbracciando **Giove già presente in Vergine**, seguito dalla **Luna Nuova del 31 agosto**: un vero trampolino per trasformare l’impegno in successi tangibili!",
+            "Il **26 agosto 1743** nasceva a Parigi **Antoine-Laurent de Lavoisier**, padre della chimica moderna che nel *Traité élémentaire de chimie* (**1789**) formulò la legge di conservazione della massa: *«Nulla si crea, nulla si distrugge, tutto si trasforma»*.",
+            "Fidati di questa legge nel tuo nuovo anno solare: nessuna fatica fatta finora è andata sprecata — sta solo trasformandosi nella tua migliore stagione."
+          ],
+          "storyHook": "Buon compleanno! Sole e Giove insieme nel tuo segno!",
+          "storyBody": "Come nella legge di **Lavoisier** (nato il **26 agosto 1743**), nessuna fatica è andata persa: ora tutto si trasforma in risultati.",
+          "source": "Antoine-Laurent de Lavoisier, Traité élémentaire de chimie (Parigi, 1789); nascita 26 agosto 1743 (Parigi), Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "La **Luna Piena amica in Acquario del 17 agosto** accende creatività e voglia di condividere ciò che ami, mentre **Marte nel tuo segno** ti dà ritmo, grinta e grande capacità comunicativa.",
+            "Il **25 agosto 1918** nasceva **Leonard Bernstein**, compositore di *West Side Story* (**1957**) e straordinario divulgatore televisivo con gli *Young People’s Concerts* alla Filarmonica di New York: riusciva a spiegare Beethoven e il jazz ai ragazzi con una chiarezza e una gioia contagiose.",
+            "In questi giorni trasmetti il tuo entusiasmo spiegando le cose con semplicità: quando ti diverti tu per primo, il pubblico si innamora subito."
+          ],
+          "storyHook": "Luna Piena amica il 17 e Marte nel tuo segno!",
+          "storyBody": "Con la gioia divulgativa di **Leonard Bernstein** (nato il **25 agosto 1918**), condividi ciò che ami con chiarezza contagiosa.",
+          "source": "Leonard Bernstein, nascita 25 agosto 1918 (Lawrence, MA); West Side Story (1957) e Young People's Concerts (1958–1972)."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Dal **23 agosto** il Sole affianca **Giove nel segno amico della Vergine**: grandi alleati, amicizie concrete e il gusto di curare una linea impeccabile nei tuoi progetti senza farti distrarre dal rumore.",
+            "Il **29 agosto 1780** nasceva a Montauban **Jean-Auguste-Dominique Ingres**, maestro del disegno nitido e della *Grande Odalisca* (**1814**): era talmente innamorato della precisione della linea da saper piegare perfino le proporzioni anatomiche pur di ottenere una curva perfetta e armoniosa.",
+            "Chiudi agosto puntando sulla pulizia del tratto: meno rumore di contorno, più precisione su ciò che vuoi realizzare davvero a settembre."
+          ],
+          "storyHook": "Sole e Giove amici in Vergine dal 23 agosto!",
+          "storyBody": "Come il disegno impeccabile di **Ingres** (nato il **29 agosto 1780**), scegli linee pulite e concentrati sull’essenziale.",
+          "source": "Jean-Auguste-Dominique Ingres, nascita 29 agosto 1780 (Montauban) e La Grande Odalisque (1814), Museo del Louvre."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "La **Luna Piena amica del 17 agosto** porta belle conversazioni e idee da annotare subito, prima che il Sole in Vergine dal 23 ti richiami a obiettivi più concreti e ambiziosi.",
+            "Il **22 agosto 1920** nasceva **Ray Bradbury**, autore di *Fahrenheit 451* (**1953**), il romanzo in cui un gruppo di persone salva la cultura dalla censura imparando a memoria ciascuno un libro intero — a dimostrazione che ciò che custodiamo nella testa e nel cuore nessuno può portarcelo via.",
+            "In questa fine agosto chiediti quale «libro» — quale principio o passione — vuoi portare intatto con te nella nuova stagione che comincia."
+          ],
+          "storyHook": "Luna Piena amica del 17 agosto: idee da custodire!",
+          "storyBody": "Come in *Fahrenheit 451* di **Ray Bradbury** (nato il **22 agosto 1920**), porta intatte con te le idee che ti rendono libero.",
+          "source": "Ray Bradbury, Fahrenheit 451 (New York, Ballantine Books, 1953); nascita 22 agosto 1920 (Waukegan, Illinois)."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Magnifico finale d’agosto: dal **23 agosto** sia il **Sole** sia **Giove** brillano nel segno di terra amico della **Vergine**! Studio, progetti di respiro ampio e la forza silenziosa di chi lascia parlare la sostanza.",
+            "Il **5 agosto 1906** nasceva a Catania il fisico teorico **Ettore Majorana**, uno dei celebri «ragazzi di via Panisperna» attorno a Enrico Fermi negli anni **Trenta**: schivo, riservatissimo e di un’acutezza matematica leggendaria, formulò teorie sui neutrini che la fisica contemporanea studia ancora oggi.",
+            "Non ti serve fare chiasso per lasciare il segno in questi giorni: la tua concentrazione silenziosa vale più di mille proclami."
+          ],
+          "storyHook": "Sole e Giove entrambi in Vergine dal 23 agosto!",
+          "storyBody": "Come il rigore silenzioso di **Ettore Majorana** (nato il **5 agosto 1906**), lascia che sia la sostanza a fare rumore per te.",
+          "source": "Ettore Majorana, nascita 5 agosto 1906 (Catania); gruppo di via Panisperna (Roma, anni 1930), Enciclopedia Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "La **Luna Piena con eclissi penombrale nel tuo segno del 17 agosto** mette in luce un traguardo personale e ti invita a credere fino in fondo in un’idea che molti avevano giudicato troppo audace.",
+            "Il **19 agosto 1871** nasceva in Ohio **Orville Wright**, che insieme al fratello Wilbur — partendo da una piccola officina di biciclette — realizzò il **17 dicembre 1903** a Kitty Hawk il primo volo controllato di un aereo a motore, smentendo chi giurava che una macchina più pesante dell’aria non avrebbe mai volato.",
+            "Non dare retta a chi scuote la testa davanti al tuo prototipo: metti a punto le ali e prova il decollo sotto questa Luna Piena."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 17 agosto!",
+          "storyBody": "Come **Orville Wright** (nato il **19 agosto 1871**), spicca il volo anche se qualcuno giura che è impossibile.",
+          "source": "Orville Wright, nascita 19 agosto 1871 (Dayton, Ohio); primo volo a motore a Kitty Hawk (17 dicembre 1903), Smithsonian."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Dal **23 agosto** il Sole raggiunge Giove in opposizione nella Vergine: rapporti e collaborazioni chiedono un po’ di concretezza in più, ma la tua immaginazione sa trovare soluzioni geniali anche senza mezzi complicati.",
+            "Il **27 agosto 1890** nasceva a Filadelfia **Man Ray**, protagonista del Dadaismo e del Surrealismo, che tra il **1921 e il 1922** inventò i suoi celebri *rayogrammi*: fotografie poetiche create appoggiando oggetti comuni direttamente sulla carta sensibile alla luce, senza nemmeno usare la macchina fotografica.",
+            "Se ti manca lo strumento «ufficiale» a fine agosto, non fermarti: usa l’ingegno creativo e trasforma ciò che hai sul tavolo in una piccola opera d’arte."
+          ],
+          "storyHook": "Manca lo strumento «ufficiale»? Inventa la tua strada!",
+          "storyBody": "Come i *rayogrammi* di **Man Ray** (nato il **27 agosto 1890**), la creatività vera brilla anche senza mezzi complicati.",
+          "source": "Man Ray (Emmanuel Radnitzky), nascita 27 agosto 1890 (Filadelfia); Champs délicieux / rayogrammi (Parigi, 1922), MoMA."
+        }
+      ]
     }
   ]
 }
