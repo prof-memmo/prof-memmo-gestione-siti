@@ -1,5 +1,6 @@
 *.json
 !package.json
+!data/oroscopo-edizioni.json
 .env
 .env.*
 .runtimeconfig.json

@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "defaultPalette": "pearl",
+  "editions": [
+    {
+      "id": "oro_2027_01a",
+      "year": 2027,
+      "month": 1,
+      "half": 1,
+      "periodLabel": "1–15 Gennaio 2027",
+      "periodShort": "1–15 Gennaio",
+      "publishDate": "2027-01-01",
+      "schedule": {
+        "part2Time": "10:30",
+        "part1Time": "11:00",
+        "storiesTime": "11:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Sole e Luna Nuova (7 gennaio) in Capricorno; Venere entra in Sagittario il 7 gennaio; Marte staziona retrogrado in Vergine il 10 gennaio; Mercurio entra in Acquario il 12–13 gennaio; Giove retrogrado in Leone; Saturno in Ariete; Primo Quarto di Luna in Ariete il 15 gennaio.",
+      "storySigns": ["ariete", "bilancia", "capricorno"],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Parte 1 (Ariete–Vergine) · Parte 2 (Bilancia–Pesci)",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Gennaio 2027 (Parte 1)\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nNiente sfere di cristallo né promesse miracolose: solo il cielo reale di questi giorni, qualche consiglio ironico e sei storie vere tra scienza, storia e letteratura per iniziare l'anno con la testa accesa.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi la Parte 2 nel post accanto sul profilo!\n\nE tu di che segno sei? Ti ci ritrovi in questi primi giorni dell'anno? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Gennaio 2027 (Parte 2)\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco, stessa ricetta: transiti reali del cielo di inizio anno, un po' di sana ironia e sei episodi storici e letterari autentici da portare con sé fino al 15 gennaio.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nella Parte 1 nel post accanto sul profilo!\n\nQuale storia ti ha colpito di più tra queste sei? Dimmi il tuo segno nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Letteratura #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "L’inizio dell’anno procede a ritmo ridotto e con Saturno nel tuo segno e il Sole in Capricorno la fretta rischia solo di farti inciampare. Fino al 15 gennaio non vince chi scatta per primo: vince chi sa tornare sullo stesso dettaglio finché non diventa chiaro.",
+            "La sera del **7 gennaio 1610**, a Padova, **Galileo Galilei** puntò il suo cannocchiale da venti ingrandimenti su Giove e annotò tre piccoli punti luminosi accanto al pianeta. Tornò a osservarli sera dopo sera, il **13 gennaio** ne vide un quarto e capì che orbitavano attorno a Giove, annunciandoli poi a Venezia nel *Sidereus Nuncius*.",
+            "Prima di liquidare una questione o rispondere di getto, concedile una seconda serata: spesso ciò che sembra un intralcio è la scoperta più utile del mese."
+          ],
+          "storyHook": "L’anno parte lento e tu già fremi?",
+          "storyBody": "Fino al 15 gennaio vince chi osserva meglio: come **Galileo il 7 gennaio 1610**, concedi ai dettagli una seconda serata.",
+          "source": "Galileo Galilei, Sidereus Nuncius (Venezia, marzo 1610); osservazioni padovane del 7–13 gennaio 1610 (Museo Galileo, Firenze)."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Il Sole e la Luna Nuova del 7 gennaio in Capricorno parlano finalmente la tua lingua: concretezza, tempi giusti e zero drammi inutili. Quando intorno a te tutti corrono senza meta, la tua calma diventa la risorsa più preziosa.",
+            "Subito dopo la peste che sconvolse Firenze nel **1348**, **Giovanni Boccaccio** compose il *Decameron* (1349–1351): dieci giovani si ritirano in campagna e si danno una regola semplice — dieci giornate, un tema al giorno, una storia a testa — ricostruendo ordine, bellezza e misura proprio nel mezzo del disordine.",
+            "In questi giorni non inseguire dieci impegni insieme: datti una buona regola quotidiana e difendi il tuo spazio come una villa sui colli fiorentini."
+          ],
+          "storyHook": "Tutti corrono senza meta, ma tu hai il ritmo giusto.",
+          "storyBody": "Con la **Luna Nuova in Capricorno**, datti misura e metodo proprio come i protagonisti del **Decameron**.",
+          "source": "Giovanni Boccaccio, Decameron (1349–1351), Introduzione alla Prima Giornata; Enciclopedia Treccani."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Fino al 12 gennaio i pensieri corrono più veloci della lingua, poi con Mercurio che entra in Acquario l’aria si fa finalmente leggera e brillante. Attenzione però: avere la battuta pronta non basta se dimentichi di ascoltare chi hai davanti.",
+            "Il **3 gennaio 106 a.C.** nasceva ad Arpino **Marco Tullio Cicerone**, il più celebre oratore della Roma repubblicana. Nel suo *De oratore* (55 a.C.) spiegò che la vera persuasione non sta nel volume della voce né nell’accumulo di parole, ma nel capire a fondo il pubblico e scegliere l’argomento giusto al momento giusto.",
+            "Prima di lanciarti nel prossimo dibattito in chat o dal vivo, affila bene la retorica: due frasi lucide convincono molto più di un monologo di dieci minuti."
+          ],
+          "storyHook": "Hai mille risposte pronte, ma quale funziona davvero?",
+          "storyBody": "Come insegnava **Cicerone** (nato il **3 gennaio 106 a.C.**), due frasi lucide valgono più di un lungo monologo.",
+          "source": "Marco Tullio Cicerone, De oratore (55 a.C.); Plutarco, Vita di Cicerone (nascita 3 gennaio 106 a.C., Arpino)."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Con il Sole e la Luna Nuova in opposizione nel Capricorno, l’inizio dell’anno ti chiede di fare un piccolo inventario: cosa vale davvero la pena tenere sullo scaffale e cosa invece occupa solo spazio per abitudine?",
+            "Il **5 gennaio 1932** nasceva ad Alessandria **Umberto Eco**, autore de *Il nome della rosa* (1980) e custode di una biblioteca privata di oltre trentamila volumi. Agli ospiti stupiti che gli chiedevano se li avesse letti tutti, Eco spiegava che una vera biblioteca vale soprattutto per i libri ancora da leggere: misura ciò che resta da scoprire.",
+            "Non sentirti indietro se la lista delle cose da fare è lunga: scegli con cura quale capitolo aprire per primo in queste due settimane, il resto aspetterà volentieri."
+          ],
+          "storyHook": "Lista delle cose da fare troppo lunga?",
+          "storyBody": "Ricorda la lezione di **Umberto Eco** (nato il **5 gennaio 1932**): ciò che resta da leggere è una ricchezza, non una colpa.",
+          "source": "Umberto Eco, biografia (5 gennaio 1932, Alessandria) e saggi sulla biblioteca; Enciclopedia Treccani / Biblioteca Braidense."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con Giove retrogrado nel tuo segno senti una gran voglia di fare le cose in grande, mentre Venere dal 7 gennaio in Sagittario accende entusiasmo e fascino. Il trucco di questi giorni è trasformare la grinta in un obiettivo preciso, non in fuochi d’artificio sparsi.",
+            "Intorno al **6 gennaio 1412** nasceva a Domrémy **Giovanna d’Arco**. Nel 1429, ancora diciassettenne e senza titoli nobiliari, riuscì a convincere Carlo VII e a guidare la liberazione di Orléans, capovolgendo l’inerzia della Guerra dei Cent’anni grazie a una convinzione che nessuno si aspettava.",
+            "Quando credi davvero in un’idea non serve alzare la voce per farti seguire: basta mostrare il primo passo concreto e lasciare che gli altri ti raggiungano."
+          ],
+          "storyHook": "Tanta voglia di ripartire in grande stile!",
+          "storyBody": "Con **Venere in Sagittario** dal 7 gennaio, punta tutta la grinta su un solo obiettivo chiaro, con la determinazione di **Giovanna d’Arco**.",
+          "source": "Atti del processo di riabilitazione di Giovanna d'Arco (1456); Enciclopedia Treccani (Domrémy, c. 6 gennaio 1412; assedio di Orléans, 1429)."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Marte nel tuo segno inizia il moto retrogrado proprio il **10 gennaio**: tradotto dal cielo alla scrivania, significa rivedere una procedura, correggere una virgola che ti dava fastidio e smettere di pretendere la perfezione al primo tentativo.",
+            "Nel **1843**, traducendo in inglese la memoria di Luigi Federico Menabrea sulla Macchina Analitica di Charles Babbage, **Ada Lovelace** aggiunse sette corpose *Note* — tra cui la celebre Nota G con il primo algoritmo pubblicato per calcolare i numeri di Bernoulli — vedendo oltre il semplice calcolo ciò che un giorno sarebbe diventata la programmazione.",
+            "Non temere di tornare sui tuoi appunti in questi giorni: è proprio nella revisione paziente che nasce il passaggio più geniale del progetto."
+          ],
+          "storyHook": "Marte retrogrado nel tuo segno dal 10 gennaio!",
+          "storyBody": "Non è un freno: come nelle *Note* del **1843** di **Ada Lovelace**, è nella revisione paziente che spunta l’idea migliore.",
+          "source": "Ada Lovelace, Notes upon the Memoir by L. F. Menabrea on the Analytical Engine, Scientific Memoirs, Vol. 3 (1843)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Inizio d’anno pieno di «forse», «vediamo» e «ci penso domani»: la tua diplomazia sta lavorando agli straordinari, ma rimandare ogni decisione finisce per stancarti più della decisione stessa.",
+            "Il **10 gennaio del 49 a.C.** **Giulio Cesare** arrivò con la XIII legione davanti al **Rubicone**, il piccolo fiume oltre il quale nessun generale romano poteva condurre truppe in armi. Secondo Svetonio rimase a lungo esitante sulla riva, soppesando il rischio della guerra civile, finché non decise di attraversarlo pronunciando il celebre *«Alea iacta est»*.",
+            "Per questi giorni di esitazione gli astri consigliano di ripassare bene il **periodo ipotetico** e un pizzico di **condizionale** — ma entro metà mese trova il tuo Rubicone e passa finalmente all’**indicativo**."
+          ],
+          "storyHook": "Inizio d’anno pieno di «forse» e «vediamo»?",
+          "storyBody": "In questi giorni ripassa pure il **periodo ipotetico** — ma come **Cesare al Rubicone**, entro metà mese passa all’**indicativo**.",
+          "source": "Svetonio, Vita dei Cesari — Divus Iulius, 31–32; Plutarco, Vita di Cesare, 32 (attraversamento del Rubicone, 10 gennaio 49 a.C.)."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Venere ti saluta il 7 gennaio lasciandoti però in eredità un’intuizione affilatissima: capisci al volo chi bluffa e cosa non quadra, ma il rischio di questi giorni è tenere il muso lungo invece di chiarire subito.",
+            "Nel primo canto dell’*Inferno*, **Dante Alighieri** capisce che dalla selva oscura non si esce prendendo scorciatoie sul colle: serve attraversare con lucidità l’intero percorso, affidandosi a una guida saggia e chiamando ogni cosa — e ogni colpa — con il suo vero nome.",
+            "Prima di assegnare a qualcuno un girone tutto suo per una svista di gennaio, fai un respiro profondo e chiedi spiegazioni: la chiarezza ti farà risparmiare metà della fatica."
+          ],
+          "storyHook": "Intuizione affilatissima, pazienza un po’ meno.",
+          "storyBody": "Prima di spedire qualcuno dritto in un **girone**, fai come **Dante**: scegli la chiarezza e affronta il nodo di petto.",
+          "source": "Dante Alighieri, Divina Commedia, Inferno, Canto I (composizione iniziata c. 1306–1307, viaggio ambientato nel 1300)."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Il **7 gennaio** Venere entra nel tuo segno e l’umore sale di colpo: torna la voglia di orizzonti nuovi, conversazioni stimolanti e progetti che non stiano chiusi dentro quattro mura.",
+            "Intorno al **1298**, nelle carceri di Genova, **Marco Polo** dettò a Rustichello da Pisa *Il Milione*, raccontando i ventiquattro anni trascorsi in Oriente tra il 1271 e il 1295. Molti contemporanei stentarono a credere a città immense, carta moneta e carbone nero che bruciava come legna, ma quelle pagine cambiarono per sempre la geografia europea.",
+            "In queste due settimane non tenerti nel cassetto le tue idee solo perché sembrano insolite: raccontale bene e qualcuno si metterà volentieri in viaggio con te."
+          ],
+          "storyHook": "Venere entra nel tuo segno il 7 gennaio!",
+          "storyBody": "Torna la voglia di esplorare: come **Marco Polo** ne *Il Milione*, racconta senza paura le idee che sembrano troppo grandi.",
+          "source": "Marco Polo e Rustichello da Pisa, Il Milione (c. 1298); viaggio in Asia 1271–1295, Enciclopedia Treccani."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "È la tua stagione e la **Luna Nuova del 7 gennaio** proprio nel tuo segno segna il vero capodanno personale: momento perfetto per posare pietre solide, mettere nero su bianco una priorità e tagliare il superfluo senza sensi di colpa.",
+            "Il **4 gennaio 1643** (secondo il calendario gregoriano) nasceva a Woolsthorpe **Isaac Newton**. Con una disciplina quasi leggendaria costruì le basi della fisica classica nei *Principia Mathematica* (1687), dimostrando che le stesse leggi governano la caduta di una mela e l’orbita dei pianeti.",
+            "Non serve fare tutto entro venerdì: scegli la legge fondamentale dei tuoi prossimi mesi e lascia che il resto ruoti ordinatamente attorno a quella."
+          ],
+          "storyHook": "Luna Nuova nel tuo segno il 7 gennaio!",
+          "storyBody": "È il tuo vero capodanno: con il rigore di **Isaac Newton** (nato il **4 gennaio 1643**), posa oggi le fondamenta dell’anno.",
+          "source": "Isaac Newton, Philosophiae Naturalis Principia Mathematica (1687); nascita 4 gennaio 1643 (calendario gregoriano) / 25 dicembre 1642 (giuliano), Woolsthorpe."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Fino al 12 gennaio osservi tutto un passo dietro le quinte, poi **Mercurio entra nel tuo segno** e riaccende la lampadina: arrivano intuizioni laterali, collegamenti imprevisti e quella sana insofferenza per il «si è sempre fatto così».",
+            "Per oltre quarant’anni **Leonardo da Vinci** riempì taccuini e fogli — oggi raccolti in tesori come il **Codice Atlantico** (1478–1519) — mescolando studi di idraulica, macchine volanti, anatomia e liste della spesa nella sua celebre scrittura speculare, convinto che ogni domanda meriti di essere fissata su carta prima che svanisca.",
+            "Tieni a portata di mano un quaderno vero in queste due settimane: l’idea che oggi sembra solo uno schizzo strano a febbraio diventerà il tuo asso nella manica."
+          ],
+          "storyHook": "Mercurio entra nel tuo segno il 12 gennaio!",
+          "storyBody": "Le intuizioni ripartono a raffica: fai come **Leonardo da Vinci** nei suoi Codici e annota subito ogni lampo prima che voli via.",
+          "source": "Leonardo da Vinci, Codice Atlantico (1478–1519), Veneranda Biblioteca Ambrosiana di Milano."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "L’inizio di gennaio ti trova sognatore ma sorprendentemente lucido quando si tratta di capire le persone giuste di cui circondarti. Evita solo di farti risucchiare dalle urgenze altrui dimenticando le tue.",
+            "Tra il **1869 e il 1870** **Jules Verne** pubblicò *Ventimila leghe sotto i mari*, facendo navigare il capitano Nemo a bordo del *Nautilus*. Dietro il fascino fantastico degli abissi, Verne aveva studiato con scrupolo oceanografia, elettricità e carte marine reali, dimostrando che l’immaginazione più potente poggia sempre su dati precisi.",
+            "Sogna pure in grande in questi giorni, ma controlla bene la rotta e la bussola prima di immergerti nel prossimo progetto: fantasia e metodo insieme sono imbattibili."
+          ],
+          "storyHook": "Fantasia accesa, ma non perdere la bussola!",
+          "storyBody": "Come **Jules Verne** in *Ventimila leghe sotto i mari* (**1869–1870**), unisci immaginazione e strumenti precisi.",
+          "source": "Jules Verne, Vingt mille lieues sous les mers (pubblicato a puntate 1869–1870, in volume 1870, Pierre-Jules Hetzel)."
+        }
+      ]
+    }
+  ]
+}
