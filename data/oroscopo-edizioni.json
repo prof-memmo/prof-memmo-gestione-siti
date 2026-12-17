@@ -1481,6 +1481,746 @@
           "source": "Claude Monet, ciclo delle Ninfee / Nymphéas (Giverny, 1897–1926), Musée de l'Orangerie, Parigi."
         }
       ]
+    },
+    {
+      "id": "oro_2027_05a",
+      "year": 2027,
+      "month": 5,
+      "half": 1,
+      "periodLabel": "1–15 Maggio 2027",
+      "periodShort": "1–15 Maggio",
+      "publishDate": "2027-05-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Luna Nuova in Toro il 6 maggio; Mercurio entra in Gemelli e Marte entra diretto in Vergine il 9 maggio; Primo Quarto in Leone il 13 maggio; Venere entra in Toro il 14 maggio.",
+      "storySigns": [
+        "ariete",
+        "bilancia",
+        "capricorno"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Maggio 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nMaggio entra nel vivo con la Luna Nuova in Toro del 6, Mercurio in Gemelli e Marte in Vergine dal 9, e Venere in Toro dal 14: sei storie vere tra Risorgimento, musica, statistica e botanica.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e cosa fiorisce per te a maggio 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Maggio 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 maggio: da Tiziano a Kierkegaard, da Vasco da Gama a Gustave Eiffel, Feynman e Dalí, sei racconti veri e un po' di sana ironia.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti ha incuriosito di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Scienza #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **9 maggio** Mercurio in Gemelli velocizza idee, messaggi e alleanze, mentre Marte passa in Vergine chiedendoti di unire al tuo solito coraggio un’organizzazione logistica impeccabile.",
+            "Nella notte tra il **5 e il 6 maggio 1860** salparono da Quarto, vicino a Genova, i volontari della **Spedizione dei Mille** guidati da **Giuseppe Garibaldi**, sbarcando a Marsala l’**11 maggio**: un’impresa audace che non si resse solo sull’entusiasmo, ma su una rete rapidissima di informazioni, tempismo e sostegno sul territorio.",
+            "In queste due settimane il tuo slancio può spostare montagne — a patto di controllare bene rifornimenti e dettagli prima di salpare."
+          ],
+          "storyHook": "Mercurio in Gemelli dal 9 maggio: idee velocissime!",
+          "storyBody": "Come nella partenza del **5–6 maggio 1860** da Quarto, unisci al coraggio un tempismo impeccabile.",
+          "source": "Spedizione dei Mille, partenza da Quarto (5–6 maggio 1860) e sbarco a Marsala (11 maggio 1860); Enciclopedia Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Cielo d’oro sul tuo segno: **Luna Nuova in Toro il 6 maggio**, **Marte amico in Vergine dal 9** e **Venere che entra proprio nel tuo segno il 14**! Fascino, solidità e il piacere di curare le cose fino a renderle indimenticabili.",
+            "Il **7 maggio 1833** nasceva ad Amburgo **Johannes Brahms**. Sentendo sulle spalle il peso del confronto con Beethoven, impiegò oltre vent’anni di schizzi e ripensamenti prima di presentare nel **1876** la sua *Prima Sinfonia*: la pazienza ripagò l’attesa con un trionfo immediato.",
+            "Non cedere a chi ti mette fretta in questi giorni: ciò che stai rifinendo con calma ha tutte le carte per diventare la tua sinfonia migliore."
+          ],
+          "storyHook": "Luna Nuova nel tuo segno il 6 e Venere in Toro il 14!",
+          "storyBody": "Cielo d’oro: come **Johannes Brahms** (nato il **7 maggio 1833**), prenditi il tempo per firmare un capolavoro.",
+          "source": "Johannes Brahms, nascita 7 maggio 1833 (Amburgo) e Sinfonia n. 1 in do minore, op. 68 (Karlsruhe, 1876); Treccani."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Dal **9 maggio** il tuo pianeta guida **Mercurio entra nel tuo segno**: mente brillante, parole agili e voglia di rimettere ritmo dove ultimamente regnava un po’ di monotonia.",
+            "Il **7 maggio 1840** nasceva in Russia **Pëtr Il’ič Čajkovskij**, autore di balletti intramontabili come *Il lago dei cigni* e *Lo schiaccianoci*: dietro melodie capaci di incantare al primo ascolto c’era un lavoro rigoroso di orchestrazione, tempo e disciplina quotidiana.",
+            "Sfrutta questa spinta mentale per scrivere, presentare o chiarire un progetto: quando unisci la tua vivacità a un buon ritmo, nessuno resiste."
+          ],
+          "storyHook": "Dal 9 maggio Mercurio entra nel tuo segno!",
+          "storyBody": "Parole agili e ritmo perfetto: come **Čajkovskij** (nato il **7 maggio 1840**), unisci fantasia brillante e disciplina.",
+          "source": "Pëtr Il'ič Čajkovskij, nascita 7 maggio 1840 (Votkinsk); Il lago dei cigni (1877) e Lo schiaccianoci (1892), Britannica."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Con la **Luna Nuova in Toro del 6 maggio** e **Venere amica dal 14**, la tua naturale cura per gli altri trova finalmente alleati concreti. Ancora meglio se all’empatia affianchi numeri chiari.",
+            "Il **12 maggio 1820** nasceva a Firenze **Florence Nightingale**, pioniera dell’infermieristica moderna ma anche brillante statistica: nel **1858** disegnò il celebre diagramma polare «a rosa» per dimostrare visivamente al governo britannico che igiene e organizzazione negli ospedali salvavano migliaia di vite.",
+            "In questi giorni non limitarti a sperare che gli altri capiscano a intuito: mostra con gentilezza e dati precisi perché la tua soluzione funziona."
+          ],
+          "storyHook": "Empatia e numeri chiari: coppia imbattibile!",
+          "storyBody": "Come **Florence Nightingale** (nata a Firenze il **12 maggio 1820**), unisci cuore attento e prove concrete.",
+          "source": "Florence Nightingale, Notes on Matters Affecting the Health, Efficiency, and Hospital Administration (1858); nascita 12 maggio 1820."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Il **9 maggio** Marte lascia il tuo segno dopo mesi intensi, e il **Primo Quarto in Leone del 13** ti permette di tirare le somme con lucidità: hai aperto una strada nuova, ora serve consolidarla senza strappi.",
+            "Battezzato a Cremona il **15 maggio 1567**, **Claudio Monteverdi** presentò a Mantova nel **1607** *L’Orfeo*, considerato l’atto di nascita del melodramma moderno: ruppe gli schemi del suo tempo unendo parola poetica, canto e orchestra in una forma teatrale completamente inedita.",
+            "Sii fiero di ciò che hai inaugurato in questa primavera: adesso il passo giusto è curare i dettagli dell’orchestra perché il successo duri."
+          ],
+          "storyHook": "Primo Quarto nel tuo segno il 13 maggio!",
+          "storyBody": "Come **Claudio Monteverdi** con *L’Orfeo* (**1607**), hai inaugurato qualcosa di nuovo: ora accorda bene tutti gli strumenti.",
+          "source": "Claudio Monteverdi, battesimo 15 maggio 1567 (Cremona) e L'Orfeo (Mantova, 24 febbraio 1607); Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Cielo energico e produttivo: **Luna Nuova amica in Toro il 6**, **Marte che rientra diretto nel tuo segno il 9** e **Venere amica dal 14**! Hai la grinta giusta per rimettere ordine in un caos che si trascinava da mesi.",
+            "Con il *Systema Naturae* (prima edizione **1735**), il botanico svedese **Carl Linneo** (nato il **23 maggio 1707**) introdusse la nomenclatura binomiale — due sole parole latine per ogni pianta e animale — sostituendo descrizioni lunghissime e confuse con un ordine adottato in tutto il pianeta.",
+            "In queste due settimane semplifica i nomi e le categorie dei tuoi impegni: quando dai il nome esatto alle cose, metà del lavoro è già fatta."
+          ],
+          "storyHook": "Dal 9 maggio Marte torna diretto nel tuo segno!",
+          "storyBody": "Energia da vendere: come **Carl Linneo** nel *Systema Naturae* (**1735**), metti ordine con chiarezza ed essenzialità.",
+          "source": "Carl Linneo, Systema Naturae (Leida, 1735; X edizione 1758); nascita 23 maggio 1707 (Råshult), Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Dal **9 maggio** Mercurio passa nel segno amico dei Gemelli e risveglia la tua eleganza migliore: dialoghi fluidi, curiosità e voglia di ricomporre con stile una piccola distanza.",
+            "Intorno al **1514** **Tiziano Vecellio** dipinse *Amor Sacro e Amor Profano* (oggi alla Galleria Borghese di Roma), accostando sulla stessa fontana due figure complementari avvolte da una luce dorata: la dimostrazione che misura e passione non sono nemiche, se sai farle dialogare.",
+            "Non scegliere per forza tra testa e cuore in questi giorni: il tuo equilibrio più bello nasce proprio quando li fai sedere insieme."
+          ],
+          "storyHook": "Dal 9 maggio Mercurio in Gemelli scioglie ogni nodo!",
+          "storyBody": "Come nel dipinto di **Tiziano** (**1514**), fai dialogare misura e passione invece di metterle l’una contro l’altra.",
+          "source": "Tiziano Vecellio, Amor Sacro e Amor Profano (c. 1514), Galleria Borghese, Roma."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Con la **Luna Nuova in Toro del 6 maggio** in opposizione e **Venere in Toro dal 14**, le relazioni ti mettono davanti a un bivio chiaro: basta rimandare, è ora di capire che direzione vuoi prendere davvero.",
+            "Il **5 maggio 1813** nasceva a Copenaghen il filosofo **Søren Kierkegaard**, autore di *Aut-Aut* (**1843**), opera costruita proprio sull’idea che la nostra identità non nasce dalle mille possibilità tenute aperte a parole, ma dalle scelte concrete che decidiamo di assumerci.",
+            "Non avere paura dell’«aut-aut» in queste due settimane: scegliere una strada precisa ti libera subito dalla stanchezza del bivio."
+          ],
+          "storyHook": "Un bivio chiaro chiede finalmente una scelta.",
+          "storyBody": "Come insegnava **Søren Kierkegaard** (nato il **5 maggio 1813**) in *Aut-Aut*, decidere libera molto più che rimandare.",
+          "source": "Søren Kierkegaard, Enten-Eller / Aut-Aut (Copenaghen, 1843); nascita 5 maggio 1813, Enciclopedia Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Inizio maggio laborioso ma ricco di prospettive: dal **9 maggio** Marte in Vergine e Mercurio in Gemelli ti chiedono di curare sia i dettagli tecnici sia gli accordi con chi viaggia al tuo fianco.",
+            "Il **20 maggio 1498** la flotta del navigatore portoghese **Vasco da Gama** gettò l’ancora davanti a Calicut, in India, completando la prima rotta marittima diretta dall’Europa attorno al Capo di Buona Speranza grazie a mesi di pazienza e all’aiuto decisivo dei piloti dell’Oceano Indiano.",
+            "Anche i grandi esploratori ascoltano chi conosce le correnti locali: in questi giorni un buon consiglio pratico ti fa risparmiare settimane di navigazione."
+          ],
+          "storyHook": "Rotta lunga? Ascolta chi conosce le correnti.",
+          "storyBody": "Come **Vasco da Gama** verso Calicut (**1498**), un buon consiglio pratico ti aiuta ad arrivare dritto in porto.",
+          "source": "Álvaro Velho, Roteiro da primeira viagem de Vasco da Gama (1497–1499); arrivo a Calicut il 20 maggio 1498."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Tris di terra magnifico: **Luna Nuova in Toro il 6**, **Marte in Vergine dal 9** e **Venere in Toro dal 14**! Concretezza, fascino discreto e progetti solidi che superano brillantemente qualsiasi scetticismo iniziale.",
+            "Quando il **6 maggio 1889** la **Torre Eiffel** progettata da **Gustave Eiffel** aprì al pubblico per l’Esposizione Universale di Parigi, decine di artisti e intellettuali avevano firmato una petizione per definirla «un mostro di ferro inutile»; pochi mesi dopo era già diventata l’icona amata di un’intera nazione.",
+            "Non lasciarti frenare dalle critiche frettolose su ciò che stai costruendo: quando la struttura è ben calcolata, il tempo ti dà sempre ragione."
+          ],
+          "storyHook": "Tris di terra a tuo favore tra il 6 e il 14 maggio!",
+          "storyBody": "Come la **Torre Eiffel** inaugurata il **6 maggio 1889**, lascia che la solidità dei fatti risponda agli scettici.",
+          "source": "Gustave Eiffel, inaugurazione ed Esposizione Universale di Parigi (6 maggio 1889); Archives de la Tour Eiffel."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Dal **9 maggio** Mercurio passa nel segno amico dei **Gemelli** accendendo ironia, voglia di gioco intellettuale e brillanti intuizioni. Il modo migliore per capire se hai padroneggiato un’idea? Prova a spiegarla in due minuti.",
+            "L’**11 maggio 1918** nasceva a New York **Richard Feynman**, Premio Nobel per la Fisica (**1965**) celebre tanto per i suoi diagrammi quantistici quanto per la capacità di spiegare i concetti più ardui con esempi quotidiani, umorismo e disegni essenziali alla lavagna.",
+            "In questi giorni fuggi il linguaggio pomposo e complicato: se riesci a dirlo in modo chiaro e divertente, hai già convinto tutti."
+          ],
+          "storyHook": "Mercurio in Gemelli dal 9 maggio: mente brillantissima!",
+          "storyBody": "Usa il metodo di **Richard Feynman** (nato l’**11 maggio 1918**): se sai spiegarlo in modo semplice, lo domini davvero.",
+          "source": "Richard P. Feynman, The Feynman Lectures on Physics (1964); nascita 11 maggio 1918, Premio Nobel per la Fisica (1965)."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "La **Luna Nuova in Toro del 6 maggio** e **Venere amica dal 14** rendono più piacevoli spostamenti, dialoghi e piccoli rituali quotidiani. Attenzione solo a non perdere la cognizione del tempo tra un’idea e l’altra.",
+            "L’**11 maggio 1904** nasceva a Figueres **Salvador Dalí**, autore nel **1931** de *La persistenza della memoria*: quei celebri orologi molli che si sciolgono sul paesaggio catalano sembrano nati da un sogno sfrenato, ma sono dipinti con una tecnica accademica di precisione quasi fotografica.",
+            "Gioca pure con l’immaginazione fino al 15 maggio, ma tieni almeno un orologio funzionante sulla scrivania per non sforare gli appuntamenti!"
+          ],
+          "storyHook": "Fantasia al top, ma occhio all’orologio!",
+          "storyBody": "Come **Salvador Dalí** (nato l’**11 maggio 1904**) ne *La persistenza della memoria*, unisci sogno e tecnica nitida.",
+          "source": "Salvador Dalí, La persistenza della memoria (1931), Museum of Modern Art (MoMA), New York; nascita 11 maggio 1904."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_05b",
+      "year": 2027,
+      "month": 5,
+      "half": 2,
+      "periodLabel": "16–31 Maggio 2027",
+      "periodShort": "16–31 Maggio",
+      "publishDate": "2027-05-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Luna Piena in Scorpione il 20 maggio; il Sole entra in Gemelli il 21 maggio; Mercurio entra in Cancro il 28 maggio; Ultimo Quarto in Pesci il 28 maggio; Venere in Toro; Marte diretto in Vergine.",
+      "storySigns": [
+        "toro",
+        "scorpione",
+        "acquario"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–31 Maggio 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di maggio tra Luna Piena in Scorpione del 20 e Sole in Gemelli dal 21: dall'Everest a Sherlock Holmes, da Balzac a Dürer, sei storie vere per chiudere la primavera.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale traguardo punti entro fine maggio 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Letteratura #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–31 Maggio 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 31 maggio — incluso il centenario della trasvolata di Lindbergh del 1927! Sei racconti autentici tra filosofia, poesia, storia e arte.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei episodi ti ha colpito di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **21 maggio** il Sole entra nel segno amico dei Gemelli e il passo torna leggero, curioso e vivace. Se punti a una vetta alta entro fine mese, ricorda che in cordata si arriva dove da soli non si arriva.",
+            "Il **29 maggio 1953** il neozelandese **Edmund Hillary** e lo sherpa **Tenzing Norgay** raggiunsero per la prima volta la vetta dell’**Everest**: non fu l’impresa di un solitario temerario, ma il risultato di una cordata affiatata, acclimatazione graduale e fiducia assoluta nel compagno di salita.",
+            "Condividi la fatica e il merito con chi cammina al tuo fianco in questi giorni: la vista dall’alto sarà ancora più bella in due."
+          ],
+          "storyHook": "Sole amico in Gemelli dal 21 maggio: passo agile!",
+          "storyBody": "Come **Hillary e Tenzing** sull’Everest (**29 maggio 1953**), le vette più alte si raggiungono sempre in cordata.",
+          "source": "Prima ascensione del Monte Everest, Edmund Hillary e Tenzing Norgay (29 maggio 1953); Royal Geographical Society."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Con **Venere nel tuo segno** per tutta la seconda metà di maggio e la **Luna Piena in opposizione del 20**, hai fascino, buon gusto e uno sguardo acutissimo sui caratteri delle persone che ti circondano.",
+            "Il **20 maggio 1799** nasceva a Tours **Honoré de Balzac**, che nel monumentale ciclo della *Commedia umana* (oltre novanta romanzi e racconti) ritrasse con pazienza artigianale banchieri, studenti, sarti e nobili della Francia ottocentesca, osservando ogni gesto e dettaglio quotidiano.",
+            "Fino al 31 maggio fidati del tuo spirito di osservazione concreto: ti basta guardare come si comporta una persona nei piccoli gesti per capire tutto."
+          ],
+          "storyHook": "Venere nel tuo segno: sguardo acuto e fascino concreto!",
+          "storyBody": "Come **Honoré de Balzac** (nato il **20 maggio 1799**), leggi i caratteri dai piccoli gesti quotidiani e non sbagli un colpo.",
+          "source": "Honoré de Balzac, La Comédie humaine (1829–1850); nascita 20 maggio 1799 (Tours), Bibliothèque nationale de France."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Buon compleanno! Il **21 maggio** il **Sole entra nel tuo segno** accanto a Mercurio: prontezza di spirito, curiosità a mille e la capacità di notare subito il dettaglio che tutti gli altri avevano sotto il naso.",
+            "Il **22 maggio 1859** nasceva a Edimburgo **Arthur Conan Doyle**, il medico scozzese che nel **1887** con *Uno studio in rosso* diede vita a **Sherlock Holmes**, insegnando al mondo la differenza fondamentale tra guardare distrattamente e *osservare* davvero.",
+            "Festeggia l’arrivo della tua stagione tenendo accesa la lente della curiosità: nelle prossime due settimane un dettaglio minuscolo ti darà l’intuizione vincente."
+          ],
+          "storyHook": "Buon compleanno! Il 21 maggio il Sole entra nei Gemelli!",
+          "storyBody": "Come lo **Sherlock Holmes** di **Arthur Conan Doyle** (nato il **22 maggio 1859**), non limitarti a guardare: osserva davvero.",
+          "source": "Arthur Conan Doyle, A Study in Scarlet (1887); nascita 22 maggio 1859 (Edimburgo), British Library."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "La **Luna Piena amica in Scorpione del 20 maggio** scalda gli affetti e la creatività, mentre dal **28 maggio** Mercurio entra nel tuo segno dando voce chiara a ciò che hai osservato in silenzio.",
+            "Il **27 maggio 1907** nasceva in Pennsylvania la biologa marina **Rachel Carson**, autrice nel **1962** di *Primavera silenziosa*: con una scrittura limpida e documentatissima denunciò gli effetti indiscriminati dei pesticidi sugli ecosistemi, dando impulso al movimento ambientalista moderno.",
+            "Quando senti che qualcosa di prezioso va protetto in questi giorni, non restare zitto: una voce calma ma ben documentata sa cambiare le cose."
+          ],
+          "storyHook": "Luna Piena amica il 20 e Mercurio nel tuo segno dal 28!",
+          "storyBody": "Come **Rachel Carson** (nata il **27 maggio 1907**), usa parole limpide e documentate per difendere ciò che conta.",
+          "source": "Rachel Carson, Silent Spring (Boston, Houghton Mifflin, 1962); nascita 27 maggio 1907 (Springdale), Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Dal **21 maggio** il Sole entra nei Gemelli portando amici, inviti e idee di gruppo che ti rimettono di ottimo umore. Quando metti insieme talenti diversi, il risultato suona molto più potente di un assolo.",
+            "Il **22 maggio 1813** nasceva a Lipsia **Richard Wagner**, il compositore che teorizzò il *Gesamtkunstwerk* — l’«opera d’arte totale» — in cui musica, testo poetico, scenografia e luci lavorano come un unico organismo senza compartimenti stagni.",
+            "Non fare tutto in solitaria a fine maggio: orchestra bene le forze che hai intorno e trasformerai un buon progetto in un evento memorabile."
+          ],
+          "storyHook": "Sole in Gemelli dal 21 maggio: gioco di squadra vincente!",
+          "storyBody": "Come nell’opera totale di **Richard Wagner** (nato il **22 maggio 1813**), coordina voci e talenti invece di fare solo un assolo.",
+          "source": "Richard Wagner, Oper und Drama (1851); nascita 22 maggio 1813 (Lipsia), Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con **Marte nel tuo segno** e **Venere amica in Toro**, questa fine di maggio unisce energia operativa e senso estetico: il piacere di fare un lavoro talmente curato da sembrare inciso nel rame.",
+            "Il **21 maggio 1471** nasceva a Norimberga **Albrecht Dürer**, maestro del Rinascimento tedesco capace di passare dal celeberrimo acquerello della *Lepre* (**1502**) — resa fin nei singoli peli — all’incisione enigmatica *Melencolia I* (**1514**), dove gli strumenti della geometria raccontano la ricerca instancabile dell’artista.",
+            "Regalati l’orgoglio del lavoro ben fatto in questi giorni, sapendo però quando posare il bulino e dichiarare l’opera conclusa."
+          ],
+          "storyHook": "Marte nel tuo segno e Venere in Toro: precisione e stile!",
+          "storyBody": "Come **Albrecht Dürer** (nato il **21 maggio 1471**), cura ogni tratto — ma sappi riconoscere quando l’opera è finita.",
+          "source": "Albrecht Dürer, Lepre (1502, Albertina Vienna) e Melencolia I (1514); nascita 21 maggio 1471 (Norimberga)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Dal **21 maggio** il Sole entra nel segno d’aria dei **Gemelli** e si aprono finestre magnifiche per studio, viaggi mentali e confronti stimolanti. Non evitare una voce contraria: spesso è proprio quella che migliora la tua idea.",
+            "Il **20 maggio 1806** nasceva a Londra **John Stuart Mill**. Nel saggio *Sulla libertà* (**1859**) scrisse che mettere a tacere un’opinione diversa danneggia tutti: se è vera ci priva di una scoperta, se è sbagliata ci toglie l’occasione di mettere alla prova e rafforzare le nostre ragioni.",
+            "Ascolta con curiosità chi la pensa diversamente da te in queste due settimane: ne uscirai con argomenti ancora più solidi e raffinati."
+          ],
+          "storyHook": "Dal 21 maggio il Sole in Gemelli riaccende il confronto!",
+          "storyBody": "Come scriveva **John Stuart Mill** (nato il **20 maggio 1806**), un’opinione diversa ben ascoltata rafforza le tue ragioni.",
+          "source": "John Stuart Mill, On Liberty (Londra, 1859); nascita 20 maggio 1806 (Londra), Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 20 maggio** porta a compimento un ciclo emotivo iniziato sei mesi fa: intensità pura, verità a fior di pelle e zero voglia di sprecare parole in chiacchiere vuote.",
+            "Tra il **VII e il VI secolo a.C.**, sull’isola di Lesbo, **Saffo** compose liriche di una forza così nitida che anche i pochi versi giunti fino a noi su antichi papiri — come l’ode della gelosia — colpiscono il lettore moderno con la stessa precisione di allora.",
+            "In questi giorni non servono spiegazioni fiume: tre frasi vere, dette al momento giusto, bastano a cambiare l’intera atmosfera."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 20 maggio!",
+          "storyBody": "Poche parole, ma vere fino in fondo: come i versi di **Saffo di Lesbo**, l’essenziale colpisce sempre dritto al cuore.",
+          "source": "Saffo di Lesbo, Frammento 31 Voigt (VII–VI sec. a.C.); Enciclopedia Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Il Sole in Gemelli dal **21 maggio** accende incontri, collaborazioni e una voglia irresistibile di fare un salto oltre l’orizzonte abituale — ricordando però che le grandi imprese si preparano con testa fredda.",
+            "Esattamente **cento anni fa**, tra il **20 e il 21 maggio 1927**, **Charles Lindbergh** decollò da New York sullo *Spirit of St. Louis* e atterrò a Parigi dopo trentatré ore e mezza di volo solitario senza scalo sull’Atlantico: per farcela tolse ogni peso superfluo dall’aereo, portando solo carburante, strumenti essenziali e concentrazione totale.",
+            "Per la tua traversata di fine maggio fai la stessa scelta: alleggerisci il bagaglio dal superfluo e tieni lo sguardo fisso sulla pista d’arrivo."
+          ],
+          "storyHook": "Cento anni dalla trasvolata atlantica del 1927!",
+          "storyBody": "Come **Charles Lindbergh** (**20–21 maggio 1927**), togli ogni peso superfluo dal bagaglio e punta dritto alla meta.",
+          "source": "Charles Lindbergh, trasvolata New York–Parigi sullo Spirit of St. Louis (20–21 maggio 1927); Smithsonian Air and Space Museum."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Marte in Vergine e Venere in Toro ti sostengono ancora benissimo sul lavoro e nella gestione pratica: è il periodo ideale per gettare basi ambiziose anche dove il terreno sembra umido o difficile.",
+            "Il **27 maggio 1703** lo zar **Pietro il Grande** pose la prima pietra della fortezza sul delta paludoso della Neva da cui nacque **San Pietroburgo**, la «finestra sull’Europa» progettata con architetti italiani e europei per trasformare una landa ostile in una grande capitale.",
+            "Se un terreno ti sembra poco comodo in questi giorni, non cambiare sogno: progetta fondamenta adatte e costruisci comunque la tua finestra sul futuro."
+          ],
+          "storyHook": "Marte e Venere amici: costruisci in grande!",
+          "storyBody": "Come la fondazione di **San Pietroburgo** (**27 maggio 1703**), con buone fondamenta si costruisce anche sui terreni difficili.",
+          "source": "Fondazione di San Pietroburgo da parte di Pietro il Grande (27 maggio 1703, calendario gregoriano); Britannica."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Appena il **Sole entra in Gemelli il 21 maggio**, torna il vento a favore: voglia di sperimentare, esprimerti senza schemi rigidi e mescolarti con idee e persone nuove.",
+            "Il **31 maggio 1819** nasceva a Long Island il poeta **Walt Whitman**, che nel **1855** pubblicò a proprie spese *Foglie d’erba*: abbandonò le rime tradizionali per inventare un verso libero, ampio e inclusivo, capace di cantare la città, la natura e la libertà individuale nello stesso respiro.",
+            "In questa fine maggio concediti il tuo verso libero: rompi una piccola abitudine polverosa e scoprirai quanto spazio c’era fuori dalla cornice."
+          ],
+          "storyHook": "Dal 21 maggio il Sole in Gemelli rimette il vento a favore!",
+          "storyBody": "Come **Walt Whitman** (nato il **31 maggio 1819**) in *Foglie d’erba*, scrivi questi giorni in verso libero.",
+          "source": "Walt Whitman, Leaves of Grass (Brooklyn, 1855); nascita 31 maggio 1819 (West Hills, Long Island)."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Con l’**Ultimo Quarto nel tuo segno del 28 maggio** e **Mercurio che passa in Cancro lo stesso giorno**, l’aria si fa creativa, profonda e perfetta per ritrovare equilibrio in mezzo agli impegni di fine primavera.",
+            "Intorno al **1831** il maestro giapponese **Katsushika Hokusai**, ormai settantenne, pubblicò *La grande onda di Kanagawa* nella serie *Trentasei vedute del Monte Fuji*: in primo piano le barche affrontano un’onda gigantesca, ma sullo sfondo il Monte Fuji resta immobile, ricordando di non perdere mai il punto fermo.",
+            "Se gli impegni si alzano come un’onda a fine maggio, tieni d’occhio il tuo Monte Fuji sullo sfondo: la calma ti farà cavalcare tutto con grazia."
+          ],
+          "storyHook": "Ultimo Quarto nel tuo segno e Mercurio amico il 28!",
+          "storyBody": "Come ne *La grande onda* di **Hokusai** (**c. 1831**), affronta il movimento tenendo fisso il tuo punto di riferimento.",
+          "source": "Katsushika Hokusai, La grande onda di Kanagawa (serie Trentasei vedute del Monte Fuji, c. 1831); Metropolitan Museum of Art."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_06a",
+      "year": 2027,
+      "month": 6,
+      "half": 1,
+      "periodLabel": "1–15 Giugno 2027",
+      "periodShort": "1–15 Giugno",
+      "publishDate": "2027-06-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Luna Nuova il 4 giugno; Mercurio inizia il moto retrogrado il 10 giugno (in Cancro verso Gemelli fino al 4 luglio); Primo Quarto l'11 giugno; Marte diretto in Vergine; Giove in Leone.",
+      "storySigns": [
+        "gemelli",
+        "sagittario",
+        "pesci"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Giugno 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nGiugno apre con la Luna Nuova del 4 e Mercurio retrogrado dal 10: da Velázquez a Thomas Mann, da Elsa Morante a Frank Lloyd Wright e Maxwell, sei storie vere per iniziare bene l'estate.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come stai vivendo questo inizio giugno 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Giugno 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 giugno: da Schumann a Pessoa, dalla Magna Carta all'invenzione del Web con Tim Berners-Lee, sei racconti autentici per questi giorni.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei personaggi ti ispira di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Letteratura #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "La **Luna Nuova del 4 giugno** accende contatti, spostamenti e voglia di dire la tua con passione. Dal **10 giugno**, con Mercurio retrogrado, rallenta solo prima di inviare risposte troppo impulsive in famiglia o sul lavoro.",
+            "Il **5 giugno 1898** nasceva in Andalusia **Federico García Lorca**, il poeta del *Romancero gitano* (**1928**), capace di fondere la musica popolare spagnola con immagini folgoranti di luna, vento e coraggio espressivo che ancora oggi suonano vivissime.",
+            "Porta in questi giorni tutta la tua intensità poetica, scegliendo parole che scaldano e illuminano invece di bruciare i ponti."
+          ],
+          "storyHook": "Luna Nuova del 4 giugno: parole vivaci, ma occhio al 10!",
+          "storyBody": "Come **Federico García Lorca** (nato il **5 giugno 1898**), usa la tua passione per accendere immagini luminose.",
+          "source": "Federico García Lorca, Romancero gitano (Madrid, 1928); nascita 5 giugno 1898 (Fuente Vaqueros), Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Inizio giugno concreto e riflessivo: con **Marte amico in Vergine** riesci a chiudere conti e impegni in sospeso, mentre uno sguardo distaccato ti aiuta a vedere meglio la scena intera.",
+            "Battezzato a Siviglia il **6 giugno 1599**, **Diego Velázquez** dipinse nel **1656** *Las Meninas* (oggi al Prado): invece di limitarsi a ritrarre la famiglia reale, inserì nel quadro se stesso davanti alla tela e uno specchio sullo sfondo, invitando chi guarda a chiedersi dove si trovi il vero centro della scena.",
+            "Fai un passo indietro davanti a una questione ingarbugliata in questi giorni: vedrai chiaramente sia il quadro sia la cornice."
+          ],
+          "storyHook": "Marte amico in Vergine: lucidità e sguardo d’insieme!",
+          "storyBody": "Come in *Las Meninas* di **Diego Velázquez** (**1656**), fai un passo indietro e scoprirai il vero centro della scena.",
+          "source": "Diego Velázquez, Las Meninas (1656), Museo del Prado, Madrid; battesimo 6 giugno 1599 (Siviglia)."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Tra la **Luna Nuova del 4 giugno** e **Mercurio che inizia il moto retrogrado il 10** (rientrando poi verso il tuo segno), il cielo ti regala un invito prezioso: non fare mille cose di corsa, ma rileggi bene quelle che contano davvero.",
+            "Il **6 giugno 1875** nasceva a Lubecca **Thomas Mann**, autore de *La montagna incantata* (**1924**): un romanzo dove il tempo rallenta fino quasi a sospendersi, costringendo il protagonista a scoprire che le ore apparentemente «ferme» sono quelle in cui si matura di più.",
+            "Se un appuntamento slitta dopo il 10 giugno, non sbuffare: prendilo come un regalo per rifinire meglio il tuo prossimo passo."
+          ],
+          "storyHook": "Mercurio retrogrado dal 10 giugno: rallenta con stile!",
+          "storyBody": "Come ne *La montagna incantata* di **Thomas Mann** (nato il **6 giugno 1875**), il tempo che rallenta fa maturare le idee migliori.",
+          "source": "Thomas Mann, Der Zauberberg / La montagna incantata (Berlino, 1924); nascita 6 giugno 1875 (Lubecca), Nobel 1929."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Il **10 giugno Mercurio comincia il moto retrogrado proprio nel tuo segno**: riaffiorano ricordi, conversazioni lasciate a metà e la voglia di fare chiarezza dentro i tuoi spazi prima dell’inizio dell’estate.",
+            "Con *L’isola di Arturo* (**1957**, Premio Strega), **Elsa Morante** raccontò la crescita di un ragazzo sulla splendida isola di Procida, mostrando che diventare grandi non significa dimenticare l’incanto delle proprie radici, ma imparare a guardarle con occhi liberi e sinceri.",
+            "In queste due settimane rileggi con tenerezza un capitolo passato, poi prepara la valigia per il nuovo ciclo che si apre al tuo compleanno."
+          ],
+          "storyHook": "Mercurio inizia retrogrado nel tuo segno il 10 giugno!",
+          "storyBody": "Come ne *L’isola di Arturo* di **Elsa Morante** (**1957**), custodisci le radici ma guardale con occhi liberi.",
+          "source": "Elsa Morante, L'isola di Arturo (Torino, Einaudi, 1957; Premio Strega 1957); Enciclopedia Treccani."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con **Giove nel tuo segno** e il Sole amico in Gemelli, la prima metà di giugno porta entusiasmo sociale e idee brillanti. Il segreto per realizzarle bene è farle integrare con l’ambiente intorno, senza forzature.",
+            "L’**8 giugno 1867** nasceva nel Wisconsin **Frank Lloyd Wright**, il maestro dell’architettura organica che tra il **1935 e il 1939** progettò la celebre *Casa sulla cascata* (*Fallingwater*): invece di spianare la roccia e deviare il torrente, costruì terrazze sospese direttamente sopra l’acqua, trasformando l’ostacolo nella meraviglia stessa dell’edificio.",
+            "Non combattere le caratteristiche del terreno in cui lavori: usale a tuo favore e il risultato lascerà tutti senza parole."
+          ],
+          "storyHook": "Giove nel tuo segno e Sole amico: visione in grande!",
+          "storyBody": "Come **Frank Lloyd Wright** (nato l’**8 giugno 1867**) con *Fallingwater*, trasforma l’ostacolo nel punto forte del progetto.",
+          "source": "Frank Lloyd Wright, Fallingwater (Pennsylvania, 1935–1939); nascita 8 giugno 1867, Western Pennsylvania Conservancy."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con **Marte diretto nel tuo segno**, hai una concentrazione formidabile; da **Mercurio retrogrado del 10 giugno** arriva solo l’invito a sintetizzare: troppe note sparse stancano, poche regole chiare spiegano tutto.",
+            "Il **13 giugno 1831** nasceva a Edimburgo **James Clerk Maxwell**, il fisico che tra il **1861 e il 1865** unificò elettricità, magnetismo e luce in un unico quadro teorico — le celebri equazioni di Maxwell — dimostrando che fenomeni apparentemente lontani obbediscono a un’armonia semplicissima.",
+            "In questi giorni cerca il filo unico che lega i tuoi impegni: quando trovi la formula essenziale, il lavoro scorre al doppio della velocità."
+          ],
+          "storyHook": "Marte diretto nel tuo segno: concentrazione al massimo!",
+          "storyBody": "Come **James Clerk Maxwell** (nato il **13 giugno 1831**), unifica i pezzi sparsi in una sola formula chiara.",
+          "source": "James Clerk Maxwell, A Dynamical Theory of the Electromagnetic Field (1865); nascita 13 giugno 1831 (Edimburgo)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "La **Luna Nuova del 4 giugno** riaccende il desiderio di studio, cultura e novità, mentre dentro di te convivono due spinte opposte: la voglia di buttarti subito e il bisogno di riflettere ancora un po’.",
+            "L’**8 giugno 1810** nasceva a Zwickau **Robert Schumann**, che firmava i suoi articoli di critica musicale con due alter ego immaginari: l’impetuoso *Florestano* e il mite, riflessivo *Eusebio*, convinto che solo il dialogo tra i due poli generi una musica davvero completa.",
+            "Non sentirti diviso a metà in questi giorni: lascia che il tuo Florestano proponga l’avventura e il tuo Eusebio controlli i dettagli."
+          ],
+          "storyHook": "Diviso tra slancio improvviso e riflessione?",
+          "storyBody": "Fai come **Robert Schumann** (nato l’**8 giugno 1810**): fai dialogare il tuo lato impetuoso e quello riflessivo.",
+          "source": "Robert Schumann, nascita 8 giugno 1810 (Zwickau); Neue Zeitschrift für Musik (1834), Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Dal **10 giugno** Mercurio retrogrado in Cancro ti invita a rileggere una scelta profonda con più sfumature: non tutto è bianco o nero, e scoprire lati diversi di te stesso è una ricchezza, non una contraddizione.",
+            "Il **13 giugno 1888** nasceva a Lisbona **Fernando Pessoa**, uno degli scrittori più originali del Novecento: inventò decine di *eteronimi* — tra cui Alberto Caeiro, Ricardo Reis e Álvaro de Campos — ciascuno con biografia, stile e filosofia propri, per dare voce a tutte le anime che convivono in una sola persona.",
+            "Concediti la stessa libertà interiore in questi giorni: non devi recitare sempre lo stesso copione rigido per restare fedele a te stesso."
+          ],
+          "storyHook": "Non tutto è bianco o nero in questo inizio giugno.",
+          "storyBody": "Come gli eteronimi di **Fernando Pessoa** (nato il **13 giugno 1888**), accogli tutte le tue sfumature senza paura.",
+          "source": "Fernando Pessoa, nascita 13 giugno 1888 (Lisbona); lettera sugli eteronimi ad Adolfo Casais Monteiro (1935), Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Con il Sole in opposizione nei Gemelli e **Mercurio retrogrado dal 10 giugno**, la testa sogna già spiagge e partenze lontane, ma la pratica di questi giorni ti chiede di ricontrollare orari, coincidenze e accordi con i compagni di viaggio.",
+            "Il **7 giugno 1848** nasceva a Parigi **Paul Gauguin**, che dopo una carriera da agente di cambio scelse nel **1891** di salpare per Tahiti alla ricerca di colori puri e di una vita lontana dalle convenzioni europee, rivoluzionando per sempre la pittura moderna.",
+            "Coltiva pure la tua voglia di colori nuovi e di orizzonti lontani — ricordandoti solo di verificare due volte prenotazioni e orari dopo il 10!"
+          ],
+          "storyHook": "Testa già in viaggio, ma occhio al 10 giugno!",
+          "storyBody": "Sogna colori nuovi come **Paul Gauguin** (nato il **7 giugno 1848**), però controlla due volte biglietti e coincidenze.",
+          "source": "Paul Gauguin, nascita 7 giugno 1848 (Parigi); primo viaggio a Tahiti (1891), Musée d'Orsay / Britannica."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Con **Marte amico in Vergine** sei super operativo, ma **Mercurio retrogrado in opposizione dal 10 giugno** avvisa: sugli accordi importanti, meglio mettere ogni punto nero su bianco per evitare interpretazioni fantasiose.",
+            "Il **15 giugno 1215**, nella piana inglese di Runnymede, re Giovanni d’Inghilterra appose il sigillo alla **Magna Carta Libertatum**: un documento storico che fissò limiti scritti al potere e regole condivise, dimostrando che i patti chiari sono la base più solida della convivenza.",
+            "Prima di chiudere un’intesa in queste due settimane, scrivi la tua piccola Magna Carta in tre righe chiare: niente equivoci, solo accordi che reggono."
+          ],
+          "storyHook": "Mercurio retrogrado dal 10: patti chiari, amicizia lunga!",
+          "storyBody": "Come la **Magna Carta** del **15 giugno 1215**, metti nero su bianco le regole prima di iniziare la partita.",
+          "source": "Magna Carta Libertatum (Runnymede, 15 giugno 1215); British Library / UK National Archives."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "La **Luna Nuova del 4 giugno** accende creatività, gioco e progetti condivisi: hai idee che funzionano molto meglio quando le metti in rete invece di tenerle chiuse nel cassetto.",
+            "L’**8 giugno 1955** nasceva a Londra **Tim Berners-Lee**, l’informatico che tra il **1989 e il 1991** al CERN di Ginevra inventò il **World Wide Web** (HTTP, HTML e URL), scegliendo insieme al CERN nel **1993** di renderlo libero e gratuito per tutti anziché brevettarlo.",
+            "Condividi con generosità una risorsa o un’intuizione in questi giorni: mettere in connessione le persone è il tuo superpotere più naturale."
+          ],
+          "storyHook": "Luna Nuova del 4 giugno: le idee brillano se le condividi!",
+          "storyBody": "Sull’esempio di **Tim Berners-Lee** (nato l’**8 giugno 1955**), metti in rete ciò che sai e moltiplicherai il valore per tutti.",
+          "source": "Tim Berners-Lee, Information Management: A Proposal (CERN, marzo 1989); nascita 8 giugno 1955 (Londra), CERN Archives."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Dal **10 giugno** Mercurio retrogrado nel segno amico del Cancro riporta ispirazione, affetti sinceri e voglia di rimettere mano a un progetto creativo che avevi lasciato a riposo.",
+            "Il **13 giugno 1865** nasceva in Irlanda **William Butler Yeats**, Premio Nobel per la Letteratura (**1923**), capace di intrecciare antiche leggende celtiche, musica delle parole e impegno civile fondando l’Abbey Theatre di Dublino.",
+            "Non sottovalutare una vecchia idea tornata a galla in questi giorni: con la sensibilità di oggi può diventare la tua pagina più ispirata."
+          ],
+          "storyHook": "Mercurio retrogrado in Cancro riaccende un vecchio sogno!",
+          "storyBody": "Come **William Butler Yeats** (nato il **13 giugno 1865**), trasforma la memoria e l’ispirazione in qualcosa di vivo.",
+          "source": "William Butler Yeats, nascita 13 giugno 1865 (Sandymount, Dublino); Premio Nobel per la Letteratura (1923), Nobel Archives."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_06b",
+      "year": 2027,
+      "month": 6,
+      "half": 2,
+      "periodLabel": "16–30 Giugno 2027",
+      "periodShort": "16–30 Giugno",
+      "publishDate": "2027-06-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Luna Piena delle Fragole il 19 giugno (in Sagittario); Solstizio d'Estate il 21 giugno (il Sole entra in Cancro, giorno più lungo dell'anno); Mercurio ancora retrogrado fino al 4 luglio; Ultimo Quarto il 27 giugno; Marte diretto in Vergine.",
+      "storySigns": [
+        "cancro",
+        "leone",
+        "vergine"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–30 Giugno 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nArriva l'estate! Tra la Luna Piena delle Fragole del 19 giugno e il Solstizio del 21, sei storie vere da Gaudí a George Orwell, da Pirandello a Blaise Pascal.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nPronto per il Solstizio d'Estate? Dimmi il tuo segno nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Solstizio #Cultura #Divulgazione",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–30 Giugno 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 30 giugno: da Rousseau al Piccolo Principe, da Margherita Hack a Igor Stravinskij, sei racconti veri per inaugurare l'estate.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale di questi sei racconti ti porti in valigia? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Scienza #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "La **Luna Piena delle Fragole del 19 giugno** accende voglia di orizzonti aperti, mentre il **Solstizio del 21** richiama attenzione su casa e basi pratiche. Idee bellissime, purché seguite subito da un passo concreto.",
+            "Il **22 giugno 1805** nasceva a Genova **Giuseppe Mazzini**, che sintetizzò tutta la sua visione civile nel celebre binomio *«Pensiero e azione»*: riflettere senza agire resta sterile, ma agire senza aver pensato bene fa solo rumore.",
+            "Scegli una sola idea importante in questa fine di giugno e dalle gambe concrete prima che l’estate ti distragga del tutto."
+          ],
+          "storyHook": "Luna Piena amica del 19 giugno: voglia di agire!",
+          "storyBody": "Segui il binomio di **Giuseppe Mazzini** (nato il **22 giugno 1805**): *pensiero e azione* insieme fanno la differenza.",
+          "source": "Giuseppe Mazzini, nascita 22 giugno 1805 (Genova) e motto della Giovine Italia (1831); Enciclopedia Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Con il **Solstizio d’Estate del 21 giugno** il Sole passa nel segno amico del Cancro e **Marte in Vergine** ti regala tenacia concreta: non importa se un progetto è ancora un cantiere aperto, conta la bellezza di ciò che stai tirando su.",
+            "Il **25 giugno 1852** nasceva a Reus l’architetto catalano **Antoni Gaudí**, che dedicò oltre quarant’anni della sua vita alla *Sagrada Família* di Barcellona (iniziata nel **1882**): a chi gli chiedeva perché non si affrettasse a finirla, rispondeva sereno che il suo committente non aveva nessuna fretta.",
+            "Difendi i tuoi tempi naturali anche a fine giugno: le opere davvero memorabili non si costruiscono con l’ansia del cronometro."
+          ],
+          "storyHook": "Il tuo progetto è ancora un cantiere aperto?",
+          "storyBody": "Tranquillo: come **Antoni Gaudí** (nato il **25 giugno 1852**) con la *Sagrada Família*, le cose grandi non hanno fretta.",
+          "source": "Antoni Gaudí, nascita 25 giugno 1852 (Reus); Basílica de la Sagrada Família (avvio 1882), Barcellona."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "**Mercurio** resta retrogrado fino al 4 luglio riportando l’attenzione proprio sulle parole: evitare frasi ambigue, giri di parole inutili e sottintesi è il miglior servizio che puoi fare a te stesso in questi giorni.",
+            "Il **25 giugno 1903** nasceva **George Orwell**, autore di *1984* (**1949**) e del lucidissimo saggio *Politics and the English Language* (**1946**), in cui dimostrò come il linguaggio confuso e pomposo serva spesso a nascondere la realtà — mentre frasi brevi, pulite e oneste rendono libero il pensiero.",
+            "Scegli la trasparenza orwelliana fino al 30 giugno: usa parole semplici, verbi precisi e vedrai sciogliersi in un attimo ogni malinteso."
+          ],
+          "storyHook": "Mercurio retrogrado chiede parole cristalline!",
+          "storyBody": "Come insegnava **George Orwell** (nato il **25 giugno 1903**), frasi pulite e dirette sono la miglior difesa dalla confusione.",
+          "source": "George Orwell, Politics and the English Language (1946) e Nineteen Eighty-Four (1949); nascita 25 giugno 1903."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Buon compleanno e buon **Solstizio d’Estate**! Il **21 giugno** il **Sole entra nel tuo segno** nel giorno più lungo dell’anno, portando luce piena su ciò che sei davvero oltre le aspettative degli altri.",
+            "Il **28 giugno 1867** nasceva ad Agrigento **Luigi Pirandello**, Premio Nobel (**1934**), maestro nel raccontare ne *Il fu Mattia Pascal* (**1904**) e in *Uno, nessuno e centomila* (**1926**) quanto siano strette le maschere che gli altri ci appiccicano addosso per comodità.",
+            "Per il tuo nuovo anno solare fai il regalo più bello a te stesso: togli le etichette che non ti somigliano più e resta autentico."
+          ],
+          "storyHook": "Buon compleanno e buon Solstizio d’Estate!",
+          "storyBody": "Come insegnava **Luigi Pirandello** (nato il **28 giugno 1867**), togli le maschere che gli altri ti incollano addosso.",
+          "source": "Luigi Pirandello, nascita 28 giugno 1867 (Agrigento); Il fu Mattia Pascal (1904), Uno, nessuno e centomila (1926), Nobel 1934."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "La **Luna Piena delle Fragole del 19 giugno** in Sagittario accende il buonumore e la creatività, mentre la seconda metà del mese premia chi sa abbinare alla propria forza una diplomazia raffinata.",
+            "Il **28 giugno 1577** nasceva a Siegen **Pieter Paul Rubens**: non fu soltanto uno dei più grandi maestri del Barocco, capace di dipingere tele monumentali piene di vitalità, ma anche un apprezzatissimo diplomatico che contribuì a negoziare la pace tra Spagna e Inghilterra nel **1629–1630**.",
+            "Usa lo stesso stile di Rubens in questi giorni: energia travolgente sulla tela, ma grande tatto e ascolto quando siedi al tavolo con gli altri."
+          ],
+          "storyHook": "Luna Piena del 19 giugno: creatività e buonumore!",
+          "storyBody": "Come **Pieter Paul Rubens** (nato il **28 giugno 1577**), unisci vitalità travolgente e grande tatto diplomatico.",
+          "source": "Pieter Paul Rubens, nascita 28 giugno 1577 (Siegen); missioni diplomatiche tra Spagna e Inghilterra (1629–1630), Britannica."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con **Marte diretto nel tuo segno** e il **Sole amico in Cancro dal 21 giugno**, hai una spinta straordinaria: mente precisa al lavoro, ma anche un lato umano e intuitivo che merita più spazio.",
+            "Il **19 giugno 1623** nasceva a Clermont-Ferrand **Blaise Pascal**, genio poliedrico che a diciannove anni inventò la *Pascalina* (**1642**), una delle prime calcolatrici meccaniche della storia, e nei suoi *Pensieri* scrisse la frase immortale: *«Il cuore ha le sue ragioni che la ragione non conosce»*.",
+            "Tieni pure la tua calcolatrice sempre accesa in questi giorni, ma quando un’intuizione del cuore bussa con insistenza, ascoltala."
+          ],
+          "storyHook": "Marte nel tuo segno e Sole amico dal 21 giugno!",
+          "storyBody": "Come **Blaise Pascal** (nato il **19 giugno 1623**), fai lavorare insieme logica matematica e ragioni del cuore.",
+          "source": "Blaise Pascal, nascita 19 giugno 1623 (Clermont-Ferrand); Pascalina (1642) e Pensées (1670), Bibliothèque nationale de France."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "La **Luna Piena del 19 giugno** porta scambi vivaci e qualche confronto utile, mentre il **Solstizio del 21** accende i riflettori su obiettivi e responsabilità: chiarezza nei patti significa serenità per tutti.",
+            "Il **28 giugno 1712** nasceva a Ginevra **Jean-Jacques Rousseau**, che nel **1762** pubblicò *Il contratto sociale* e l’*Emilio*, chiedendosi come costruire legami e comunità in cui ciascuno possa collaborare con gli altri restando però libero e autentico.",
+            "Rivedi con garbo il «contratto sociale» dei tuoi impegni estivi: un accordo equilibrato oggi ti evita fatiche inutili a luglio."
+          ],
+          "storyHook": "Solstizio d’Estate: tempo di patti chiari ed equilibrati.",
+          "storyBody": "Come **Jean-Jacques Rousseau** (nato il **28 giugno 1712**), cerca accordi in cui collaborare non significhi perdere libertà.",
+          "source": "Jean-Jacques Rousseau, Du contrat social e Émile (1762); nascita 28 giugno 1712 (Ginevra), Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Con il **Solstizio del 21 giugno** il Sole entra nel segno amico del **Cancro** e porta respiro, voglia di viaggiare con la mente e lo sguardo lucido di chi non si lascia incantare dalla retorica vuota.",
+            "Il **22 giugno 1898** nasceva a Osnabrück **Erich Maria Remarque**, che nel **1929** con *Niente di nuovo sul fronte occidentale* spazzò via ogni gloria fittizia raccontando la guerra con sobrietà, amicizia e verità nuda.",
+            "In questi giorni stai alla larga dagli slogan esagerati: la tua forza resta la capacità di riconoscere subito ciò che è vero e umano."
+          ],
+          "storyHook": "Sole amico in Cancro dal 21 giugno: sguardo limpido!",
+          "storyBody": "Come **Erich Maria Remarque** (nato il **22 giugno 1898**), diffida della retorica vuota e scegli sempre la verità nuda.",
+          "source": "Erich Maria Remarque, Im Westen nichts Neues / Niente di nuovo sul fronte occidentale (Berlino, 1929); nascita 22 giugno 1898."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 19 giugno** (la celebre Luna delle Fragole!) illumina il desiderio di autenticità: dopo mesi di corse, senti il bisogno di tornare a ciò che conta davvero.",
+            "Il **29 giugno 1900** nasceva a Lione lo scrittore e aviatore **Antoine de Saint-Exupéry**, che nel **1943** consegnò al mondo *Il Piccolo Principe* e la lezione semplice della volpe: *«Non si vede bene che col cuore. L’essenziale è invisibile agli occhi»*.",
+            "Sotto questa Luna Piena dedica tempo a ciò che vuoi davvero «addomesticare» e custodire: le cose essenziali sono già molto più vicine di quanto pensi."
+          ],
+          "storyHook": "Luna Piena delle Fragole nel tuo segno il 19 giugno!",
+          "storyBody": "Come ne *Il Piccolo Principe* di **Saint-Exupéry** (nato il **29 giugno 1900**), torna a guardare ciò che è davvero essenziale.",
+          "source": "Antoine de Saint-Exupéry, Le Petit Prince (New York, 1943); nascita 29 giugno 1900 (Lione), Britannica."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Con il **Solstizio del 21 giugno** il Sole passa in opposizione nel Cancro: invece di moltiplicare le ore alla scrivania, è il momento perfetto per bilanciare bene lavoro serio e riposo vero.",
+            "Intorno al **530–540**, a Montecassino, **San Benedetto da Norcia** scrisse la celebre *Regola benedettina*, riassunta nei secoli dal motto *«Ora et labora»*: una giornata ben divisa tra lavoro manuale, studio silenzioso e pause regolari che permise ai monasteri di conservare i manoscritti antichi per tutto il Medioevo.",
+            "Datti una buona regola estiva anche tu: il riposo ben programmato non è tempo perso, è ciò che mantiene affilato il tuo lavoro."
+          ],
+          "storyHook": "Solstizio d’Estate: bilancia impegno e riposo vero!",
+          "storyBody": "Come nella *Regola* di **San Benedetto** (**c. 530–540**), il segreto della durata è l’equilibrio tra lavoro, studio e pausa.",
+          "source": "San Benedetto da Norcia, Regula Benedicti (Montecassino, c. 530–540); Enciclopedia Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "La **Luna Piena del 19 giugno** accende amicizie e progetti condivisi, mentre l’inizio dell’estate ti invita a guardare lontano con spirito libero, ironia toscana e zero superstizioni.",
+            "Nata a Firenze il **12 giugno 1922**, l’astrofisica **Margherita Hack** divenne nel **1964** la prima donna a dirigere un osservatorio astronomico in Italia (quello di Trieste), passando la vita a spiegare stelle e galassie con una chiarezza diretta, anticonformista e alla portata di tutti.",
+            "Affronta questa fine di giugno con lo sguardo di Margherita Hack: piedi per terra, testa fra le stelle e la libertà di dire sempre ciò che pensi con un sorriso."
+          ],
+          "storyHook": "Luna Piena del 19 giugno: piedi per terra e testa fra le stelle!",
+          "storyBody": "Come **Margherita Hack** (nata il **12 giugno 1922**), porta chiarezza, ironia e pensiero libero in tutto ciò che fai.",
+          "source": "Margherita Hack, nascita 12 giugno 1922 (Firenze); direzione Osservatorio Astronomico di Trieste (1964–1987), INAF / Treccani."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Splendido **Solstizio d’Estate il 21 giugno**: il Sole entra nel segno d’acqua amico del **Cancro**, riaccendendo slancio creativo, affetti caldi e il coraggio di sorprendere chi ti credeva sempre prevedibile.",
+            "Il **17 giugno 1882** nasceva **Igor Stravinskij**, il compositore che il **29 maggio 1913** a Parigi scosse il pubblico del Théâtre des Champs-Élysées con *La sagra della primavera*: ritmi irregolari e colori orchestrali così nuovi da sembrare uno scandalo la prima sera e diventare subito un pilastro del Novecento.",
+            "In queste due settimane non avere paura di cambiare ritmo rispetto al solito: una piccola nota imprevista renderà indimenticabile il tuo inizio estate."
+          ],
+          "storyHook": "Solstizio d’Estate amico dal 21 giugno: cambia ritmo!",
+          "storyBody": "Come **Igor Stravinskij** (nato il **17 giugno 1882**), osa una nota nuova invece della solita melodia prevedibile.",
+          "source": "Igor Stravinskij, nascita 17 giugno 1882 (Oranienbaum); Le Sacre du printemps (Parigi, 29 maggio 1913), Treccani."
+        }
+      ]
     }
   ]
 }
