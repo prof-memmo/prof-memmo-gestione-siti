@@ -741,6 +741,746 @@
           "source": "Enrico Caruso, nascita 25 febbraio 1873 (Napoli); prime incisioni milanesi per la Gramophone Company (1902), Treccani."
         }
       ]
+    },
+    {
+      "id": "oro_2027_03a",
+      "year": 2027,
+      "month": 3,
+      "half": 1,
+      "periodLabel": "1–15 Marzo 2027",
+      "periodShort": "1–15 Marzo",
+      "publishDate": "2027-03-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Venere entra in Acquario il 1° marzo; Mercurio torna diretto in Acquario il 3 marzo; Luna Nuova in Pesci l'8 marzo; Primo Quarto il 15 marzo; Marte ancora retrogrado in Leone.",
+      "storySigns": [
+        "ariete",
+        "bilancia",
+        "capricorno"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Marzo 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nMarzo riparte bene: il 3 Mercurio torna diretto e l'8 arriva la Luna Nuova in Pesci. Sei storie vere tra fisica, letteratura, musica e scienza per rimettere in moto i progetti.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come stai accogliendo marzo 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Marzo 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 marzo: tra prospettiva rinascimentale, gialli, grandi rotte, stoicismo e musica, sei spunti veri per riprendere ritmo dopo Mercurio retrogrado.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti fa più al caso tuo? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Letteratura #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **3 marzo** Mercurio torna diretto in Acquario accanto a Venere e le comunicazioni si sbloccano di colpo: tornano intuizioni fulminee e la voglia di lanciarti in una sfida che sembrava ferma da settimane.",
+            "Il **14 marzo 1879** nasceva a Ulma **Albert Einstein**. Nel suo straordinario *annus mirabilis* del **1905** non lavorava in una grande cattedra universitaria, ma come impiegato all’ufficio brevetti di Berna: proprio lì pubblicò quattro articoli rivoluzionari, tra cui la relatività ristretta e la spiegazione dell’effetto fotoelettrico.",
+            "Non aspettare le condizioni «perfette» per tirare fuori la tua idea migliore: anche dalla scrivania di tutti i giorni può nascere la tua piccola rivoluzione."
+          ],
+          "storyHook": "Dal 3 marzo Mercurio torna diretto: si riparte!",
+          "storyBody": "Come **Albert Einstein** (nato il **14 marzo 1879**), non aspettare la cattedra perfetta per tirare fuori la tua idea migliore.",
+          "source": "Albert Einstein, Annus Mirabilis papers (Annalen der Physik, 1905); nascita 14 marzo 1879 (Ulma), Nobel Prize Archives."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "La **Luna Nuova in Pesci dell’8 marzo** porta buone compagnie e idee gentili, ma in questi giorni conviene limare un progetto con calma anziché pubblicare la prima versione grezza.",
+            "Il **7 marzo 1785** nasceva a Milano **Alessandro Manzoni**. Dopo la prima uscita de *I promessi sposi* (**1827**), non si accontentò del successo immediato: trascorse oltre un decennio a «risciacquare i panni in Arno» per consegnare nel **1840–1842** una lingua viva, limpida e comprensibile a tutti.",
+            "Se una frase, una scelta o un piano ti sembrano ancora un po’ rigidi, datti il tempo di riscriverli meglio: la pazienza ti premia sempre."
+          ],
+          "storyHook": "Prima bozza pronta? Forse merita una bella rifinitura.",
+          "storyBody": "Sull’esempio di **Alessandro Manzoni** (nato il **7 marzo 1785**), prenditi il tempo di «risciacquare» ciò che conta.",
+          "source": "Alessandro Manzoni, nascita 7 marzo 1785 (Milano); I promessi sposi, edizioni 1827 e 1840–1842, Casa del Manzoni."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Sospiro di sollievo: il **3 marzo** il tuo pianeta guida **Mercurio torna finalmente diretto** nel segno amico dell’Acquario! Messaggi, telefonate, accordi e spostamenti riprendono a filare lisci senza più interferenze.",
+            "Il **7 marzo 1876** **Alexander Graham Bell** ottenne il brevetto del telefono e appena tre giorni dopo, il **10 marzo**, pronunciò nel trasmettitore la prima frase chiara della storia telefonica rivolta al suo assistente: *«Mr. Watson, come here, I want to see you»*.",
+            "Con la linea tornata cristallina, chiama la persona giusta e chiarisci in tre minuti ciò che rimandi da febbraio: il tempismo è tutto tuo."
+          ],
+          "storyHook": "Mercurio torna diretto il 3 marzo: linea libera!",
+          "storyBody": "Come nella prima telefonata di **Alexander Graham Bell** (**marzo 1876**), basta una chiamata chiara per sbloccare tutto.",
+          "source": "Alexander Graham Bell, brevetto USA n. 174.465 (7 marzo 1876) e taccuino del 10 marzo 1876; Library of Congress."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "La **Luna Nuova in Pesci dell’8 marzo** ti regala slancio, sensibilità limpida e voglia di guardare oltre la solita routine. Anche quando l’umore cambia tempo rapidamente, hai l’orecchio giusto per tenere il ritmo.",
+            "Il **4 marzo 1678** nasceva a Venezia **Antonio Vivaldi**. Nei celebri concerti de *Le quattro stagioni* (pubblicati nel **1725**) accompagnò ogni partitura con un sonetto descrittivo, trasformando temporali estivi, brezza primaverile e passi sul ghiaccio in un racconto musicale vivissimo.",
+            "Non temere i tuoi cambi di stagione interiori in questi giorni: se impari a metterli in partitura, diventano la tua energia più creativa."
+          ],
+          "storyHook": "Luna Nuova amica nei Pesci l’8 marzo!",
+          "storyBody": "Come **Antonio Vivaldi** (nato il **4 marzo 1678**), trasforma ogni cambio di clima interiore nella tua musica migliore.",
+          "source": "Antonio Vivaldi, Il cimento dell'armonia e dell'inventione, op. 8 — Le quattro stagioni (Amsterdam, 1725); nascita 4 marzo 1678."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con Marte ancora retrogrado nel tuo segno e Venere in opposizione in Acquario, la prima metà di marzo ti chiede un tocco di ironia in più: gestire cinque fili insieme è facile solo se non perdi il sorriso.",
+            "Nell’*Orlando furioso* (prima edizione **1516**, versione definitiva **1532**), **Ludovico Ariosto** intrecciò decine di cavalieri, amori e duelli con la celebre tecnica dell’*entrelacement*, sospendendo una scena sul più bello per passare a un’altra con eleganza sorridente e pieno dominio della trama.",
+            "Se qualcuno ti fa perdere la pazienza o cambia scena all’improvviso, fai come Ariosto: tieni in mano tutti i fili senza mai prendere troppo sul serio il caos."
+          ],
+          "storyHook": "Troppi fili aperti contemporaneamente?",
+          "storyBody": "Imita l’ironia elegante di **Ludovico Ariosto** nell’*Orlando furioso*: intreccia tutto senza perdere il sorriso.",
+          "source": "Ludovico Ariosto, Orlando furioso (Ferrara, 1516; edizione definitiva 1532); Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "La **Luna Nuova in Pesci dell’8 marzo** illumina collaborazioni e accordi, mentre Mercurio di nuovo diretto dal 3 ti restituisce metodo e precisione. È il momento di far valere la sostanza del tuo lavoro senza restare dietro le quinte.",
+            "Nel maggio del **1952**, al King’s College di Londra, la chimica e cristallografa **Rosalind Franklin** (con il dottorando Raymond Gosling) realizzò la celebre **Foto 51** ai raggi X: un’immagine di nitidezza straordinaria che si rivelò decisiva per svelare la struttura a doppia elica del DNA.",
+            "In questi giorni non lasciare che la tua precisione resti invisibile: metti la firma chiara sui tuoi risultati e difendi il valore delle prove che hai costruito."
+          ],
+          "storyHook": "Precisione tornata al massimo dal 3 marzo!",
+          "storyBody": "Come **Rosalind Franklin** con la **Foto 51** (**1952**), non lasciare nell’ombra la qualità del lavoro che costruisci.",
+          "source": "Rosalind Franklin e R. G. Gosling, Molecular Configuration in Sodium Thymonucleate, Nature (25 aprile 1953); King's College Archives."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "**Venere e Mercurio diretti in Acquario** ti restituiscono leggerezza, fascino e lucidità progettuale: è una delle finestre più scorrevoli di questo inizio primavera per mettere ordine tra idee e relazioni.",
+            "Tra gli anni **1470 e 1480** il pittore e matematico **Piero della Francesca** scrisse il *De prospectiva pingendi*, il primo grande trattato geometrico sulla prospettiva: dimostrò che la bellezza di un quadro non è un caso fortunato, ma nasce da proporzioni esatte e punti di fuga ben calcolati.",
+            "Quando qualcosa ti sembra storto in questi giorni, controlla il punto di fuga: basta spostare di poco la prospettiva perché tutta la stanza torni in armonia."
+          ],
+          "storyHook": "Venere e Mercurio diretti in Acquario: aria leggera!",
+          "storyBody": "Come **Piero della Francesca** nel *De prospectiva pingendi*, ritrova armonia scegliendo il giusto punto di fuga.",
+          "source": "Piero della Francesca, De prospectiva pingendi (c. 1474–1482); Biblioteca Palatina di Parma / Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "La **Luna Nuova amica nei Pesci dell’8 marzo** affina ancora di più il tuo sesto senso, mentre Venere in Acquario porta qualche attrito domestico o di principio che si risolve solo con calma analitica.",
+            "Nel celebre romanzo *Assassinio sull’Orient Express* (**1934**), **Agatha Christie** mise Hercule Poirot in un treno bloccato dalla neve con dodici sospettati: l’investigatore non si lascia mai trascinare dal nervosismo, ma ascolta con cortesia chi parla troppo e usa le sue celebri «celluline grigie».",
+            "In questi giorni non alzare il tono in una discussione: fai una domanda precisa, resta in silenzio cinque secondi e lascia che la verità emerga da sola."
+          ],
+          "storyHook": "Aria tesa? Vinci con calma e intuito.",
+          "storyBody": "Con la **Luna Nuova nei Pesci**, usa il metodo di **Agatha Christie**: poche parole, domande precise e ascolto attento.",
+          "source": "Agatha Christie, Murder on the Orient Express (Londra, Collins Crime Club, 1° gennaio 1934)."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Con **Venere e Mercurio diretti in Acquario**, tornano i dialoghi brillanti, gli inviti e la curiosità di esplorare strade nuove. Se i vecchi calcoli non tornano più, forse stai semplicemente guardando una mappa superata.",
+            "Il **9 marzo 1454** nasceva a Firenze **Amerigo Vespucci**. Navigando lungo le coste sudamericane intuì ciò che altri esitavano ad ammettere: quelle terre non erano il margine dell’Asia, ma un *Mundus Novus* (**1503**), un continente distinto che nel 1507 prese proprio il suo nome sulle carte di Waldseemüller.",
+            "Fino al 15 marzo abbi il coraggio di aggiornare la tua mappa mentale: riconoscere una novità per ciò che è vale molto più che forzarla dentro vecchie etichette."
+          ],
+          "storyHook": "I vecchi calcoli non tornano più?",
+          "storyBody": "Fai come **Amerigo Vespucci** (nato il **9 marzo 1454**): aggiorna la mappa e riconosci il *Mundus Novus* che hai davanti.",
+          "source": "Amerigo Vespucci, Mundus Novus (1503); nascita 9 marzo 1454 (Firenze), carta di Martin Waldseemüller (1507)."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "La prima metà di marzo scorre concreta e misurata: Mercurio diretto dal 3 aiuta conti, organizzazione e scelte pratiche, mentre la Luna Nuova dell’8 ammorbidisce i dialoghi con chi hai vicino.",
+            "Tra il **170 e il 180 d.C.**, mentre guidava le legioni romane sul freddo fronte del Danubio, l’imperatore filosofo **Marco Aurelio** annotava la sera in greco i suoi *Colloqui con sé stesso* (*Ricordi*), ripetendosi una regola semplice: concentrare le forze solo su ciò che dipende davvero dal nostro giudizio e dalle nostre azioni.",
+            "Quando intorno a te volano lamentele su cose che nessuno può controllare, applica la ricetta di Marco Aurelio: risparmierai energie preziose per ciò che puoi cambiare davvero."
+          ],
+          "storyHook": "Troppo rumore su cose fuori dal tuo controllo?",
+          "storyBody": "Segui la regola di **Marco Aurelio** nei *Ricordi*: investi energie solo su ciò che dipende davvero dalle tue scelte.",
+          "source": "Marco Aurelio, A se stesso / Ricordi (Ta eis heauton, c. 170–180 d.C.); Enciclopedia Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "**Venere nel tuo segno dal 1° marzo** e **Mercurio che torna diretto proprio in Acquario il 3**: cielo scintillante per idee, carisma personale e progetti che finalmente trovano interlocutori pronti ad ascoltarti.",
+            "Nel **1888** **Nikola Tesla** depositò i brevetti fondamentali del motore a induzione e del sistema polifase a **corrente alternata**, dimostrando che l’energia elettrica poteva viaggiare su lunghe distanze senza disperdersi dopo pochi isolati come accadeva con i vecchi impianti.",
+            "Sfrutta la corrente favorevole di questi giorni per trasmettere lontano i tuoi progetti migliori: quando l’impianto è ben pensato, la scintilla non si spegne dietro l’angolo."
+          ],
+          "storyHook": "Venere in Acquario e Mercurio diretto nel tuo segno!",
+          "storyBody": "Cielo ad alta tensione creativa: come **Nikola Tesla** (**1888**), trasforma le idee in energia che arriva lontano.",
+          "source": "Nikola Tesla, brevetti USA sul motore a induzione e corrente alternata polifase (maggio 1888); IEEE / Britannica."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "La **Luna Nuova nel tuo segno dell’8 marzo** è il tuo vero punto di ripartenza dell’anno: intuizione pulita, voglia di rinnovare un’abitudine e la sensazione che i pezzi stiano andando finalmente al loro posto.",
+            "Composta intorno al 1890 e pubblicata nel **1905** dentro la *Suite bergamasque*, *Clair de lune* di **Claude Debussy** rivoluzionò il modo di scrivere per pianoforte: invece di temi rigidi e marce scontate, il compositore francese puntò su sfumature, silenzi calibrati e armonie sospese come riflessi sull’acqua.",
+            "Non forzare i tempi fino al 15 marzo: a volte una pausa scelta bene dice molto più di dieci note suonate forte."
+          ],
+          "storyHook": "Luna Nuova nel tuo segno l’8 marzo!",
+          "storyBody": "È il tuo vero nuovo inizio: come nel *Clair de lune* di **Claude Debussy**, ascolta il potere delle sfumature e delle pause.",
+          "source": "Claude Debussy, Suite bergamasque — III. Clair de lune (pubblicata a Parigi nel 1905); Bibliothèque nationale de France."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_03b",
+      "year": 2027,
+      "month": 3,
+      "half": 2,
+      "periodLabel": "16–31 Marzo 2027",
+      "periodShort": "16–31 Marzo",
+      "publishDate": "2027-03-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Mercurio entra in Pesci il 18 marzo; Equinozio di Primavera il 20 marzo (Sole entra in Ariete); Luna Piena in Bilancia il 22 marzo; Venere entra in Pesci il 26 marzo; Ultimo Quarto il 30 marzo; Marte verso la fine del moto retrogrado.",
+      "storySigns": [
+        "toro",
+        "scorpione",
+        "acquario"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–31 Marzo 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nArriva la primavera! Tra l'Equinozio del 20 marzo e la Luna Piena in Bilancia del 22, sei storie vere di musica, pittura, poesia e filosofia per cambiare stagione col passo giusto.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nPronto per la primavera? Dimmi il tuo segno nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Primavera #Cultura #Divulgazione",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–31 Marzo 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco tra l'Equinozio del 20 marzo e Venere in Pesci dal 26: da Eratostene a Goya, da Omero ad Archimede, sei racconti autentici per salutare l'inverno.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi personaggi ti rappresenta di più in questi giorni? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Letteratura #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Buon compleanno e buona primavera! Il **20 marzo** l’Equinozio porta il **Sole nel tuo segno**, riaccendendo vitalità, intraprendenza e desiderio di inaugurare una stagione tutta nuova.",
+            "Il **21 marzo 1685** (secondo il calendario giuliano allora in vigore in Turingia) nasceva a Eisenach **Johann Sebastian Bach**. Ne *Il clavicembalo ben temperato* (**1722**) esplorò tutte e ventiquattro le tonalità maggiori e minori, dimostrando che la vera forza creativa non è mai caos, ma slancio guidato da una struttura cristallina.",
+            "Festeggia l’arrivo della tua stagione lanciando un’iniziativa chiara: hai tutta la carica per suonare in tutte le tonalità senza steccare una nota."
+          ],
+          "storyHook": "Il 20 marzo inizia la primavera — e la tua stagione!",
+          "storyBody": "Come **Johann Sebastian Bach** (nato il **21 marzo 1685**), unisci il tuo slancio naturale a una struttura solida.",
+          "source": "Johann Sebastian Bach, Das Wohltemperierte Klavier (Libro I, 1722); nascita 21 marzo 1685 (giul.) / 31 marzo (greg.), Eisenach."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "L’aria si fa più dolce mano a mano che ci avviciniamo al **26 marzo**, quando Venere — il tuo pianeta guida — entra nei Pesci: tornano alleanze sincere, calma interiore e segnali di ripresa concreta.",
+            "Il **30 marzo 1853** nasceva a Zundert **Vincent van Gogh**. Nel febbraio **1890**, per festeggiare la nascita del nipotino che portava il suo nome, dipinse il celebre *Ramo di mandorlo in fiore* contro un cielo azzurro limpido: il simbolo dei rami che fioriscono per primi, anche quando il freddo non è ancora del tutto passato.",
+            "In questi giorni guarda i primi germogli che stanno già spuntando nei tuoi progetti: la primavera comincia sempre in silenzio, prima che tutti se ne accorgano."
+          ],
+          "storyHook": "Venere entra nei Pesci il 26 marzo: aria più dolce!",
+          "storyBody": "Come il *Mandorlo in fiore* di **Vincent van Gogh** (nato il **30 marzo 1853**), coltiva i primi germogli senza fretta.",
+          "source": "Vincent van Gogh, Ramo di mandorlo in fiore (febbraio 1890), Van Gogh Museum, Amsterdam; nascita 30 marzo 1853."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Con l’Equinozio del **20 marzo** il Sole torna amico in Ariete e la **Luna Piena in Bilancia del 22** accende creatività, incontri e voglia di leggerezza. Con Mercurio in Pesci dal 18, scrivi solo su carta gli accordi importanti per non perderne i dettagli.",
+            "Il **20 marzo 43 a.C.** nasceva a Sulmona il poeta latino **Ovidio**, autore delle *Metamorfosi* (c. **8 d.C.**), un poema vertiginoso dove tutto muta forma senza mai spezzarsi — dai miti antichi fino alla storia di Roma.",
+            "La tua arma migliore di fine marzo è proprio la metamorfosi intelligente: cambiare forma quando serve, restando però fedele alla tua voce."
+          ],
+          "storyHook": "Sole amico dal 20 marzo e Luna Piena del 22!",
+          "storyBody": "Come nelle *Metamorfosi* di **Ovidio** (nato il **20 marzo 43 a.C.**), cambia forma con agilità senza perdere te stesso.",
+          "source": "Publio Ovidio Nasone, Metamorfosi (c. 8 d.C.) e Tristia, IV, 10 (nascita 20 marzo 43 a.C., Sulmona)."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Il Sole in Ariete dal **20 marzo** alza un po’ il ritmo esterno, ma **Mercurio (dal 18) e Venere (dal 26) nei Pesci** ti fanno da scudo morbido: intuizione, tenerezza e parole che arrivano dritte al cuore.",
+            "Il **21 marzo 1931** nasceva a Milano **Alda Merini**, che proprio nel giorno di primavera trasformò una vita attraversata da prove durissime in versi luminosi e indimenticabili, come nella raccolta *La Terra Santa* (**1984**).",
+            "Non sottovalutare la tua sensibilità quando il mondo intorno corre troppo: in questi giorni una parola gentile e autentica sposta più montagne di cento ordini."
+          ],
+          "storyHook": "Mercurio e Venere nei Pesci ti proteggono!",
+          "storyBody": "Come **Alda Merini** (nata il **21 marzo 1931**), fai della tua sensibilità una voce chiara e luminosa.",
+          "source": "Alda Merini, La Terra Santa (1984); nascita 21 marzo 1931 (Milano), Enciclopedia Treccani."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con il **Sole che entra nel segno amico dell’Ariete il 20 marzo**, torna il tuo entusiasmo naturale e la voglia di alzare lo sguardo verso orizzonti più grandi, lasciandoti alle spalle la stanchezza di inizio mese.",
+            "Tra il **1509 e il 1511**, nelle Stanze Vaticane, **Raffaello Sanzio** affrescò *La Scuola di Atene*: riuscì a far convivere nella stessa architettura solenne Platone che indica il cielo e Aristotele che indica la terra, dimostrando che le grandi visioni crescono quando sanno mettere in dialogo idee diverse.",
+            "In questa fine marzo cerca confronti con persone che la pensano in modo diverso dal tuo: ne uscirà un progetto molto più ricco e maturo."
+          ],
+          "storyHook": "Dal 20 marzo il Sole in Ariete riaccende il tuo slancio!",
+          "storyBody": "Come ne *La Scuola di Atene* di **Raffaello** (**1509–1511**), cresci mettendo in dialogo visioni diverse dalla tua.",
+          "source": "Raffaello Sanzio, La Scuola di Atene (Stanza della Segnatura, Musei Vaticani, 1509–1511)."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con Mercurio (dal 18) e Venere (dal 26) in opposizione nei Pesci, gli altri possono sembrarti un po’ vaghi o sognanti. Invece di innervosirti, porta tu la chiarezza di metodo che mette tutti a proprio agio.",
+            "Il **31 marzo 1596** nasceva in Francia **René Descartes** (**Cartesio**). Nel suo celebre *Discorso sul metodo* (**1637**) formulò una regola d’oro ancora imbattibile: dividere ogni difficoltà complessa in tante piccole parti quante servono per risolverla senza andare in tilt.",
+            "Se una faccenda ti sembra un groviglio a fine marzo, applica il metodo cartesiano: spezzala in tre passi semplici e risolvi il primo entro sera."
+          ],
+          "storyHook": "Qualcosa ti sembra un groviglio confuso?",
+          "storyBody": "Applica il metodo di **Cartesio** (nato il **31 marzo 1596**): dividi il problema in parti piccole e diventa subito gestibile.",
+          "source": "René Descartes, Discours de la méthode (Leida, 1637); nascita 31 marzo 1596 (La Haye en Touraine)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 22 marzo** mette a fuoco un rapporto, una scelta o un bilancio personale che chiede sincerità. Niente paura: quando metti i dati in chiaro, ritrovi subito il tuo centro.",
+            "Nel **III secolo a.C.**, il bibliotecario di Alessandria **Eratostene di Cirene** riuscì a calcolare la circonferenza della Terra con precisione sorprendente senza mai lasciare l’Egitto: gli bastarono la distanza tra Siene e Alessandria, l’angolo dell’ombra di un bastone a mezzogiorno del solstizio e la geometria.",
+            "Non ti servono grandi rivoluzioni per capire a che punto sei: misura con onestà l’ombra di oggi e avrai già la misura esatta del tuo passo successivo."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 22 marzo!",
+          "storyBody": "È tempo di un bilancio lucido: come **Eratostene di Cirene**, ti bastano pochi dati precisi per misurare bene la rotta.",
+          "source": "Cleomede, Sul moto circolare dei corpi celesti, I, 10 (misurazione della Terra di Eratostene, III sec. a.C.); Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Dal **18 marzo** Mercurio entra nei Pesci seguito da **Venere il 26**: cielo magnetico per creatività, affetti e lucidità. Ottimo momento per smascherare una falsa paura che ti aveva rallentato.",
+            "Il **30 marzo 1746** nasceva in Spagna **Francisco Goya**. Nella celebre serie di incisioni *I Capricci* (**1799**), l’acquaforte numero 43 porta una frase diventata immortale: *«Il sonno della ragione genera mostri»* — un invito a tenere sveglia la mente critica quando l’immaginazione corre dietro ai fantasmi.",
+            "Quando un dubbio notturno sembra un dramma insormontabile, accendi la ragione al mattino: scoprirai che il mostro era solo un’ombra sul muro."
+          ],
+          "storyHook": "Mercurio e Venere nei Pesci: cielo magnetico!",
+          "storyBody": "Ricorda il motto di **Francisco Goya** (nato il **30 marzo 1746**): tieni sveglia la ragione e le false paure svaniscono.",
+          "source": "Francisco Goya, Los Caprichos, tavola 43 (Madrid, 1799); nascita 30 marzo 1746 (Fuendetodos), Museo del Prado."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "L’Equinozio del **20 marzo** porta il Sole nel segno amico dell’Ariete: torna la tua energia migliore, voglia di metterti in gioco e creatività viva. Solo attenzione a non promettere di arrivare ovunque in un solo giorno.",
+            "Nell’*Odissea* (VIII secolo a.C.), **Omero** definisce Ulisse *polýtropos*, «dal multiforme ingegno»: il suo viaggio di ritorno verso Itaca non si vince con la forza bruta, ma con la curiosità intelligente, la prudenza davanti alle Sirene e la capacità di reinventarsi a ogni approdo.",
+            "In questa fine di marzo ascolta pure il richiamo delle novità, ma tieniti ben legato all’albero maestro sulle priorità che contano davvero."
+          ],
+          "storyHook": "Dal 20 marzo torna tutta la tua energia primaverile!",
+          "storyBody": "Come l’Ulisse di **Omero**, vinci con l’ingegno multiforme — e non farti distrarre dal primo canto delle Sirene.",
+          "source": "Omero, Odissea, Libro I, v. 1 e Libro XII (VIII sec. a.C.); Enciclopedia Treccani."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Il Sole in Ariete dal **20 marzo** e la Luna Piena del **22** chiedono qualche aggiustamento tra casa, lavoro e impegni: non devi fare tutto da solo con la forza delle braccia, basta trovare il punto giusto su cui fare leva.",
+            "Nel **III secolo a.C.** **Archimede di Siracusa** studiò le leggi matematiche della leva e delle carrucole fino alla celebre frase tramandata da Pappo di Alessandria: *«Datemi un punto d’appoggio e vi solleverò la Terra»*, dimostrando che l’intelligenza meccanica moltiplica la forza senza sprecare sudore.",
+            "Prima di caricarti l’ennesimo peso sulle spalle in questi giorni, cerca il tuo punto d’appoggio: una delega o un metodo furbo ti faranno faticare la metà."
+          ],
+          "storyHook": "Troppi pesi sulle spalle a fine marzo?",
+          "storyBody": "Fai come **Archimede di Siracusa**: smetti di spingere di forza e trova il punto d’appoggio giusto.",
+          "source": "Pappo di Alessandria, Synagoge, VIII, 11 (Archimede di Siracusa, c. 287–212 a.C.); Enciclopedia Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Con il Sole in Ariete dal **20 marzo** e la Luna Piena amica del **22**, la testa corre agile tra contatti, spostamenti e nuovi spunti. Il solo rischio è complicare inutilmente qualcosa che in realtà è già chiaro.",
+            "Nel **XIV secolo** il filosofo e logico inglese **Guglielmo di Ockham** formulò il principio metodologico noto come **rasoio di Ockham**: a parità di elementi, non moltiplicare le ipotesi inutili, perché la spiegazione più semplice e diretta è quasi sempre la più solida.",
+            "Se ti accorgi di aver costruito un piano a sette incastri per una decisione banale, usa il rasoio di Ockham: taglia il superfluo e vai dritto al punto."
+          ],
+          "storyHook": "Stai complicando qualcosa che in fondo è semplice?",
+          "storyBody": "Usa il **rasoio di Ockham**: taglia le ipotesi inutili e scegli la strada più diretta e pulita.",
+          "source": "Guglielmo di Ockham (c. 1285–1347), Summa logicae e principio di parsimonia; Enciclopedia Treccani."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Il Sole saluta il tuo segno il 20 marzo, ma in compenso arrivano **Mercurio (il 18) e Venere (il 26) proprio nei Pesci**: fascino discreto, parole ispirate e una calma profonda che trasmette serenità a chi ti incontra.",
+            "Nel celebre sonetto *Alla sera* (**1803**), **Ugo Foscolo** trasforma l’ora quieta del tramonto nell’immagine stessa della pace interiore, capace di placare lo «spirto guerrier» che si agita durante il giorno.",
+            "Concediti la stessa armonia a fine marzo: quando rallenti il passo invece di inseguire le urgenze altrui, trovi le parole migliori per tutto."
+          ],
+          "storyHook": "Mercurio dal 18 e Venere dal 26 nel tuo segno!",
+          "storyBody": "Fascino e quiete interiore: come nel sonetto *Alla sera* di **Ugo Foscolo** (**1803**), rallenta e lascia parlare la bellezza.",
+          "source": "Ugo Foscolo, Poesie — Alla sera (Milano, 1803); Enciclopedia Treccani."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_04a",
+      "year": 2027,
+      "month": 4,
+      "half": 1,
+      "periodLabel": "1–15 Aprile 2027",
+      "periodShort": "1–15 Aprile",
+      "publishDate": "2027-04-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Marte torna finalmente diretto il 1° aprile (in Leone); Luna Nuova in Ariete il 6 aprile; Giove torna diretto il 12–13 aprile; Primo Quarto in Cancro il 13 aprile; Mercurio e Venere diretti.",
+      "storySigns": [
+        "gemelli",
+        "sagittario",
+        "pesci"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Aprile 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nAprile scatta col semaforo verde: Marte torna diretto il 1°, Luna Nuova in Ariete il 6 e Giove diretto il 12–13! Sei storie vere da Leopardi a Caravaggio, da Jane Austen a Rita Levi-Montalcini.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale progetto fai ripartire ad aprile 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Aprile 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 aprile: tra sfide matematiche, voli spaziali, filosofia e opera lirica, sei racconti veri per sfruttare la spinta primaverile.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti ha sorpreso di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Storia #Scienza #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Cielo da fuochi d’artificio: **Marte torna diretto il 1° aprile** e la **Luna Nuova nel tuo segno del 6** apre una pagina nuova di zecca. Energia da vendere, purché accompagnata dalla curiosità di interrogare a fondo ciò che intraprendi.",
+            "A partire dal **1817**, a soli diciannove anni, **Giacomo Leopardi** iniziò a riempire lo *Zibaldone di pensieri*: oltre quattromilacinquecento pagine manoscritte di domande su lingua, filosofia, memoria e natura, a prova che l’inquietudine più vitale è quella che non si accontenta mai dei luoghi comuni.",
+            "Sfrutta la ripartenza di aprile per lanciare qualcosa di veramente tuo, mettendoci la passione di chi fa domande scomode e cerca risposte autentiche."
+          ],
+          "storyHook": "Marte diretto il 1° e Luna Nuova nel tuo segno il 6 aprile!",
+          "storyBody": "Ripartenza totale: come **Giacomo Leopardi** nello *Zibaldone* (**1817**), usa la tua energia per osare domande nuove.",
+          "source": "Giacomo Leopardi, Zibaldone di pensieri (1817–1832), Biblioteca Nazionale di Napoli / Enciclopedia Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Prima del tuo compleanno di fine mese, la prima metà di aprile è il momento perfetto per osservare bene la scena senza filtri, distinguendo ciò che brilla davvero da ciò che è solo apparenza.",
+            "Tra il **1599 e il 1600**, nella cappella Contarelli di San Luigi dei Francesi a Roma, **Caravaggio** dipinse *La vocazione di San Matteo*: invece di figure idealizzate e sfondi zuccherosi, usò un fascio di luce tagliente dentro una stanza spoglia per rivelare gesti, dubbi e volti della vita vera.",
+            "In questi giorni non indorare la pillola né a te stesso né agli altri: un po’ di chiaroscuro sincero fa risaltare subito le persone su cui puoi contare."
+          ],
+          "storyHook": "Meno filtri e più luce vera sulle cose che contano.",
+          "storyBody": "Come nel chiaroscuro di **Caravaggio** (**1599–1600**), guarda la realtà senza abbellimenti finti e vedrai benissimo.",
+          "source": "Caravaggio (Michelangelo Merisi), La vocazione di San Matteo (1599–1600), San Luigi dei Francesi, Roma."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Con Marte di nuovo diretto dal **1° aprile** e la Luna Nuova amica in Ariete del **6**, tornano la battuta fulminante e la voglia di dire finalmente le cose come stanno senza troppi giri di parole.",
+            "Il **2 aprile 1805** nasceva a Odense **Hans Christian Andersen**. Nella celebre fiaba *I vestiti nuovi dell’imperatore* (**1837**), mentre tutti gli adulti fingevano di ammirare un abito inesistente per paura di sembrare sciocchi, bastò la voce limpida di un bambino per smontare l’intero teatrino con una frase sola.",
+            "Se in questi giorni tutti girano intorno a un’ovvietà fingendo di non vederla, sii tu quello che la nomina con garbo e un sorriso: scioglierai subito l’aria."
+          ],
+          "storyHook": "Tutti girano intorno a un’ovvietà?",
+          "storyBody": "Come nella fiaba di **Hans Christian Andersen** (nato il **2 aprile 1805**), a volte basta una verità semplice per sciogliere tutto.",
+          "source": "Hans Christian Andersen, Keiserens nye Klæder / I vestiti nuovi dell'imperatore (Copenaghen, 1837); nascita 2 aprile 1805."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Verso il **Primo Quarto nel tuo segno del 13 aprile** senti voglia di proteggere ciò che ami, mentre il Sole in Ariete ti spinge a chiarire un malinteso nato da un giudizio troppo affrettato.",
+            "Pubblicato nel **1813**, *Orgoglio e pregiudizio* di **Jane Austen** resta una lezione impareggiabile di intelligenza relazionale: sia Elizabeth Bennet sia Fitzwilliam Darcy devono imparare a mettere in dubbio le proprie prime impressioni per scoprire la persona reale oltre l’etichetta.",
+            "Prima di chiudere la porta in faccia a qualcuno in queste due settimane, ricontrolla se per caso non ci sia di mezzo un pizzico di orgoglio o un pregiudizio vecchio."
+          ],
+          "storyHook": "Primo Quarto nel tuo segno il 13 aprile!",
+          "storyBody": "Rivedi una prima impressione: come in *Orgoglio e pregiudizio* di **Jane Austen** (**1813**), oltre l’etichetta c’è molto di più.",
+          "source": "Jane Austen, Pride and Prejudice (Londra, Thomas Egerton, gennaio 1813); British Library."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Doppio semaforo verde proprio sul tuo segno: **Marte torna diretto in Leone il 1° aprile** e **Giove riprende il moto diretto intorno al 12–13**! Si sbloccano progetti rimasti in sospeso da gennaio e torna la tua presenza scenica migliore.",
+            "Nel **1599** la compagnia di **William Shakespeare** inaugurò a Londra il **Globe Theatre**, un teatro circolare a cielo aperto dove nobili e popolani condividevano lo stesso respiro davanti a storie capaci di passare in un attimo dalla tragedia alla commedia più brillante.",
+            "Il sipario di aprile è tutto tuo: entra in scena con convinzione e generosità, perché adesso il pubblico è finalmente pronto ad ascoltarti."
+          ],
+          "storyHook": "Marte diretto dal 1° e Giove diretto dal 12–13 aprile!",
+          "storyBody": "Si riapre il sipario: come al **Globe Theatre** di **Shakespeare** (**1599**), entra in scena con energia piena.",
+          "source": "William Shakespeare e il Globe Theatre di Londra (1599); Folger Shakespeare Library / Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con tutti i pianeti veloci tornati diretti, aprile ti restituisce respiro e determinazione silenziosa: anche se mancano ancora alcuni strumenti ideali, puoi già costruire risultati straordinari con ciò che hai.",
+            "Nel **1940**, esclusa dall’università di Torino dalle leggi razziali fasciste, **Rita Levi-Montalcini** (nata il **22 aprile 1909**) non si arrese: allestì un minuscolo laboratorio artigianale nella sua camera da letto con aghi da cucito affilati e un microscopio, gettando le basi degli studi sul fattore di crescita nervoso che le valsero il **Nobel per la Medicina nel 1986**.",
+            "Non rimandare un’idea solo perché lo scenario non è comodissimo: l’ingegno vero sa lavorare bene anche con mezzi essenziali."
+          ],
+          "storyHook": "Condizioni non perfette? Non sono una scusa per fermarsi.",
+          "storyBody": "Pensa a **Rita Levi-Montalcini** (**1940**): anche da una piccola stanza possono nascere scoperte da Premio Nobel.",
+          "source": "Rita Levi-Montalcini, Elogio dell'imperfezione (1987); nascita 22 aprile 1909 (Torino), Premio Nobel per la Medicina (1986)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Con il Sole e la Luna Nuova del **6 aprile** in opposizione nell’Ariete, gli altri sembrano andare di corsa mentre tu cerchi misura e stile. Non serve adeguarti alla frenesia: la tua eleganza sta proprio nel ritmo.",
+            "Il **9 aprile 1821** nasceva a Parigi **Charles Baudelaire**, autore de *I fiori del male* (**1857**), capace di camminare nella metropoli rumorosa dell’Ottocento come un *flâneur* attento, estraendo poesia e lucidità proprio là dove tutti vedevano solo confusione.",
+            "Fino al 15 aprile rallenta di mezzo passo nel trambusto generale: noterai dettagli preziosi che chi corre a testa bassa si perde del tutto."
+          ],
+          "storyHook": "Intorno a te corrono tutti troppo?",
+          "storyBody": "Fai come **Charles Baudelaire** (nato il **9 aprile 1821**): rallenta il passo e cogli la bellezza che chi corre non vede.",
+          "source": "Charles Baudelaire, Les Fleurs du mal (Parigi, 1857); nascita 9 aprile 1821 (Parigi), Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Marte torna diretto il **1° aprile** e ti rimette in mano la gestione concreta di lavoro e impegni quotidiani. Se qualcuno ti lancia una sfida a sorpresa, non scoprirti subito: prepara la risposta con sangue freddo.",
+            "Nel **1535** il matematico bresciano **Niccolò Tartaglia** accettò una celebre disputa pubblica di trenta problemi matematici contro Antonio Maria Fior: lavorando in silenzio fino alla notte prima, trovò la formula generale per l’equazione di terzo grado e risolse tutti i quesiti in due ore, vincendo per trenta a zero.",
+            "In questi giorni non sprecare energie in annunci trionfali: preparati in silenzio con cura e lascia che a parlare siano i numeri sul tabellone."
+          ],
+          "storyHook": "Sfida in vista? Vinci con sangue freddo e preparazione.",
+          "storyBody": "Come **Niccolò Tartaglia** nella sfida matematica del **1535**, preparati in silenzio e lascia parlare i risultati.",
+          "source": "Niccolò Tartaglia, Quesiti et inventioni diverse (Venezia, 1546); sfida matematica del 1535, Enciclopedia Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Cielo splendido di fuoco: **Marte diretto dal 1° aprile**, **Luna Nuova in Ariete il 6** e **Giove che riprende il moto diretto il 12–13**. Torna la voglia di salpare verso una novità che ti incuriosisce da mesi.",
+            "Nel suo *Giornale di bordo* dell’autunno **1492**, **Cristoforo Colombo** annotava giorno per giorno venti, correnti, uccelli marini e dubbi dell’equipaggio: era partito convinto di raggiungere l’Asia da occidente, ma l’aver tenuto la rotta con tenacia lo portò davanti a una scoperta che cambiò la storia del pianeta.",
+            "A volte parti cercando una cosa precisa e lungo la strada ne trovi una ancora più grande: tieni gli occhi aperti e goditi la navigazione di aprile."
+          ],
+          "storyHook": "Cielo di fuoco: Marte, Luna Nuova e Giove tutti a favore!",
+          "storyBody": "Salpa verso una novità: come nel *Giornale di bordo* del **1492**, a volte cercando una meta ne trovi una ancora più grande.",
+          "source": "Cristoforo Colombo, Diario di bordo del primo viaggio (1492–1493, compendio di Bartolomé de las Casas); Treccani."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "La **Luna Nuova in Ariete del 6 aprile** richiama l’attenzione su casa, organizzazione e ritmi quotidiani. Mettere ordine negli orari non è noia: è il segreto per liberare la testa dai piccoli fastidi.",
+            "Il filosofo **Immanuel Kant** (nato a Königsberg il **22 aprile 1724**), autore della *Critica della ragion pura* (**1781**), era celebre tra i concittadini per una routine talmente puntuale che si raccontava potessero regolare gli orologi sulla sua passeggiata pomeridiana — una disciplina che gli lasciava ogni energia intatta per pensare.",
+            "In questi giorni scegli due o tre buone abitudini fisse e rispettale: ti sorprenderà quanto tempo libero ti restituiscono per i progetti più belli."
+          ],
+          "storyHook": "Piccoli fastidi quotidiani ti rubano tempo?",
+          "storyBody": "Prendi spunto dalla puntualità di **Immanuel Kant** (*1781*): buone abitudini ordinate liberano spazio ai pensieri grandi.",
+          "source": "Immanuel Kant, Critica della ragion pura (Riga, 1781); nascita 22 aprile 1724 (Königsberg), Enciclopedia Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Prima metà di aprile vivace, piena di stimoli, spostamenti e conversazioni che allargano l’orizzonte. Se una seccatura ti sembra enorme da vicino, basta salire un po’ di quota per ridimensionarla.",
+            "Il **12 aprile 1961** il cosmonauta **Jurij Gagarin** compì il primo volo umano nello spazio a bordo della navicella *Vostok 1*, completando un’orbita attorno alla Terra in centootto minuti e descrivendo la bellezza fragile e luminosa del pianeta visto da lassù.",
+            "Concediti uno sguardo dall’alto in questi giorni: molte preoccupazioni che a terra sembrano montagne, viste in orbita diventano dettagli gestibilissimi."
+          ],
+          "storyHook": "Un problema da vicino ti sembra enorme?",
+          "storyBody": "Alza la quota come **Jurij Gagarin** il **12 aprile 1961**: visto dall’alto, ogni ostacolo ritrova la sua vera misura.",
+          "source": "Missione Vostok 1 — Jurij Gagarin (12 aprile 1961); archivi ESA / NASA History."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Con **Venere e Mercurio diretti** che accompagnano i primi giorni di aprile, riesci a coniugare bene sogni e concretezza: è il momento di valorizzare i tuoi talenti senza svenderli.",
+            "Quando *La bohème* di **Giacomo Puccini** debuttò al Teatro Regio di Torino il **1° febbraio 1896**, il pubblico si innamorò subito di quei giovani artisti parigini squattrinati ma ricchissimi di amicizia, ironia e passione capace di scaldare anche la soffitta più fredda.",
+            "Proteggi la tua vena poetica, ma tieni d’occhio anche i conti di casa: passione e buon senso insieme fanno sempre il tutto esaurito."
+          ],
+          "storyHook": "Sogni grandi e piedi per terra: si può fare!",
+          "storyBody": "Come ne *La bohème* di **Giacomo Puccini** (**1896**), coltiva l’entusiasmo senza dimenticare il buon senso pratico.",
+          "source": "Giacomo Puccini, La bohème (prima rappresentazione Teatro Regio di Torino, 1° febbraio 1896); Archivio Storico Ricordi."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_04b",
+      "year": 2027,
+      "month": 4,
+      "half": 2,
+      "periodLabel": "16–30 Aprile 2027",
+      "periodShort": "16–30 Aprile",
+      "publishDate": "2027-04-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Il Sole entra in Toro il 20 aprile; Luna Piena in Bilancia il 21 aprile; Ultimo Quarto il 28 aprile; tutti i principali pianeti veloci (Mercurio, Venere, Marte, Giove) sono in moto diretto.",
+      "storySigns": [
+        "cancro",
+        "leone",
+        "vergine"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–30 Aprile 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di aprile con tutti i pianeti principali in moto diretto, Sole in Toro dal 20 e Luna Piena il 21: sei storie vere tra Cervantes, Virgilio, Rodari, Bernini e Gauss.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale idea ti porti dietro fino al 30 aprile 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Letteratura #Storia #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–30 Aprile 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco per chiudere aprile: da Italo Calvino a Dostoevskij, da Ibn Battuta ad Alan Turing e Monet, sei racconti veri e un po' di sana ironia.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti è rimasto più impresso? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Con Marte diretto e l’adrenalina di fine mese ancora alta, la tua generosità è contagiosa — ma prima di partire lancia in resta contro il prossimo ostacolo, controlla bene che sia davvero un nemico e non una semplice svista.",
+            "Nel celebre *Don Chisciotte della Mancia* (**1605** e **1615**), **Miguel de Cervantes** (scomparso il **22 aprile 1616**) ci ha regalato l’eroe più tenero e ostinato della letteratura: convinto di combattere giganti minacciosi, carica trenta mulini a vento mentre il pragmatico Sancho Panza prova invano ad avvisarlo.",
+            "Tieni stretti i tuoi grandi ideali in questi giorni, ma ascolta ogni tanto il tuo Sancho Panza interiore prima di partire alla carica."
+          ],
+          "storyHook": "Pronto a partire lancia in resta?",
+          "storyBody": "Come nel *Don Chisciotte* di **Cervantes**, controlla prima che davanti ci sia davvero un gigante e non un mulino a vento.",
+          "source": "Miguel de Cervantes, Don Chisciotte della Mancia, Parte I, cap. VIII (1605); scomparsa 22 aprile 1616 (Madrid)."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Buon compleanno! Il **20 aprile** il **Sole entra nel tuo segno** con tutti i pianeti principali in moto diretto: una stagione serena, fertile e concreta per far crescere ciò che hai seminato in inverno.",
+            "Tra il **37 e il 29 a.C.** il poeta latino **Virgilio** compose le *Georgiche*, un inno luminoso alla cura dei campi, degli alberi e delle api: ogni verso ricorda che la natura non premia chi strappa i frutti acerbi, ma chi rispetta i tempi della semina e della potatura.",
+            "Goditi l’inizio della tua stagione prendendoti cura delle cose che ami con passo regolare: il raccolto più bello sta già maturando."
+          ],
+          "storyHook": "Buon compleanno! Il 20 aprile il Sole entra nel tuo segno!",
+          "storyBody": "Come nelle *Georgiche* di **Virgilio**, rispetta i tempi della semina: sta per arrivare una stagione ricchissima.",
+          "source": "Publio Virgilio Marone, Georgiche (37–29 a.C.); Enciclopedia Treccani."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "La **Luna Piena in Bilancia del 21 aprile** ti regala una scintilla creativa irresistibile: è il momento giusto per smettere di ripetere la solita formula e inventare un collegamento che nessuno si aspetta.",
+            "Nella sua celebre *Grammatica della fantasia* (**1973**), **Gianni Rodari** spiegò il meccanismo del **binomio fantastico**: se prendi due parole lontanissime tra loro — come «cane» e «armadio» — la mente si accende subito per costruire un ponte narrativo inedito tra i due mondi.",
+            "Quando ti sembra di essere a corto di idee in questi giorni, metti vicini due spunti che non c’entrano nulla: da quel contrasto nascerà la tua trovata migliore."
+          ],
+          "storyHook": "Luna Piena amica il 21 aprile: creatività accesa!",
+          "storyBody": "Usa il **binomio fantastico** di **Gianni Rodari** (**1973**): accosta due idee lontane e scatta la scintilla giusta.",
+          "source": "Gianni Rodari, Grammatica della fantasia. Introduzione all'arte di inventare storie (Torino, Einaudi, 1973)."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Dal **20 aprile** il Sole in Toro ti sostiene con affetto concreto e amicizie leali. È una buona occasione per far capire chiaramente dove finisce la tua disponibilità e dove comincia il rispetto dei tuoi confini.",
+            "Il **21 aprile 1816** nasceva nello Yorkshire **Charlotte Brontë**, autrice di *Jane Eyre* (**1847**): la sua protagonista dimostra che si può avere un cuore profondissimo e allo stesso tempo una fermezza incrollabile nel non accettare compromessi che umiliano la propria dignità.",
+            "In queste due settimane non confondere la gentilezza con la resa: puoi essere insieme dolce, lucido e chiarissimo sui tuoi limiti."
+          ],
+          "storyHook": "Sole amico in Toro dal 20 aprile: relazioni più solide!",
+          "storyBody": "Come la *Jane Eyre* di **Charlotte Brontë** (nata il **21 aprile 1816**), unisci grande cuore e dignità incrollabile.",
+          "source": "Charlotte Brontë, Jane Eyre (Londra, Smith, Elder & Co., 1847); nascita 21 aprile 1816 (Thornton), British Library."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con **Marte e Giove entrambi diretti** e il Sole che passa in Toro il 20 aprile, i tuoi progetti chiedono forma concreta e visibilità. Grande ambizione sì, ma ancora più bella quando sa essere accogliente.",
+            "Tra il **1656 e il 1667** **Gian Lorenzo Bernini** progettò il monumentale **colonnato di Piazza San Pietro** a Roma: duecentottantaquattro colonne di travertino disposte a ellisse come due grandi braccia aperte, dimostrando che l’architettura più grandiosa è quella che invita le persone a entrare.",
+            "Usa il tuo carisma di fine aprile per aprire spazi agli altri: quando fai sentire benvenuti tutti intorno al tuo tavolo, la tua leadership raddoppia."
+          ],
+          "storyHook": "Marte e Giove diretti: progetti che prendono forma!",
+          "storyBody": "Come il colonnato di **Gian Lorenzo Bernini** (**1656–1667**), rendi la tua grandezza un gesto capace di accogliere.",
+          "source": "Gian Lorenzo Bernini, Piazza San Pietro e colonnato (Roma, 1656–1667); Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Dal **20 aprile** il Sole entra nel segno amico del **Toro** e ti regala una lucidità serena, pratica ed elegante: invece di faticare il doppio con metodi lunghissimi, scoprirai la scorciatoia più intelligente.",
+            "Il **30 aprile 1777** nasceva a Braunschweig il grande matematico **Carl Friedrich Gauss**. Secondo il celebre aneddoto biografico, quando il maestro gli chiese da bambino di sommare tutti i numeri da uno a cento per tenerlo occupato, Gauss notò subito che le cinquanta coppie (`1+100`, `2+99`...) valevano sempre `101` e trovò in un attimo `5050`.",
+            "Prima di buttarti a testa bassa in un compito interminabile in questi giorni, fermati trenta secondi a cercare lo schema furbo: risparmierai metà fatica."
+          ],
+          "storyHook": "Sole amico in Toro dal 20 aprile: lucidità elegante!",
+          "storyBody": "Fai come il piccolo **Gauss** (nato il **30 aprile 1777**): prima di faticare il doppio, cerca la scorciatoia geniale.",
+          "source": "Wolfgang Sartorius von Waltershausen, Gauss zum Gedächtniss (1856); nascita Carl Friedrich Gauss, 30 aprile 1777."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 21 aprile** illumina tutto ciò che puoi finalmente alleggerire: discorsi troppo pesanti, sensi di colpa inutili e zavorre che ti porti dietro dall’inverno.",
+            "Nelle sue *Lezioni americane* (pubblicate postume nel **1988**), **Italo Calvino** dedicò la prima conferenza proprio alla **Leggerezza**, chiarendo una distinzione preziosa: essere leggeri non significa essere superficiali, ma planare sulle cose dall’alto senza avere macigni sul cuore.",
+            "Scegli la leggerezza di Calvino per chiudere aprile: togli il peso superfluo alle parole e scoprirai che i discorsi difficili diventano subito più chiari."
+          ],
+          "storyHook": "Luna Piena il 21 aprile: è tempo di togliere zavorra!",
+          "storyBody": "Scegli la **Leggerezza** di **Italo Calvino** (*Lezioni americane*, **1988**): non superficialità, ma grazia senza macigni.",
+          "source": "Italo Calvino, Lezioni americane. Sei proposte per il prossimo millennio (Milano, Garzanti, 1988)."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Con il Sole che passa in opposizione nel Toro il **20 aprile**, i rapporti chiedono trasparenza totale: tenersi dentro un dubbio o un non detto finisce solo per farlo diventare più pesante del dovuto.",
+            "In *Delitto e castigo* (**1866**), **Fëdor Dostoevskij** costruì uno dei ritratti psicologici più potenti della letteratura moderna mostrando come il tormento più duro non venga sempre dall’esterno, ma dal peso di ciò che teniamo nascosto nella nostra stessa coscienza.",
+            "Non trasformare un piccolo equivoco in un romanzo russo: parla chiaro subito con le persone a cui tieni e ti sentirai sollevato già stasera."
+          ],
+          "storyHook": "Un non detto inizia a pesare troppo?",
+          "storyBody": "Non farne un romanzo alla **Dostoevskij** (**1866**): la verità detta con chiarezza pesa sempre meno del silenzio.",
+          "source": "Fëdor Dostoevskij, Delitto e castigo (Prestuplenie i nakazanie, 1866); Enciclopedia Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Seconda metà di aprile dinamica e piena di stimoli pratici: la **Luna Piena del 21** favorisce incontri nuovi e progetti di gruppo dove la tua curiosità verso mondi diversi fa subito la differenza.",
+            "Partito da Tangeri nel **1325**, il viaggiatore e giurista **Ibn Battuta** percorse in quasi trent’anni (fino al **1354**) oltre centomila chilometri tra Nord Africa, Medio Oriente, India, Cina e Mali, dettando poi la sua *Rihla*: un diario straordinario nato dall’ascolto curioso di ogni lingua e usanza incontrata.",
+            "Anche senza partire per trent’anni, coltiva lo sguardo di Ibn Battuta in questi giorni: ogni persona diversa da te ha una storia utile da insegnarti."
+          ],
+          "storyHook": "Luna Piena del 21 aprile: incontri che allargano gli orizzonti!",
+          "storyBody": "Con la curiosità del grande viaggiatore **Ibn Battuta** (**1325–1354**), impara qualcosa di prezioso da chi è diverso da te.",
+          "source": "Ibn Battuta, Rihla / I viaggi (1325–1354, redatta con Ibn Juzayy nel 1355); Encyclopaedia Britannica."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Appena il **Sole entra in Toro il 20 aprile**, ritrovi il tuo passo più solido e sereno: voglia di progettare sul serio, goderti i risultati e posare pietre che restino in piedi ben oltre la primavera.",
+            "Secondo la cronologia tradizionale fissata dallo studioso romano Varrone, il **21 aprile 753 a.C.** venne tracciato il solco originario della **fondazione di Roma** sul Palatino: un inizio minuscolo diventato il simbolo stesso del fatto che le imprese destinate a durare non si improvvisano in un pomeriggio.",
+            "Fino al 30 aprile concentrati sul tracciare bene il solco del tuo prossimo progetto: Roma non fu costruita in un giorno, ma partì dalla linea giusta."
+          ],
+          "storyHook": "Dal 20 aprile il Sole in Toro sostiene ogni tuo passo!",
+          "storyBody": "Come nel solco del **21 aprile 753 a.C.** a Roma, le cose destinate a durare cominciano da una linea tracciata bene.",
+          "source": "Marco Terenzio Varrone e Tito Livio, Ab Urbe condita, I, 6–7 (fondazione tradizionale di Roma, 21 aprile 753 a.C.)."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "La **Luna Piena amica del 21 aprile** stimola ingegno e visione d’insieme, anche se il Sole in Toro dal 20 ti invita a non trascurare le faccende pratiche di casa mentre insegui il prossimo enigma.",
+            "Durante la Seconda guerra mondiale, a **Bletchley Park** (**1939–1945**), il matematico **Alan Turing** guidò la progettazione della macchina elettromeccanica *Bombe* per decifrare il codice **Enigma**, prima di aprire nel **1950** il dibattito sull’intelligenza delle macchine con il celebre test che porta il suo nome.",
+            "Se una situazione ti sembra cifrata in questi giorni, non tirare a indovinare: cerca la chiave ricorrente con metodo e il messaggio diventerà chiarissimo."
+          ],
+          "storyHook": "Una situazione ti sembra un codice cifrato?",
+          "storyBody": "Fai come **Alan Turing** a Bletchley Park (**1939–1945**): cerca lo schema ricorrente e il messaggio si apre subito.",
+          "source": "Alan Turing, Computing Machinery and Intelligence (Mind, 1950) e lavori su Enigma a Bletchley Park (1939–1945); Britannica."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Con il Sole che passa in Toro il **20 aprile**, i ritmi si fanno più calmi, concreti e armoniosi: ottimo momento per guardare con occhi nuovi un luogo, un lavoro o un legame che frequenti ogni giorno.",
+            "Nel suo giardino di Giverny, tra il **1897 e il 1926**, **Claude Monet** dipinse circa duecentocinquanta tele dedicate allo stesso laghetto delle *Ninfee*: non per mancanza di soggetti, ma per dimostrare che basta il cambio della luce tra mattina e tramonto per trasformare completamente ciò che crediamo di conoscere a memoria.",
+            "Non serve scappare lontano per ritrovare meraviglia a fine aprile: guarda la tua giornata con una luce diversa e scoprirai colori nuovi."
+          ],
+          "storyHook": "Sole amico in Toro dal 20 aprile: calma e meraviglia!",
+          "storyBody": "Come **Claude Monet** con le *Ninfee* di Giverny, cambia luce allo sguardo e anche il quotidiano diventa nuovo.",
+          "source": "Claude Monet, ciclo delle Ninfee / Nymphéas (Giverny, 1897–1926), Musée de l'Orangerie, Parigi."
+        }
+      ]
     }
   ]
 }
