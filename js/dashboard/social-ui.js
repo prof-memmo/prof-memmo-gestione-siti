@@ -49,7 +49,9 @@
         fantaReleases: [],
         fantaCalendarLive: false,
         fantaFilter: 'all',
+        activeSubtab: 'queue',
         filterStatus: 'all',
+        filterCategory: 'all',
         editingPostId: null,
         editingExistingMedia: [],
         removedExistingMedia: [],
@@ -157,8 +159,15 @@
                 .social-btn-danger { background: #b91c1c; color: #ffffff; }
                 .social-btn-danger:hover:not(:disabled) { background: #991b1b; }
                 .social-filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-                .social-filter-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid #94a3b8; background: #ffffff; color: #1e293b; font-weight: 700; font-size: 0.82rem; cursor: pointer; min-height: 40px; }
+                .social-filter-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid #94a3b8; background: #ffffff; color: #1e293b; font-weight: 700; font-size: 0.82rem; cursor: pointer; min-height: 44px; }
                 .social-filter-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+                .social-subtab-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #cbd5e1; }
+                .social-subtab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-weight: 800; font-size: 0.9rem; cursor: pointer; min-height: 44px; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+                .social-subtab-btn:hover { background: #f1f5f9; }
+                .social-subtab-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+                .social-subtab-btn.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
+                .social-subtab-btn.active:hover { background: #1e40af; }
+                .social-subtab-panel.hidden { display: none !important; }
                 .social-preview-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
                 .social-media-thumb { width: 84px; height: 84px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; background: #0f172a; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
                 .social-media-thumb img, .social-media-thumb video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: cover; display: block; }
@@ -219,6 +228,17 @@
 
                 <div id="social-meta-status-banner" class="glass-panel" style="padding:14px 18px; margin-bottom:18px; display:none; border-left:4px solid #1d4ed8;"></div>
 
+                <!-- Sotto-tab interne Social (pronte per Oroscopo e future rubriche) -->
+                <div class="social-subtab-bar" id="social-subtab-bar" role="tablist" aria-label="Sezioni Social">
+                    <button type="button" class="social-subtab-btn active" data-subtab="queue" role="tab" aria-selected="true" aria-controls="social-subtab-panel-queue">
+                        <i class="fa-solid fa-calendar-check"></i> Pubblicazione &amp; Coda
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="horoscope" role="tab" aria-selected="false" aria-controls="social-subtab-panel-horoscope">
+                        <i class="fa-solid fa-moon"></i> Oroscopo
+                    </button>
+                </div>
+
+                <div id="social-subtab-panel-queue" class="social-subtab-panel" role="tabpanel">
                 <!-- KPI Summary Cards -->
                 <div class="social-kpi-grid">
                     <div class="glass-panel" style="padding:16px; border-left:4px solid #1d4ed8;">
@@ -405,6 +425,12 @@
                             <button type="button" class="social-filter-btn" data-filter="failed">Errori</button>
                         </div>
 
+                        <div class="social-filter-bar" id="social-category-filter-bar" aria-label="Filtro rubrica">
+                            <button type="button" class="social-filter-btn active" data-cat-filter="all">Tutte le rubriche</button>
+                            <button type="button" class="social-filter-btn" data-cat-filter="standard">Standard &amp; Fanta</button>
+                            <button type="button" class="social-filter-btn" data-cat-filter="oroscopo"><i class="fa-solid fa-moon"></i> Oroscopo</button>
+                        </div>
+
                         <div id="social-queue-list">
                             <div style="padding:24px; text-align:center; color:#475569; font-size:0.9rem;">
                                 Caricamento coda social...
@@ -412,9 +438,45 @@
                         </div>
                     </div>
                 </div>
+                </div>
+
+                <div id="social-subtab-panel-horoscope" class="social-subtab-panel hidden" role="tabpanel">
+                    <div id="social-horoscope-root">
+                        <div class="glass-panel" style="padding:28px; text-align:center;">
+                            <i class="fa-solid fa-moon" style="font-size:2rem; color:#3730a3; margin-bottom:10px; display:block;"></i>
+                            <h3 style="margin:0 0 8px 0; color:#0f172a; font-size:1.15rem; font-weight:800;">L'Oroscopo di Prof. Memmo</h3>
+                            <p style="margin:0; color:#475569; font-size:0.9rem;">
+                                Sezione predisposta e collegata alla coda Social. Il motore grafico e la gestione delle 24 uscite verranno attivati nei prossimi blocchi.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             `;
 
             this.syncFormatControls();
+        },
+
+        switchSubtab: function (subtabId) {
+            const target = subtabId === 'horoscope' ? 'horoscope' : 'queue';
+            this.activeSubtab = target;
+
+            const bar = document.getElementById('social-subtab-bar');
+            if (bar) {
+                bar.querySelectorAll('.social-subtab-btn').forEach(btn => {
+                    const isActive = btn.getAttribute('data-subtab') === target;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+            }
+
+            const panelQueue = document.getElementById('social-subtab-panel-queue');
+            const panelHoroscope = document.getElementById('social-subtab-panel-horoscope');
+            if (panelQueue) panelQueue.classList.toggle('hidden', target !== 'queue');
+            if (panelHoroscope) panelHoroscope.classList.toggle('hidden', target !== 'horoscope');
+
+            if (target === 'horoscope' && window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.init === 'function') {
+                window.SocialHoroscopeUI.init(this.posts);
+            }
         },
 
         bindFormEvents: function () {
@@ -426,6 +488,8 @@
             const btnCancelEdit = document.getElementById('btn-social-cancel-edit');
             const btnTestMeta = document.getElementById('btn-social-test-meta');
             const filterBar = document.getElementById('social-filter-bar');
+            const catFilterBar = document.getElementById('social-category-filter-bar');
+            const subtabBar = document.getElementById('social-subtab-bar');
             const fantaFilterBar = document.getElementById('social-fanta-filter-bar');
             const btnUnlinkFanta = document.getElementById('btn-social-unlink-fanta');
             const btnReverseMedia = document.getElementById('btn-social-reverse-media');
@@ -494,6 +558,23 @@
                     filterBar.querySelectorAll('.social-filter-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     this.renderQueue();
+                });
+            }
+            if (catFilterBar) {
+                catFilterBar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.social-filter-btn');
+                    if (!btn) return;
+                    this.filterCategory = btn.getAttribute('data-cat-filter') || 'all';
+                    catFilterBar.querySelectorAll('.social-filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    this.renderQueue();
+                });
+            }
+            if (subtabBar) {
+                subtabBar.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.social-subtab-btn');
+                    if (!btn) return;
+                    this.switchSubtab(btn.getAttribute('data-subtab') || 'queue');
                 });
             }
             if (fantaFilterBar) {
@@ -774,6 +855,9 @@
                     this.updateStats();
                     this.renderQueue();
                     this.renderFantaCalendar();
+                    if (window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.onSocialPostsUpdated === 'function') {
+                        window.SocialHoroscopeUI.onSocialPostsUpdated(this.posts);
+                    }
                 },
                 err => {
                     const list = document.getElementById('social-queue-list');
@@ -931,6 +1015,9 @@
         startEdit: function (postId) {
             const post = this.posts.find(p => p.id === postId);
             if (!post) return;
+            if (this.activeSubtab !== 'queue') {
+                this.switchSubtab('queue');
+            }
 
             this.editingPostId = post.id;
             this.editingExistingMedia = Array.isArray(post.media) ? post.media.slice() : [];
@@ -1036,6 +1123,9 @@
         prepareFantaReel: function (releaseId) {
             const rel = this.fantaReleases.find(r => r.id === releaseId);
             if (!rel) return;
+            if (this.activeSubtab !== 'queue') {
+                this.switchSubtab('queue');
+            }
 
             const existingPost = this.posts.find(p => p.fantaReleaseId === releaseId);
             if (existingPost && existingPost.status !== 'published') {
@@ -1305,8 +1395,11 @@
             if (!listEl) return;
 
             const filtered = this.posts.filter(p => {
-                if (this.filterStatus === 'all') return true;
-                return p.status === this.filterStatus;
+                if (this.filterStatus !== 'all' && p.status !== this.filterStatus) return false;
+                const isHoroscope = p.category === 'oroscopo' || !!p.horoscopeEditionId;
+                if (this.filterCategory === 'oroscopo' && !isHoroscope) return false;
+                if (this.filterCategory === 'standard' && isHoroscope) return false;
+                return true;
             });
 
             if (countEl) {
@@ -1359,6 +1452,10 @@
                     ? ' &bull; <span style="color:#065f46; font-weight:700;">Storage pulito</span>'
                     : '';
 
+                const categoryBadgeHtml = (post.category === 'oroscopo' || post.horoscopeEditionId)
+                    ? '<span class="social-badge" style="background:#eef2ff; color:#3730a3; border-color:#c7d2fe;"><i class="fa-solid fa-moon"></i> Oroscopo</span>'
+                    : '';
+
                 return `
                     <div class="social-queue-card">
                         <div class="social-queue-main">
@@ -1371,6 +1468,7 @@
                                     <span class="social-badge" style="background:#f1f5f9; color:#0f172a; border-color:#cbd5e1;">
                                         <i class="fa-solid ${fmt.icon}"></i> ${fmt.label}
                                     </span>
+                                    ${categoryBadgeHtml}
                                     ${platformsHtml}
                                 </div>
                                 <div style="font-weight:800; color:#0f172a; font-size:0.98rem; margin-bottom:4px; word-break:break-word;">
