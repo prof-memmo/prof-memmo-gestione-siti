@@ -5,4 +5,5 @@
 .env.*
 .runtimeconfig.json
 js/config/
+.DS_Store
 
