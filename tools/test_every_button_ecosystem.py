@@ -28,6 +28,7 @@ LIVE_SITES = [
     ("Sito Vetrina - Giochi", "https://prof-memmo.github.io/games/giochi.html"),
     ("Sito Vetrina - Prezzi", "https://prof-memmo.github.io/games/prezzi.html"),
     ("Sito Vetrina - Accedi", "https://prof-memmo.github.io/games/accedi.html"),
+    ("Sito Vetrina - Parla con Me", "https://prof-memmo.github.io/games/parla-con-me.html"),
     ("FantaLetteratura", "https://prof-memmo.github.io/fantaletteratura/"),
     ("La Rotta degli Eroi", "https://prof-memmo.github.io/la-rotta-degli-eroi/"),
     ("La Corte della Commedia", "https://prof-memmo.github.io/la-corte-della-commedia/"),
@@ -36,7 +37,7 @@ LIVE_SITES = [
     ("Ops! Storia", "https://prof-memmo.github.io/ops-storia/"),
     ("HistoryGram", "https://prof-memmo.github.io/historygram/"),
     ("La Ruota Geografica", "https://prof-memmo.github.io/la-ruota-geografica/"),
-    ("Supplenze App", "https://prof-memmo.github.io/supplenze-app/")
+    ("15 Minuti di Laboratorio", "https://prof-memmo.github.io/quindici-minuti-scrittura/")
 ]
 
 LOCAL_SITES = [
@@ -47,6 +48,8 @@ LOCAL_SITES = [
     ("L'Oratore", f"file://{BASE_LOCAL}/l-oratore/index.html"),
     ("HistoryGram", f"file://{BASE_LOCAL}/historygram/index.html"),
     ("La Ruota Geografica", f"file://{BASE_LOCAL}/la-ruota-geografica/index.html"),
+    ("15 Minuti di Laboratorio", f"file://{BASE_LOCAL}/quindici-minuti-scrittura/index.html"),
+    ("Sito Vetrina - Parla con Me", f"file://{BASE_LOCAL}/prof-memmo-games/parla-con-me.html"),
     ("Hub Admin - Portale", f"file://{BASE_LOCAL}/prof-memmo-admin-gestione-generale/portal.html"),
     ("Sito Vetrina - Home", f"file://{BASE_LOCAL}/prof-memmo-games/index.html"),
     ("Sito Vetrina - Giochi", f"file://{BASE_LOCAL}/prof-memmo-games/giochi.html"),

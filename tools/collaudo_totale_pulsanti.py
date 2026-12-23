@@ -48,6 +48,18 @@ ECOSYSTEM = [
         "preview": "https://prof-memmo.github.io/games/preview/quaderno-alternativo.html"
     },
     {
+        "id": "parla_con_me",
+        "name": "Parla con Me - Italiano L2",
+        "live": "https://prof-memmo.github.io/games/parla-con-me.html",
+        "preview": "https://prof-memmo.github.io/games/preview/parla-con-me.html"
+    },
+    {
+        "id": "quindici_minuti_dettagli",
+        "name": "Scheda Dettagli 15 Minuti di Laboratorio",
+        "live": "https://prof-memmo.github.io/games/quindici-minuti-scrittura-dettagli.html",
+        "preview": "https://prof-memmo.github.io/games/preview/quindici-minuti-scrittura-dettagli.html"
+    },
+    {
         "id": "corte",
         "name": "La Corte della Commedia",
         "live": "https://prof-memmo.github.io/la-corte-della-commedia/",
@@ -94,6 +106,12 @@ ECOSYSTEM = [
         "name": "La Ruota Geografica",
         "live": "https://prof-memmo.github.io/la-ruota-geografica/",
         "preview": "https://prof-memmo.github.io/la-ruota-geografica/preview/"
+    },
+    {
+        "id": "quindici_minuti_scrittura",
+        "name": "15 Minuti di Laboratorio",
+        "live": "https://prof-memmo.github.io/quindici-minuti-scrittura/",
+        "preview": "https://prof-memmo.github.io/quindici-minuti-scrittura/preview/"
     }
 ]
 
@@ -343,7 +361,9 @@ def run_game_guard_suite(browser, screenshots_dir):
         {"name": "L'Oratore", "url": "https://prof-memmo.github.io/l-oratore/preview/", "slug": "oratore"},
         {"name": "Ops! Storia", "url": "https://prof-memmo.github.io/ops-storia/preview/", "slug": "ops"},
         {"name": "HistoryGram", "url": "https://prof-memmo.github.io/historygram/preview/", "slug": "historygram"},
-        {"name": "La Ruota Geografica", "url": "https://prof-memmo.github.io/la-ruota-geografica/preview/", "slug": "ruota"}
+        {"name": "La Ruota Geografica", "url": "https://prof-memmo.github.io/la-ruota-geografica/preview/", "slug": "ruota"},
+        {"name": "Parla con Me", "url": "https://prof-memmo.github.io/games/preview/parla-con-me.html", "slug": "parla-con-me"},
+        {"name": "15 Minuti di Laboratorio", "url": "https://prof-memmo.github.io/quindici-minuti-scrittura/preview/", "slug": "quindici-minuti-scrittura"}
     ]
 
     tests = []

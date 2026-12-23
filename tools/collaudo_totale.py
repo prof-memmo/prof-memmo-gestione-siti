@@ -46,6 +46,8 @@ PAGES_TO_TEST = [
     ("Sito Vetrina - Accedi", "https://prof-memmo.github.io/games/accedi.html"),
     ("Sito Vetrina - Quaderno Reader", "https://prof-memmo.github.io/games/quaderno-reader.html"),
     ("Sito Vetrina - Quaderno Dettagli", "https://prof-memmo.github.io/games/quaderno-alternativo.html"),
+    ("Sito Vetrina - Parla con Me", "https://prof-memmo.github.io/games/parla-con-me.html"),
+    ("Sito Vetrina - 15 Minuti Dettagli", "https://prof-memmo.github.io/games/quindici-minuti-scrittura-dettagli.html"),
     ("FantaLetteratura", "https://prof-memmo.github.io/fantaletteratura/"),
     ("La Rotta degli Eroi", "https://prof-memmo.github.io/la-rotta-degli-eroi/"),
     ("La Corte della Commedia", "https://prof-memmo.github.io/la-corte-della-commedia/"),
@@ -53,7 +55,8 @@ PAGES_TO_TEST = [
     ("L'Oratore", "https://prof-memmo.github.io/l-oratore/"),
     ("Ops! Storia", "https://prof-memmo.github.io/ops-storia/"),
     ("HistoryGram", "https://prof-memmo.github.io/historygram/"),
-    ("La Ruota Geografica", "https://prof-memmo.github.io/la-ruota-geografica/")
+    ("La Ruota Geografica", "https://prof-memmo.github.io/la-ruota-geografica/"),
+    ("15 Minuti di Laboratorio", "https://prof-memmo.github.io/quindici-minuti-scrittura/")
 ]
 
 DEAD_DOMAINS = [
@@ -386,6 +389,10 @@ async def run_livello_2_user_journey(active_code):
         ("quaderno_reader", "https://prof-memmo.github.io/games/preview/quaderno-reader.html" if is_preview else "https://prof-memmo.github.io/games/quaderno-reader.html"),
         ("quaderno-alternativo", "https://prof-memmo.github.io/games/preview/quaderno-alternativo.html" if is_preview else "https://prof-memmo.github.io/games/quaderno-alternativo.html"),
         ("quaderno", "https://prof-memmo.github.io/games/preview/quaderno-alternativo.html" if is_preview else "https://prof-memmo.github.io/games/quaderno-alternativo.html"),
+        ("parla-con-me", "https://prof-memmo.github.io/games/preview/parla-con-me.html" if is_preview else "https://prof-memmo.github.io/games/parla-con-me.html"),
+        ("parla_con_me", "https://prof-memmo.github.io/games/preview/parla-con-me.html" if is_preview else "https://prof-memmo.github.io/games/parla-con-me.html"),
+        ("quindici-minuti-scrittura", "https://prof-memmo.github.io/quindici-minuti-scrittura/preview/" if is_preview else "https://prof-memmo.github.io/quindici-minuti-scrittura/"),
+        ("quindici_minuti_scrittura", "https://prof-memmo.github.io/quindici-minuti-scrittura/preview/" if is_preview else "https://prof-memmo.github.io/quindici-minuti-scrittura/"),
         ("prezzi", "https://prof-memmo.github.io/games/preview/prezzi.html" if is_preview else "https://prof-memmo.github.io/games/prezzi.html"),
         ("profilo", "https://prof-memmo.github.io/games/preview/profilo.html" if is_preview else "https://prof-memmo.github.io/games/profilo.html")
     ]
@@ -539,6 +546,10 @@ async def run_livello_2_user_journey(active_code):
                     ("view-welcome", "Home"),
                     ("view-regolamento", "Regolamento"),
                     ("view-tabellone", "Tabellone")
+                ]),
+                ("15 Minuti di Laboratorio", f"{'https://prof-memmo.github.io/quindici-minuti-scrittura/preview/' if is_preview else 'https://prof-memmo.github.io/quindici-minuti-scrittura/'}", [
+                    ("view-welcome", "Home"),
+                    ("view-regolamento", "Regolamento")
                 ])
             ]
 

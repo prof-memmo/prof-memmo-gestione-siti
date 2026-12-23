@@ -1,14 +1,14 @@
 # REGOLE OPERATIVE DI SICUREZZA PER L'ECOSISTEMA PROF. MEMMO
-# Versione 2.4 - Consolidata, Blindata e Armonizzata (27 Ottobre 2026)
+# Versione 2.6 - Consolidata, Blindata e Armonizzata (21 Dicembre 2026)
 
 Tutti gli agenti AI e i programmatori che operano sui repository dell'Ecosistema Prof. Memmo DEVONO rispettare rigorosamente le seguenti regole inderogabili.
 
 ---
 
-### AMBITO E PERIMETRO UFFICIALE DELL'ECOSISTEMA (I 10 REPOSITORY CANONICI)
-L'Ecosistema didattico e gestionale di Prof. Memmo è costituito esclusivamente dai seguenti 10 progetti ufficiali:
-1. **prof-memmo-gestione-siti** (Hub Admin di Gestione e Portale Operativo)
-2. **games** (Portale Vetrina, Catalogo Giochi e Accesso Unificato)
+### AMBITO E PERIMETRO UFFICIALE DELL'ECOSISTEMA (GLI 11 REPOSITORY CANONICI)
+L'Ecosistema didattico e gestionale di Prof. Memmo è costituito esclusivamente dai seguenti 11 progetti ufficiali:
+1. **prof-memmo-gestione-siti** (Hub Admin di Gestione, Portale Operativo SSO, Salute e Social Hub)
+2. **games** (Portale Vetrina, Catalogo Giochi, Accesso Unificato e Web-App integrate: *Il mio Quaderno Alternativo* `quaderno-reader.html` e *Parla con Me — Italiano L2* `parla-con-me.html`)
 3. **fantaletteratura** (FantaLetteratura)
 4. **la-rotta-degli-eroi** (La Rotta degli Eroi)
 5. **la-corte-della-commedia** (La Corte della Commedia)
@@ -17,6 +17,9 @@ L'Ecosistema didattico e gestionale di Prof. Memmo è costituito esclusivamente 
 8. **l-oratore** (L'Oratore)
 9. **historygram** (HistoryGram)
 10. **la-ruota-geografica** (La Ruota Geografica)
+11. **quindici-minuti-scrittura** (15 Minuti di Laboratorio — Grammatica & Scrittura)
+
+*(Nota: il repository root `prof-memmo.github.io` ospita unicamente la copertina SEO statica di ingresso al Portale Giochi, senza logica applicativa né backend.)*
 
 > [!IMPORTANT]
 > Applicazioni organizzative separate (es. **Supplenze App**) sono strumenti autonomi a destinazione d'uso differente, non fanno parte dell'ecosistema giochi e materiali didattici e sono tassativamente escluse dagli audit globali, dalle metriche didattiche e dalle pipeline di rilascio dell'ecosistema.
@@ -86,10 +89,10 @@ Prima di considerare conclusa qualsiasi modifica e prima di effettuare il push s
 ---
 
 ### ART. 8 - PROTOCOLLO DI COLLAUDO OBBLIGATORIO A 3 LIVELLI DELL'ECOSISTEMA (TARGET CANALE PREVIEW)
-Prima di considerare conclusa qualsiasi sessione di lavoro o rilascio, è fatto obbligo inderogabile di eseguire la scansione automatica di integrità sui **10 ambienti `/preview/` dell'Ecosistema Prof. Memmo** secondo il protocollo a 3 livelli:
+Prima di considerare conclusa qualsiasi sessione di lavoro o rilascio, è fatto obbligo inderogabile di eseguire la scansione automatica di integrità sugli **11 repository canonici e web-app interne (`parla-con-me.html`, `quaderno-reader.html`) negli ambienti `/preview/` dell'Ecosistema Prof. Memmo** secondo il protocollo a 3 livelli:
 
 1. **LIVELLO 1: AUDIT DI RETE & ASSET SUL CANALE PREVIEW (ZERO-404 / 500)**:
-   - **Target Obbligatorio Preview**: La scansione di rete automatica (`tools/audit_ecosistema.py`) deve validare primariamente gli ambienti `https://prof-memmo.github.io/<progetto>/preview/` dei 10 siti dell'ecosistema (con opzione `--live` per verifiche post-rilascio).
+   - **Target Obbligatorio Preview**: La scansione di rete automatica (`tools/audit_ecosistema.py`) deve validare primariamente gli ambienti `https://prof-memmo.github.io/<progetto>/preview/` degli 11 siti e delle web-app interne dell'ecosistema (con opzione `--live` per verifiche post-rilascio).
    - **Zero 404 / 500 / 503**: Ogni singolo foglio di stile CSS, script JS, font web, immagine, logo, video e manifest collegato alle pagine deve rispondere con HTTP 200 OK.
    - **Coerenza di radice e URL Encoding**: Nessun percorso di immagine o video può contenere spazi grezzi o apici conflittuali negli attributi HTML (devono essere codificati con `%20` o normalizzati a livello di filesystem).
 
@@ -214,6 +217,10 @@ Valido tassativamente per tutte le applicazioni e siti presenti e futuri dell'Ec
      2. **Menù a Tendina Profilo (User Dropdown)**: logica di autenticazione Firebase, SSO, lettura avatar e switch di ruolo.
      3. **Footer Istituzionale di Copyright Patamu**: altezza fissa esatta a 52px, modali legali condivise.
      4. **Meccaniche di Gioco Collaudate** e schermate di partita a turni validate.
+     5. **Web-App Didattiche Integrate (*Parla con Me — Italiano L2* e *Il mio Quaderno Alternativo*)**: struttura schede zero-scroll desktop/tablet, traduzioni 6 lingue (incluso RTL arabo), penna/gomma LIM, hotspot V/F e moduli additivi (`parla-con-me-extra.js`).
+     6. **15 Minuti di Laboratorio (`quindici-minuti-scrittura`)**: percorsi Modulo 0 e Classi I–III (560 giornate), Variante Sfida +, corsivo scolastico e stampa A4 su foglio singolo.
+     7. **Moduli Hub Admin Stabilizzati**: telemetria e sensori **Salute** (`shared/hub-salute.js`), modulo **Social (IG & FB)** con Meta Graph API, Gestione Rilasci e Co-Docenti.
+     8. **Prove Ragionate Auto-Corrette nei Giochi** (*FantaLetteratura*, *La Rotta degli Eroi*, *La Corte della Commedia*): domande di situazione, *Difendi*, *Filo Rosso & Intruso*, versi e terzine con valutazione 100% automatica.
 2. **Divieto Assoluto di Modifica Diretta (Freeze Lock)**:
    - È fatto divieto assoluto all'agente di modificare, rifattorizzare, applicare pezze o alterare il codice di un componente congelato, anche in presenza di segnalazioni di anomalie o dubbi dell'utente.
 3. **Obbligo di Arresto in Read-Only e Notifica Preventiva di Congelamento**:

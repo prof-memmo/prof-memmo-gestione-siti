@@ -30,6 +30,9 @@ TARGET_PAGES_PREVIEW = [
     ("Sito Vetrina - Prezzi (Preview)", "https://prof-memmo.github.io/games/preview/prezzi.html"),
     ("Sito Vetrina - Profilo (Preview)", "https://prof-memmo.github.io/games/preview/profilo.html"),
     ("Sito Vetrina - Accedi (Preview)", "https://prof-memmo.github.io/games/preview/accedi.html"),
+    ("Sito Vetrina - Quaderno Reader (Preview)", "https://prof-memmo.github.io/games/preview/quaderno-reader.html"),
+    ("Sito Vetrina - Parla con Me (Preview)", "https://prof-memmo.github.io/games/preview/parla-con-me.html"),
+    ("Sito Vetrina - 15 Minuti Dettagli (Preview)", "https://prof-memmo.github.io/games/preview/quindici-minuti-scrittura-dettagli.html"),
     ("FantaLetteratura (Preview)", "https://prof-memmo.github.io/fantaletteratura/preview/"),
     ("Palestra di Riflessione (Preview)", "https://prof-memmo.github.io/palestra-di-riflessione/preview/"),
     ("La Rotta degli Eroi (Preview)", "https://prof-memmo.github.io/la-rotta-degli-eroi/preview/"),
@@ -37,7 +40,8 @@ TARGET_PAGES_PREVIEW = [
     ("L'Oratore (Preview)", "https://prof-memmo.github.io/l-oratore/preview/"),
     ("Ops! Storia (Preview)", "https://prof-memmo.github.io/ops-storia/preview/"),
     ("HistoryGram (Preview)", "https://prof-memmo.github.io/historygram/preview/"),
-    ("La Ruota Geografica (Preview)", "https://prof-memmo.github.io/la-ruota-geografica/preview/")
+    ("La Ruota Geografica (Preview)", "https://prof-memmo.github.io/la-ruota-geografica/preview/"),
+    ("15 Minuti di Laboratorio (Preview)", "https://prof-memmo.github.io/quindici-minuti-scrittura/preview/")
 ]
 
 # Elenco Canale Live (Produzione post-rilascio)
@@ -49,6 +53,9 @@ TARGET_PAGES_LIVE = [
     ("Sito Vetrina - Prezzi (Live)", "https://prof-memmo.github.io/games/prezzi.html"),
     ("Sito Vetrina - Profilo (Live)", "https://prof-memmo.github.io/games/profilo.html"),
     ("Sito Vetrina - Accedi (Live)", "https://prof-memmo.github.io/games/accedi.html"),
+    ("Sito Vetrina - Quaderno Reader (Live)", "https://prof-memmo.github.io/games/quaderno-reader.html"),
+    ("Sito Vetrina - Parla con Me (Live)", "https://prof-memmo.github.io/games/parla-con-me.html"),
+    ("Sito Vetrina - 15 Minuti Dettagli (Live)", "https://prof-memmo.github.io/games/quindici-minuti-scrittura-dettagli.html"),
     ("FantaLetteratura (Live)", "https://prof-memmo.github.io/fantaletteratura/"),
     ("Palestra di Riflessione (Live)", "https://prof-memmo.github.io/palestra-di-riflessione/"),
     ("La Rotta degli Eroi (Live)", "https://prof-memmo.github.io/la-rotta-degli-eroi/"),
@@ -56,7 +63,8 @@ TARGET_PAGES_LIVE = [
     ("L'Oratore (Live)", "https://prof-memmo.github.io/l-oratore/"),
     ("Ops! Storia (Live)", "https://prof-memmo.github.io/ops-storia/"),
     ("HistoryGram (Live)", "https://prof-memmo.github.io/historygram/"),
-    ("La Ruota Geografica (Live)", "https://prof-memmo.github.io/la-ruota-geografica/")
+    ("La Ruota Geografica (Live)", "https://prof-memmo.github.io/la-ruota-geografica/"),
+    ("15 Minuti di Laboratorio (Live)", "https://prof-memmo.github.io/quindici-minuti-scrittura/")
 ]
 
 HEADERS = {
