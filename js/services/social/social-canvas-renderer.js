@@ -6,8 +6,26 @@
 (function () {
     'use strict';
 
-    const FONT_SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-    const FONT_TITLE = '"Arial Narrow", "Helvetica Neue", Arial, sans-serif';
+    const FONT_SANS = '"Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    const FONT_TITLE = '"Fredoka", "Nunito", Arial, sans-serif';
+
+    let fontsLoadedPromise = null;
+    function ensureFontsLoaded() {
+        if (fontsLoadedPromise) return fontsLoadedPromise;
+        if (typeof document === 'undefined' || !document.fonts || typeof document.fonts.load !== 'function') {
+            fontsLoadedPromise = Promise.resolve();
+            return fontsLoadedPromise;
+        }
+        fontsLoadedPromise = Promise.all([
+            document.fonts.load('700 68px "Fredoka"'),
+            document.fonts.load('600 44px "Fredoka"'),
+            document.fonts.load('600 36px "Nunito"'),
+            document.fonts.load('700 36px "Nunito"'),
+            document.fonts.load('800 36px "Nunito"'),
+            document.fonts.load('italic 600 36px "Nunito"')
+        ]).then(() => document.fonts.ready).catch(() => {});
+        return fontsLoadedPromise;
+    }
 
     const PALETTES = {
         pearl: {
@@ -357,6 +375,7 @@
      * 1. Copertina Carosello Parte 1 o Parte 2 (1080x1350, 4:5)
      */
     async function renderHoroscopeCover(edition, partNumber, opts) {
+        await ensureFontsLoaded();
         const part = Number(partNumber) === 2 ? 2 : 1;
         const palette = getPalette((opts && opts.palette) || (edition && edition.palette) || 'pearl');
         const canvas = createCanvas(1080, 1350);
@@ -422,6 +441,7 @@
      * 2. Slide Segno del Carosello (1080x1350, 4:5) — zero linea, logo SVG, testo giustificato ricco, logo Prof. Memmo
      */
     async function renderHoroscopeSignSlide(edition, signData, opts) {
+        await ensureFontsLoaded();
         const palette = getPalette((opts && opts.palette) || (edition && edition.palette) || 'pearl');
         const meta = getSignMeta(signData && signData.id);
         const signName = (signData && signData.name) || meta.name;
@@ -488,6 +508,7 @@
      * 3. Storia Segno "Assaggio rapido" (1080x1920, 9:16) — leggibile in 3 secondi, safe zone IG/FB
      */
     async function renderHoroscopeStorySign(edition, signData, opts) {
+        await ensureFontsLoaded();
         const palette = getPalette((opts && opts.palette) || (edition && edition.palette) || 'pearl');
         const meta = getSignMeta(signData && signData.id);
         const signName = (signData && signData.name) || meta.name;
@@ -572,6 +593,7 @@
      * 4. Storia 4 Invito ultra-semplice (1080x1920, 9:16) — senza lista dei 12 segni, pulitissima
      */
     async function renderHoroscopeStoryInvite(edition, opts) {
+        await ensureFontsLoaded();
         const palette = getPalette((opts && opts.palette) || (edition && edition.palette) || 'pearl');
         const periodShort = (edition && edition.periodShort) || (edition && edition.periodLabel) || '1–15 Gennaio';
 

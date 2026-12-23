@@ -2961,6 +2961,746 @@
           "source": "Man Ray (Emmanuel Radnitzky), nascita 27 agosto 1890 (Filadelfia); Champs délicieux / rayogrammi (Parigi, 1922), MoMA."
         }
       ]
+    },
+    {
+      "id": "oro_2027_09a",
+      "year": 2027,
+      "month": 9,
+      "half": 1,
+      "periodLabel": "1–15 Settembre 2027",
+      "periodShort": "1–15 Settembre",
+      "publishDate": "2027-09-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Sole e Giove in Vergine sostengono metodo e ripartenza; Marte in Bilancia invita alla diplomazia; Luna Piena in Pesci (Luna del Raccolto) il 15 settembre e Urano retrogrado in Gemelli dal 15 settembre; Saturno retrogrado in Ariete.",
+      "storySigns": [
+        "ariete",
+        "bilancia",
+        "capricorno"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Settembre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nRipartenza di settembre con Sole e Giove in Vergine fino alla Luna Piena del Raccolto del 15: da Lev Tolstoj a Dvořák, da Roald Dahl a Cesare Pavese, Freddie Mercury e Alexander von Humboldt.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale buon proposito porti in questa ripartenza 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Settembre #Letteratura #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Settembre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 settembre: da Caspar David Friedrich a Luigi Galvani, da Nellie Bly a Renzo Piano, John Cage e Andrea Mantegna, sei storie vere per ricominciare con slancio.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra questi sei racconti ti somiglia di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Con **Saturno retrogrado nel tuo segno** e il Sole in Vergine, la ripresa di settembre non premia gli strappi ma la costanza quotidiana: meglio costruire una pagina buona al giorno che pretendere subito l’intero capitolo.",
+            "Il **9 settembre 1828** nasceva a Jasnaja Poljana **Lev Tolstoj**, che riscrisse e corresse *Guerra e pace* (**1869**) più volte prima di ritenerlo compiuto, alternando la scrittura al lavoro nei campi e alla scuola gratuita per i figli dei contadini.",
+            "Ricomincia con il passo lungo delle grandi opere: una routine semplice e ben tenuta ti darà più energia di mille sprint improvvisati."
+          ],
+          "storyHook": "Settembre riparte: vince la costanza, non lo scatto!",
+          "storyBody": "Come **Lev Tolstoj** (nato il **9 settembre 1828**), costruisci il tuo progetto una pagina solida al giorno.",
+          "source": "Lev Tolstoj, Guerra e pace (1869); nascita 9 settembre 1828 (Jasnaja Poljana), Enciclopedia Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "**Sole e Giove in trigono dalla Vergine** ti regalano uno degli inizi di settembre più concreti e fecondi dell’anno: le idee maturate in estate chiedono ora una forma chiara, tangibile e armoniosa.",
+            "L’**8 settembre 1841** nasceva in Boemia **Antonín Dvořák**, figlio di un locandiere, che nel **1893** trasformò i canti ascoltati negli Stati Uniti nella celebre *Sinfonia n. 9 «Dal Nuovo Mondo»*, unendo radici popolari e architettura orchestrale impeccabile.",
+            "Metti subito in musica i tuoi progetti d’autunno: la tua forza nasce proprio dal fondere esperienza concreta e orizzonti nuovi."
+          ],
+          "storyHook": "Sole e Giove amici: un inizio settembre fertilissimo!",
+          "storyBody": "Come **Antonín Dvořák** (nato l’**8 settembre 1841**), trasforma le tue radici in una sinfonia nuova.",
+          "source": "Antonín Dvořák, Sinfonia n. 9 in mi minore op. 95 (1893); nascita 8 settembre 1841 (Nelahozeves), Britannica."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Mentre **Urano nel tuo segno** si prepara alla sosta retrograda del **15 settembre** e il Sole in Vergine ti chiede più ordine, la soluzione non è spegnere la fantasia ma darle una scrivania precisa in cui lavorare ogni giorno.",
+            "Il **13 settembre 1916** nasceva **Roald Dahl**: per scrivere capolavori come *La fabbrica di cioccolato* (**1964**) e *Matilde* (**1988**) si ritirava ogni mattina nel suo piccolo capanno in giardino con matite gialle già temperate e un blocco giallo sulle ginocchia.",
+            "Ritagliati un angolo fisso senza distrazioni per due ore al giorno: vedrai che la tua immaginazione renderà il doppio."
+          ],
+          "storyHook": "Tante idee in circolo? Dagli una scrivania fissa!",
+          "storyBody": "Come **Roald Dahl** (nato il **13 settembre 1916**), proteggi il tuo spazio creativo con piccoli rituali quotidiani.",
+          "source": "Roald Dahl, Charlie and the Chocolate Factory (1964) e Matilda (1988); nascita 13 settembre 1916, Roald Dahl Museum."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "I primi giorni di settembre scorrono dolci e ordinati grazie al **sestile di Sole e Giove in Vergine**, culminando nella **Luna Piena in Pesci del 15 settembre**, che riaccende la tua sensibilità e il desiderio di chiudere bene un ciclo.",
+            "Il **9 settembre 1908** nasceva nelle Langhe **Cesare Pavese**, autore de *La luna e i falò* (**1950**), che nelle sue pagine mostrò quanto tornare nei luoghi della memoria serva a capire davvero chi siamo diventati.",
+            "Usa la Luna del Raccolto del 15 per fare un bilancio affettuoso: tieni stretto ciò che ti nutre e lascia indietro ciò che appartiene a un’altra stagione."
+          ],
+          "storyHook": "Luna Piena amica il 15 settembre: tempo di bilanci veri.",
+          "storyBody": "Come **Cesare Pavese** (nato il **9 settembre 1908**), rileggi le tue radici per scegliere la strada di domani.",
+          "source": "Cesare Pavese, La luna e i falò (Torino, Einaudi, 1950); nascita 9 settembre 1908 (Santo Stefano Belbo), Treccani."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Chiusa la tua stagione solare, settembre sposta l’attenzione sulle risorse pratiche e sul mestiere: con **Marte in Bilancia** hai carisma a sufficienza per convincere gli altri, a patto di curare la tecnica dietro le quinte.",
+            "Il **5 settembre 1946** nasceva a Zanzibar **Freddie Mercury**: nel **1975** insistette per registrare *Bohemian Rhapsody* sovrapponendo per settimane decine di tracce vocali in studio, trasformando un’intuizione teatrale in uno dei brani più celebri del secolo.",
+            "Non accontentarti del primo applauso: rifinisci i dettagli tecnici con la stessa passione con cui sali sul palco."
+          ],
+          "storyHook": "Carisma sì, ma il vero segreto è la cura in studio!",
+          "storyBody": "Come **Freddie Mercury** (nato il **5 settembre 1946**), unisci audacia scenica e lavoro certosino sui dettagli.",
+          "source": "Freddie Mercury (Farrokh Bulsara), nascita 5 settembre 1946 (Zanzibar); registrazione Bohemian Rhapsody (1975), Britannica."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Buon compleanno! **Sole e Giove nel tuo segno** illuminano questa prima metà di settembre con lucidità e apertura, mentre la **Luna Piena opposta in Pesci del 15 settembre** ti invita ad ascoltare anche il punto di vista di chi ti è vicino.",
+            "Il **14 settembre 1769** nasceva a Berlino **Alexander von Humboldt**, naturalista e geografo che nel monumentale *Kosmos* (**1845**) descrisse la Terra come una rete vivente interconnessa, anticipando di oltre un secolo il pensiero ecologico moderno.",
+            "Questo compleanno ti chiede una visione ampia: collega i dati precisi che sai raccogliere in un disegno più grande e coraggioso."
+          ],
+          "storyHook": "Sole e Giove nel segno: allarga lo sguardo sul tuo anno!",
+          "storyBody": "Come **Alexander von Humboldt** (nato il **14 settembre 1769**), unisci precisione dei dati e visione d’insieme.",
+          "source": "Alexander von Humboldt, Kosmos (1845–1862); nascita 14 settembre 1769 (Berlino), Enciclopedia Treccani."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Con **Marte nel tuo segno** hai una carica insolita e una voglia concreta di decidere, mentre il Sole in Vergine alle tue spalle ti consiglia una breve pausa contemplativa prima del tuo compleanno e dell’Equinozio.",
+            "Il **5 settembre 1774** nasceva a Greifswald **Caspar David Friedrich**, che nel celebre *Viandante sul mare di nebbia* (**1818**) scelse di dipingere il protagonista di spalle davanti alle vette, trasformando il silenzio dello sguardo in una forma potentissima di presenza.",
+            "Concediti un momento in quota per osservare il panorama prima di agire: quando il quadro è nitido, la tua mossa sarà impeccabile."
+          ],
+          "storyHook": "Marte nel segno ti dà slancio: prima guarda l’orizzonte!",
+          "storyBody": "Come **Caspar David Friedrich** (nato il **5 settembre 1774**), prenditi un istante di quiete per vedere lontano.",
+          "source": "Caspar David Friedrich, Der Wanderer über dem Nebelmeer (c. 1818, Hamburger Kunsthalle); nascita 5 settembre 1774."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Sole e Giove in sestile dalla Vergine favoriscono alleanze intelligenti, e la **Luna Piena in Pesci del 15 settembre** accende il tuo intuito su un dettaglio che agli altri è passato completamente inosservato.",
+            "Il **9 settembre 1737** nasceva a Bologna **Luigi Galvani**, medico e fisico che osservando una contrazione imprevista nei muscoli delle rane pubblicò il *De viribus electricitatis* (**1791**), aprendo il dibattito scientifico sull’elettricità e la neurofisiologia.",
+            "Fidati della tua capacità di notare la scintilla nascosta: un’osservazione che sembra marginale può aprire la pista migliore dell’autunno."
+          ],
+          "storyHook": "Luna Piena amica il 15: occhio al dettaglio invisibile!",
+          "storyBody": "Come **Luigi Galvani** (nato il **9 settembre 1737**), non ignorare una piccola anomalia: può svelare una grande scoperta.",
+          "source": "Luigi Galvani, De viribus electricitatis in motu musculari (Bologna, 1791); nascita 9 settembre 1737, Treccani."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Il Sole e Giove in Vergine ti mettono sotto i riflettori sul piano degli obiettivi: settembre chiede risultati verificabili, ma **Marte in Bilancia** ti aiuta a trovare compagni di viaggio pronti a scommettere sulle tue idee.",
+            "Nel **1889–1890** la giornalista americana **Nellie Bly** (Elizabeth Cochrane) convinse il *New York World* a finanziare il suo giro del mondo in solitaria con un solo bagaglio a mano, completandolo in **72 giorni** e dimostrando che il coraggio funziona ancora meglio con tabelle di marcia precise.",
+            "Viaggia leggero ma con un itinerario chiaro: stupirai chi pensava che il tuo traguardo fosse troppo ambizioso."
+          ],
+          "storyHook": "Obiettivi alti a settembre: viaggia leggero ma puntuale!",
+          "storyBody": "Come **Nellie Bly** nel suo giro del mondo in **72 giorni** (**1889–1890**), unisci spirito d’avventura e precisione.",
+          "source": "Nellie Bly (Elizabeth Cochrane), Around the World in Seventy-Two Days (New York, 1890); Library of Congress."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Bellissimo **trigono di Terra** con Sole e Giove in Vergine: settembre apre finestre di crescita, formazione e progetti di respiro internazionale, purché tu non ti lasci irrigidire da qualche tensione passeggera con Marte in Bilancia.",
+            "Il **14 settembre 1937** nasceva a Genova **Renzo Piano**, architetto premio Pritzker che dal **Centre Pompidou** di Parigi (**1977**) in poi ha progettato edifici capaci di unire rigore ingegneristico, leggerezza strutturale e dialogo vivo con la città.",
+            "Progetta questo nuovo ciclo scolastico o lavorativo con solidità ma senza pesantezza: lascia entrare luce nelle tue strutture."
+          ],
+          "storyHook": "Trigono di Terra in apertura: costruisci con leggerezza!",
+          "storyBody": "Come **Renzo Piano** (nato il **14 settembre 1937**), sposa rigore progettuale, luce e apertura verso gli altri.",
+          "source": "Renzo Piano, nascita 14 settembre 1937 (Genova); Centre Pompidou (Parigi, 1977), Pritzker Architecture Prize (1998)."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Con **Marte amico in Bilancia** e il tuo pianeta **Urano in sosta retrograda il 15 settembre**, la mente corre veloce ma ha bisogno di spazi di silenzio per distinguere un’idea geniale dal semplice rumore di fondo.",
+            "Il **5 settembre 1912** nasceva a Los Angeles **John Cage**, compositore che nel **1952** presentò *4′33″*, una partitura in cui il pianista non tocca alcun tasto per invitare il pubblico ad ascoltare davvero i suoni vivi dell’ambiente intorno a sé.",
+            "Prima di aggiungere un altro impegno alla lista di settembre, prova a togliere il superfluo: il silenzio ti farà sentire la nota giusta."
+          ],
+          "storyHook": "Urano frena il 15: fai spazio al silenzio per pensare!",
+          "storyBody": "Come **John Cage** (nato il **5 settembre 1912**), ascolta ciò che emerge quando spegni il rumore di fondo.",
+          "source": "John Cage, 4'33\" (prima esecuzione Woodstock, 29 agosto 1952); nascita 5 settembre 1912 (Los Angeles), Britannica."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 15 settembre** (la Luna del Raccolto) illumina i tuoi desideri più autentici, mentre l’opposizione di Sole e Giove in Vergine ti chiede di tradurre le intuizioni in accordi chiari con chi ti sta accanto.",
+            "Il **13 settembre 1506** si spegneva a Mantova **Andrea Mantegna**, maestro del Rinascimento che nella *Camera degli Sposi* (**1465–1474**) dipinse sul soffitto un oculo illusorio aperto sul cielo, capace di sfondare i limiti fisici di una stanza chiusa grazie alla prospettiva.",
+            "Alza lo sguardo verso la Luna del 15: anche dentro i confini della routine di settembre puoi aprire una finestra sorprendente."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 15: apri una finestra sul cielo!",
+          "storyBody": "Come **Andrea Mantegna** nella *Camera degli Sposi* (**1465–1474**), usa la prospettiva per allargare ogni confine.",
+          "source": "Andrea Mantegna, Camera degli Sposi (Palazzo Ducale, Mantova, 1465–1474); scomparsa 13 settembre 1506, Treccani."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_09b",
+      "year": 2027,
+      "month": 9,
+      "half": 2,
+      "periodLabel": "16–30 Settembre 2027",
+      "periodShort": "16–30 Settembre",
+      "publishDate": "2027-09-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Equinozio d'Autunno il 23 settembre (il Sole entra in Bilancia); Luna Nuova in Bilancia il 29 settembre; Giove in Vergine; Saturno retrogrado in Ariete; Urano retrogrado in Gemelli.",
+      "storySigns": [
+        "toro",
+        "scorpione",
+        "acquario"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–30 Settembre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di settembre verso l'Equinozio d'Autunno del 23 e la Luna Nuova in Bilancia del 29: da Jacopo Tintoretto a Sofonisba Anguissola, da H. G. Wells a Faulkner, Gershwin e Michael Faraday.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come accogli l'arrivo dell'autunno 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #EquinozioDAutunno #Scienza #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–30 Settembre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 30 settembre: da F. Scott Fitzgerald a T. S. Eliot, dalla scoperta di Nettuno nel giorno dell'Equinozio fino a Confucio, Šostakovič e Mark Rothko.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale storia ti ha colpito di più? Raccontamelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Con l’**Equinozio d’Autunno del 23 settembre** e la **Luna Nuova in Bilancia del 29**, il cielo ti mette davanti agli altri: è il momento giusto per sorprendere una commissione o un interlocutore portando un fatto concreto invece di tante promesse.",
+            "Il **29 settembre 1518** nasceva a Venezia **Jacopo Tintoretto**: quando nel **1564** la Scuola Grande di San Rocco bandì il concorso chiedendo un semplice bozzetto, lui consegnò in anticipo la tela già finita e montata sul soffitto, conquistando così uno dei cicli pittorici più grandiosi del Rinascimento.",
+            "Smetti di discutere in teoria su cosa sapresti fare: presenta un primo risultato già pronto e lascerai tutti senza parole."
+          ],
+          "storyHook": "Equinozio del 23: stupisci con un fatto concreto!",
+          "storyBody": "Come **Jacopo Tintoretto** (nato il **29 settembre 1518**), porta l’opera già finita invece di soli bozzetti.",
+          "source": "Jacopo Tintoretto (Jacopo Robusti), ciclo della Scuola Grande di San Rocco (Venezia, dal 1564); nascita 29 settembre 1518, Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "L’ingresso del Sole in Bilancia il **23 settembre** e la **Luna Nuova del 29** illuminano l’organizzazione del tuo lavoro quotidiano: il segreto di fine mese è scegliere mosse eleganti e intelligenti invece di faticare il doppio.",
+            "Nel **1555** la pittrice cremonese **Sofonisba Anguissola** dipinse *La partita a scacchi*, ritraendo le sue sorelle in un dialogo vivace e naturale: fu tra le prime donne a conquistare fama internazionale fino alla corte di Spagna grazie al talento e alla finezza compositiva.",
+            "Tratta la tua agenda come una bella partita a scacchi: anticipa due mosse con calma e goditi il gioco senza fretta."
+          ],
+          "storyHook": "Luna Nuova del 29: gioca d’astuzia sull’agenda!",
+          "storyBody": "Come **Sofonisba Anguissola** nella *Partita a scacchi* (**1555**), vinci con eleganza e due mosse d’anticipo.",
+          "source": "Sofonisba Anguissola, Partita a scacchi (1555, Museo Nazionale di Poznań); Enciclopedia Treccani."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "L’**Equinozio d’Autunno del 23 settembre** porta il Sole in un segno d’Aria amico, e la **Luna Nuova in Bilancia del 29** riaccende creatività, leggerezza e voglia di immaginare scenari futuri fuori dal comune.",
+            "Il **21 settembre 1866** nasceva in Inghilterra **Herbert George Wells**, che nel **1895** pubblicò *La macchina del tempo*, inaugurando la fantascienza moderna come specchio lucido e ironico delle scelte del proprio presente.",
+            "Gioca pure a immaginare il futuro, ma usa la Luna Nuova del 29 per piantare oggi il seme pratico di un progetto creativo."
+          ],
+          "storyHook": "Sole e Luna Nuova d’Aria: la creatività riparte forte!",
+          "storyBody": "Come **H. G. Wells** (nato il **21 settembre 1866**), immagina il futuro per capire cosa costruire oggi.",
+          "source": "H. G. Wells, The Time Machine (Londra, William Heinemann, 1895); nascita 21 settembre 1866 (Bromley), Britannica."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Dal **23 settembre** il Sole in Bilancia sposta il baricentro su casa, affetti e radici: la **Luna Nuova del 29** è ideale per rinnovare l’atmosfera domestica o ricucire un dialogo che richiede pazienza e ascolto.",
+            "Il **25 settembre 1897** nasceva nel Mississippi **William Faulkner**, Premio Nobel (**1949**), che in *L’urlo e il furore* (**1929**) scelse di raccontare la stessa vicenda familiare attraverso quattro voci diverse, mostrando che ogni storia cambia a seconda di chi la guarda.",
+            "Prima di trarre conclusioni in famiglia o con una persona cara, prova a metterti nei suoi panni per cinque minuti: cambierà tutto."
+          ],
+          "storyHook": "Equinozio in casa: ascolta tutte le voci della storia.",
+          "storyBody": "Come **William Faulkner** (nato il **25 settembre 1897**), ricorda che ogni vicenda cambia a seconda di chi la racconta.",
+          "source": "William Faulkner, The Sound and the Fury (1929); nascita 25 settembre 1897 (New Albany), Nobel Prize Archives (1949)."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Con l’**Equinozio del 23 settembre** e la **Luna Nuova in Bilancia del 29**, tornano centrali le parole, gli incontri rapidi e le idee che nascono al volo parlando con persone lontane dal tuo solito giro.",
+            "Il **26 settembre 1898** nasceva a Brooklyn **George Gershwin**, che nel **1924** compose *Rhapsody in Blue* in poche settimane fondendo jazz e musica sinfonica dopo aver trovato il ritmo decisivo ascoltando lo sferragliare di un treno verso Boston.",
+            "Tieni le orecchie aperte anche nei tragitti quotidiani: la mescolanza di due mondi diversi potrebbe darti il tuo ritmo migliore."
+          ],
+          "storyHook": "Fine settembre vivace: le idee migliori nascono in viaggio!",
+          "storyBody": "Come **George Gershwin** (nato il **26 settembre 1898**), mescola generi diversi e ascolta il ritmo intorno a te.",
+          "source": "George Gershwin, Rhapsody in Blue (prima esecuzione New York, 12 febbraio 1924); nascita 26 settembre 1898, Britannica."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Gli ultimi giorni del Sole nel tuo segno fino al **22 settembre**, insieme a **Giove che resta al tuo fianco**, consolidano ciò che hai avviato; poi la **Luna Nuova del 29** ti aiuta a dare il giusto valore economico e pratico al tuo lavoro.",
+            "Il **22 settembre 1791** nasceva vicino a Londra **Michael Faraday**: autodidatta cresciuto in una bottega di rilegatore, con esperimenti tenaci scoprì nel **1831** l’induzione elettromagnetica, la base fisica di tutti i motori e generatori moderni.",
+            "Non sottovalutare mai una competenza imparata sul campo: la tua curiosità pratica vale oro e ora puoi farla fruttare davvero."
+          ],
+          "storyHook": "Giove resta con te: dai il giusto valore al tuo talento!",
+          "storyBody": "Come **Michael Faraday** (nato il **22 settembre 1791**), trasforma la curiosità pratica in energia duratura.",
+          "source": "Michael Faraday, scoperta dell'induzione elettromagnetica (Royal Institution, 1831); nascita 22 settembre 1791, Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Buon compleanno e buon **Equinozio d’Autunno**! Dal **23 settembre** il Sole entra nel tuo segno e la **Luna Nuova in Bilancia del 29 settembre** inaugura ufficialmente il tuo nuovo anno personale, con il desiderio di ripartire con stile.",
+            "Il **24 settembre 1896** nasceva **Francis Scott Fitzgerald**, autore de *Il grande Gatsby* (**1925**), romanzo celebre per la sua prosa luminosa capace di raccontare insieme lo splendore dei sogni e la misura necessaria per non farsene abbagliare.",
+            "Esprimi un desiderio autentico con la Luna Nuova del 29: scegli obiettivi che brillino non solo fuori, ma soprattutto per te."
+          ],
+          "storyHook": "Sole e Luna Nuova nel segno: inizia il tuo anno nuovo!",
+          "storyBody": "Come **F. Scott Fitzgerald** (nato il **24 settembre 1896**), scegli sogni luminosi ma autentici.",
+          "source": "F. Scott Fitzgerald, The Great Gatsby (New York, Charles Scribner's Sons, 1925); nascita 24 settembre 1896, Britannica."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "L’ingresso del Sole in Bilancia il **23 settembre** apre il mese che precede il tuo compleanno: è una fase preziosa di incubazione silenziosa in cui riorganizzare le energie, raccogliere appunti e chiudere conti rimasti aperti.",
+            "Il **26 settembre 1888** nasceva **Thomas Stearns Eliot**, Premio Nobel (**1948**), che ne *La terra desolata* (**1922**) seppe cucire frammenti di miti, lingue e poesie diverse in un unico affresco potente sulla crisi e la rinascita del Novecento.",
+            "Non avere fretta di mostrare subito il risultato finale: usa questi giorni di raccoglimento per ricucire i fili sparsi."
+          ],
+          "storyHook": "Tempo di incubazione preziosa prima del tuo compleanno.",
+          "storyBody": "Come **T. S. Eliot** (nato il **26 settembre 1888**), trasforma i frammenti sparsi in un disegno nuovo.",
+          "source": "T. S. Eliot, The Waste Land (1922); nascita 26 settembre 1888 (Saint Louis), Nobel Prize Archives (1948)."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "L’**Equinozio d’Autunno del 23 settembre** e la **Luna Nuova in Bilancia del 29** riaprono il cielo delle amicizie, delle reti e dei progetti condivisi: lavorare con chi ha competenze complementari alle tue moltiplica la portata del risultato.",
+            "Proprio la notte del **23 settembre 1846** l’astronomo **Johann Gottfried Galle**, a Berlino, puntò il telescopio esattamente nel punto calcolato su carta dal matematico francese **Urbain Le Verrier** e individuò **Nettuno**, il primo pianeta scoperto grazie alla matematica e alla collaborazione a distanza.",
+            "Condividi la tua intuizione con chi sa fare i calcoli giusti: insieme troverete ciò che da soli resterebbe invisibile."
+          ],
+          "storyHook": "Luna Nuova del 29: le grandi scoperte si fanno in squadra!",
+          "storyBody": "Come nella scoperta di **Nettuno** il **23 settembre 1846**, unisci visione e precisione altrui per centrare l’obiettivo.",
+          "source": "Scoperta di Nettuno (23 settembre 1846, Osservatorio di Berlino), Urbain Le Verrier e Johann Gottfried Galle; NASA / Britannica."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Dal **23 settembre** il Sole in Bilancia illumina il punto più alto del tuo cielo, quello della reputazione e delle responsabilità, e la **Luna Nuova del 29** ti invita a guidare con autorevolezza misurata più che con durezza.",
+            "Intorno al **28 settembre** la tradizione celebra la nascita di **Confucio** (**551 a.C.**), i cui *Dialoghi* insegnano che il buon governo e il buon insegnamento non nascono dal comando rigido, ma dall’esempio coerente di chi guida.",
+            "A fine settembre una decisione calma, equa e trasparente ti farà guadagnare più stima di qualsiasi dimostrazione di forza."
+          ],
+          "storyHook": "Sole al culmine dal 23: guida con equilibrio ed esempio.",
+          "storyBody": "Come nei *Dialoghi* di **Confucio** (trad. **28 settembre**, 551 a.C.), l’autorevolezza vera nasce dalla coerenza.",
+          "source": "Confucio (Kongzi, 551–479 a.C.), Dialoghi (Lunyu); data tradizionale 28 settembre, Enciclopedia Treccani / UNESCO."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Che respiro! Dal **23 settembre** il Sole in Bilancia forma un bellissimo trigono col tuo segno e la **Luna Nuova del 29** riaccende la voglia di studiare, viaggiare, scoprire linguaggi nuovi e difendere ciò in cui credi.",
+            "Il **25 settembre 1906** nasceva a San Pietroburgo **Dmitrij Šostakovič**: nel **1941–1942** compose la *Sinfonia n. 7 «Leningrado»*, eseguita in una città sotto assedio come atto di resistenza culturale e fiducia ostinata nella vita.",
+            "Difendi con coraggio i tuoi spazi di cultura e libertà: le idee che coltivi adesso diventeranno la tua colonna sonora dell’autunno."
+          ],
+          "storyHook": "Sole e Luna Nuova d’Aria: riparte il tuo slancio migliore!",
+          "storyBody": "Come **Dmitrij Šostakovič** (nato il **25 settembre 1906**), fai della creatività la tua forza più tenace.",
+          "source": "Dmitrij Šostakovič, Sinfonia n. 7 in do maggiore op. 60 (1941–1942); nascita 25 settembre 1906, Britannica."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Lasciata alle spalle l’intensità della Luna Piena nel tuo segno, la seconda metà di settembre chiede profondità, onestà emotiva e pulizia nelle questioni condivise, soprattutto intorno alla **Luna Nuova del 29 settembre**.",
+            "Il **25 settembre 1903** nasceva **Mark Rothko**, pittore che eliminò ogni figura superflua per lasciare sulla tela grandi campi vibranti di colore capaci di parlare direttamente alle emozioni di chi si ferma davvero a guardarli.",
+            "Togli il superfluo da un rapporto o da un progetto: quando resta solo l’essenziale, ritrovi subito pace e intensità."
+          ],
+          "storyHook": "Fine settembre profondo: togli il superfluo e vai al cuore.",
+          "storyBody": "Come **Mark Rothko** (nato il **25 settembre 1903**), lascia spazio ai colori essenziali delle tue emozioni.",
+          "source": "Mark Rothko (Markus Yakovlevich Rothkowitz), nascita 25 settembre 1903 (Dvinsk); National Gallery of Art / MoMA."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_10a",
+      "year": 2027,
+      "month": 10,
+      "half": 1,
+      "periodLabel": "1–15 Ottobre 2027",
+      "periodShort": "1–15 Ottobre",
+      "publishDate": "2027-10-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Sole in Bilancia; Mercurio diventa retrogrado il 7 ottobre (dallo Scorpione verso la Bilancia); Luna Piena in Ariete (Luna del Cacciatore) il 15 ottobre; Giove in Vergine.",
+      "storySigns": [
+        "gemelli",
+        "sagittario",
+        "pesci"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Ottobre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nPrima metà di ottobre tra Mercurio retrogrado dal 7 e la Luna Piena in Ariete del 15: da Giuseppe Verdi a Le Corbusier, da Diderot a Eleonora Duse, Luciano Pavarotti e Niels Bohr.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e cosa vuoi rileggere con calma in questo ottobre 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Ottobre #Musica #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Ottobre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 ottobre: da Alberto Giacometti a Eugenio Montale, dallo Sputnik 1 al Mahatma Gandhi, da Louis Lumière a Hannah Arendt.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra queste sei storie ti ispira di più? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 15 ottobre** (Luna del Cacciatore) porta a compimento un percorso iniziato in primavera, mentre **Mercurio retrogrado dal 7 ottobre** ti invita a rileggere due volte messaggi e accordi prima di rispondere.",
+            "Il **10 ottobre 1813** nasceva a Roncole **Giuseppe Verdi**: dopo il fiasco doloroso di *Un giorno di regno* (**1840**) pensò di smettere di scrivere, ma rileggendo il libretto del *Nabucco* (**1842**) ritrovò la voce che lo rese immortale.",
+            "La Luna Piena del 15 accende la tua rivincita migliore: non arrenderti alla prima stecca, riprendi in mano lo spartito e canta forte."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 15: tempo di rivincita!",
+          "storyBody": "Come **Giuseppe Verdi** (nato il **10 ottobre 1813**), trasforma un passo falso nel tuo *Nabucco*.",
+          "source": "Giuseppe Verdi, nascita 10 ottobre 1813 (Roncole di Busseto); Nabucco (Teatro alla Scala, 9 marzo 1842), Treccani."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Con **Mercurio retrogrado dal 7 ottobre** nell’area dei rapporti e delle collaborazioni, è tempo di rivedere gli spazi e le regole di convivenza quotidiana: qualche piccola revisione adesso evita grandi attriti in inverno.",
+            "Il **6 ottobre 1887** nasceva **Le Corbusier** (Charles-Édouard Jeanneret), che in *Verso un’architettura* (**1923**) ripensò gli ambienti domestici partendo da luce, proporzione e funzionalità, liberando le stanze dagli ingombri inutili.",
+            "Fai ordine nel tuo spazio di lavoro e nei patti di tutti i giorni: quando l’architettura è pulita, anche la testa respira."
+          ],
+          "storyHook": "Mercurio retrogrado dal 7: rimetti in ordine gli spazi!",
+          "storyBody": "Come **Le Corbusier** (nato il **6 ottobre 1887**), libera le tue giornate dagli ingombri inutili.",
+          "source": "Le Corbusier, Vers une architecture (Parigi, 1923); nascita 6 ottobre 1887 (La Chaux-de-Fonds), Fondation Le Corbusier."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Il tuo pianeta **Mercurio inizia il moto retrogrado il 7 ottobre**: niente panico, anzi! Per te è l’occasione ideale per rileggere appunti vecchi, recuperare un’idea rimasta nel cassetto e metterla a sistema con l’aiuto del Sole in Bilancia.",
+            "Il **5 ottobre 1713** nasceva a Langres **Denis Diderot**, anima della monumentale *Encyclopédie* (**1751–1772**): per oltre vent’anni coordinò voci, correzioni e rimandi incrociati tra scienziati e artigiani, convincendosi che il sapere cresce quando si collega.",
+            "Usa la prima metà di ottobre per collegare i tuoi appunti sparsi: dentro i vecchi file c’è già un’idea pronta a brillare."
+          ],
+          "storyHook": "Mercurio retrogrado dal 7: recupera le idee nel cassetto!",
+          "storyBody": "Come **Denis Diderot** (nato il **5 ottobre 1713**), collega saperi diversi e trasforma gli appunti in sistema.",
+          "source": "Denis Diderot e Jean-Baptiste d'Alembert, Encyclopédie (Parigi, 1751–1772); nascita 5 ottobre 1713 (Langres), Treccani."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "La **Luna Piena in Ariete del 15 ottobre** illumina il tuo settore pubblico e professionale, chiedendoti di mostrarti senza nasconderti dietro la timidezza, mentre **Mercurio retrogrado dal 7** ti invita a parlare col cuore ma con misura.",
+            "Il **3 ottobre 1858** nasceva a Vigevano **Eleonora Duse**, attrice rivoluzionaria che conquistò i teatri d’Europa e d’America abolendo i gesti enfatici e il trucco pesante per portare in scena la verità nuda delle emozioni.",
+            "Al momento decisivo di metà mese non recitare un ruolo rigido: la tua autenticità sarà molto più convincente di ogni maschera."
+          ],
+          "storyHook": "Luna Piena del 15 sotto i riflettori: vince l’autenticità!",
+          "storyBody": "Come **Eleonora Duse** (nata il **3 ottobre 1858**), conquista la scena togliendo ogni artificio superfluo.",
+          "source": "Eleonora Duse, nascita 3 ottobre 1858 (Vigevano); Archivio Eleonora Duse (Fondazione Giorgio Cini, Venezia), Treccani."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Sole in Bilancia e **Luna Piena di Fuoco in Ariete il 15 ottobre**: torna la voglia di orizzonti larghi, di condividere le tue passioni con un pubblico nuovo e di non tenere per te ciò che sai fare meglio.",
+            "Il **12 ottobre 1935** nasceva a Modena **Luciano Pavarotti**: dopo il debutto del **1961**, scelse di portare la lirica dai grandi teatri alle piazze e ai concerti benefici di tutto il mondo, convinto che la bellezza debba appartenere a tutti.",
+            "Condividi la tua passione con generosità e senza snobismo: la voce migliore è quella che sa farsi capire da chiunque."
+          ],
+          "storyHook": "Luna Piena di Fuoco il 15: fai arrivare lontano la tua voce!",
+          "storyBody": "Come **Luciano Pavarotti** (nato il **12 ottobre 1935**), condividi la bellezza con generosità e senza barriere.",
+          "source": "Luciano Pavarotti, nascita 12 ottobre 1935 (Modena); debutto al Teatro Municipale di Reggio Emilia (1961), Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con il tuo pianeta **Mercurio retrogrado dal 7 ottobre**, rivedi conti, scadenze e dettagli pratici con la calma di chi ha già **Giove nel segno** a proteggere la direzione di fondo: un controllo in più vale dieci correzioni dopo.",
+            "Il **7 ottobre 1885** nasceva a Copenaghen **Niels Bohr**, Premio Nobel (**1922**), che nel **1913** spiegò la stabilità dell’atomo introducendo i salti quantici e amava ripetere ai suoi allievi che un esperto è chi ha già commesso tutti gli errori possibili in un campo stretto.",
+            "Accogli una piccola revisione di ottobre senza severità: ogni aggiustamento ti avvicina al salto di livello giusto."
+          ],
+          "storyHook": "Mercurio retrogrado dal 7: rivedi i dettagli senza stress.",
+          "storyBody": "Come **Niels Bohr** (nato il **7 ottobre 1885**), usa ogni verifica per preparare il salto di livello.",
+          "source": "Niels Bohr, On the Constitution of Atoms and Molecules (1913); nascita 7 ottobre 1885 (Copenaghen), Nobel Archives (1922)."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Mentre il Sole prosegue il suo viaggio nel tuo segno, la **Luna Piena opposta in Ariete del 15 ottobre** mette a fuoco un rapporto importante: capire dove finisce la cortesia e dove inizia il tuo vero «sì» ti renderà più leggero.",
+            "Il **10 ottobre 1901** nasceva in Val Bregaglia **Alberto Giacometti**: nelle sue sculture filiformi come *L’uomo che cammina* (**1960**), tolse materia finché rimase soltanto l’essenza esatta della presenza umana nello spazio.",
+            "Intorno al 15 scegli l’essenziale anche nelle relazioni: poche parole sincere pesano più di mille compromessi sfumati."
+          ],
+          "storyHook": "Luna Piena del 15 sui rapporti: scegli parole essenziali!",
+          "storyBody": "Come **Alberto Giacometti** (nato il **10 ottobre 1901**), togli il superfluo finché resta la tua forma vera.",
+          "source": "Alberto Giacometti, L'Homme qui marche I (1960); nascita 10 ottobre 1901 (Borgonovo), Fondation Giacometti."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "**Mercurio inizia la sua retrogradazione proprio nel tuo segno il 7 ottobre**: è un invito prezioso a riascoltare i tuoi pensieri prima di pronunciarli e a lasciare decantare una decisione importante fino a fine mese.",
+            "Il **12 ottobre 1896** nasceva a Genova **Eugenio Montale**, Premio Nobel (**1975**), che negli *Ossi di seppia* (**1925**) scelse una lingua scabra, asciutta e lucidissima per cercare il «varco» autentico dietro le apparenze.",
+            "Parla poco, osserva molto e diffida delle frasi fatte: la risposta che cerchi emerge quando smetti di forzarla."
+          ],
+          "storyHook": "Mercurio retrogrado dal 7 nel segno: lascia decantare!",
+          "storyBody": "Come **Eugenio Montale** (nato il **12 ottobre 1896**), cerca il varco giusto con parole asciutte e lucide.",
+          "source": "Eugenio Montale, Ossi di seppia (Torino, Piero Gobetti, 1925); nascita 12 ottobre 1896 (Genova), Nobel Archives (1975)."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Bellissima **Luna Piena in Ariete il 15 ottobre**: il cielo riaccende il tuo entusiasmo per le sfide nuove, i progetti creativi e i segnali che arrivano da lontano, chiedendoti solo un po’ di cautela tecnica con Mercurio retrogrado.",
+            "Il **4 ottobre 1957** il lancio dello **Sputnik 1**, progettato dal gruppo di **Sergej Korolëv**, mise in orbita il primo satellite artificiale della storia: una sfera di metallo che emetteva un semplice segnale radio, ma che cambiò per sempre la percezione dei confini umani.",
+            "Non serve un discorso complicato per lanciare un’idea nuova: manda in orbita un segnale chiaro, semplice e riconoscibile."
+          ],
+          "storyHook": "Luna Piena amica il 15: lancia il tuo segnale in orbita!",
+          "storyBody": "Come lo **Sputnik 1** il **4 ottobre 1957**, basta un segnale semplice e preciso per aprire un’era nuova.",
+          "source": "Lancio dello Sputnik 1 (4 ottobre 1957, cosmodromo di Bajkonur), Sergej Korolëv; NASA History / ESA."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Con il Sole in Bilancia e la **Luna Piena in Ariete del 15 ottobre**, il tema del mese è l’equilibrio tra ambizione esterna e tenuta interiore: non serve alzare la voce per far rispettare un principio a cui tieni.",
+            "Il **2 ottobre 1869** nasceva a Porbandar **Mohandas Karamchand Gandhi**: nel **1930** guidò la Marcia del Sale, camminando quasi 400 chilometri fino al mare per raccogliere un pugno di sale e dimostrare la forza politica della fermezza pacifica.",
+            "Scegli una battaglia giusta, resta coerente passo dopo passo e lascia che siano i fatti a parlare al posto tuo."
+          ],
+          "storyHook": "Metà ottobre intensa: vince la fermezza pacifica.",
+          "storyBody": "Come **Mahatma Gandhi** (nato il **2 ottobre 1869**), dimostra la tua forza con la coerenza dei gesti quotidiani.",
+          "source": "Mahatma Gandhi, nascita 2 ottobre 1869 (Porbandar); Marcia del Sale (12 marzo – 6 aprile 1930), Encyclopaedia Britannica."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Sole amico in Bilancia e **Luna Piena in Ariete del 15 ottobre** movimentano scambi, incontri e progetti di comunicazione: **Mercurio retrogrado dal 7** ti consiglia solo di fare il backup dei file e rileggere le bozze prima di pubblicare.",
+            "Il **5 ottobre 1864** nasceva **Louis Lumière**, che insieme al fratello Auguste perfezionò il cinematografo (**1895**): una piccola scatola capace sia di riprendere sia di proiettare, trasformando scene quotidiane come l’uscita da una fabbrica in magia collettiva.",
+            "Guarda con occhi nuovi una scena ordinaria della tua settimana: potrebbe contenere l’idea più originale che stavi cercando."
+          ],
+          "storyHook": "Sole e Luna Piena amici: guarda il quotidiano come un film!",
+          "storyBody": "Come **Louis Lumière** (nato il **5 ottobre 1864**), trasforma una scena quotidiana in un’idea memorabile.",
+          "source": "Louis Lumière, nascita 5 ottobre 1864 (Besançon); prima proiezione pubblica del Cinématographe (Parigi, 28 dicembre 1895), Institut Lumière."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Ottobre si apre invitandoti a fare chiarezza sulle tue risorse — tempo, attenzione ed energie — mentre **Mercurio retrogrado dal 7** ti aiuta a ripensare un’idea di studio o di viaggio prima di darle la forma definitiva.",
+            "Il **14 ottobre 1906** nasceva ad Hannover **Hannah Arendt**, filosofa politica che in *Vita activa* (**1958**) ricordò come ogni essere umano porti nel mondo la capacità della «natalità»: il potere di iniziare qualcosa di nuovo anche quando tutto sembra già deciso.",
+            "Non sentirti vincolato alle abitudini dell’anno scorso: hai sempre la libertà di ricominciare da un gesto nuovo e consapevole."
+          ],
+          "storyHook": "Ottobre ti chiede chiarezza: sei libero di iniziare il nuovo!",
+          "storyBody": "Come scrive **Hannah Arendt** (nata il **14 ottobre 1906**), ogni giorno porta il potere di iniziare qualcosa di nuovo.",
+          "source": "Hannah Arendt, The Human Condition / Vita activa (Chicago, 1958); nascita 14 ottobre 1906 (Hannover), Britannica."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_10b",
+      "year": 2027,
+      "month": 10,
+      "half": 2,
+      "periodLabel": "16–31 Ottobre 2027",
+      "periodShort": "16–31 Ottobre",
+      "publishDate": "2027-10-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Il Sole entra in Scorpione il 23 ottobre; Mercurio torna diretto in Bilancia il 28 ottobre; Luna Nuova in Scorpione il 29 ottobre; Giove in Vergine.",
+      "storySigns": [
+        "cancro",
+        "leone",
+        "vergine"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–31 Ottobre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di ottobre tra il Sole in Scorpione (23), Mercurio di nuovo diretto (28) e la Luna Nuova del 29: da Picasso a Vermeer, da Oscar Wilde a Dino Buzzati, Franz Liszt e Torricelli.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e cosa si sblocca per te a fine mese 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Ottobre #Arte #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–31 Ottobre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 31 ottobre: da Arthur Rimbaud a Sylvia Plath, da James Cook a Erasmo da Rotterdam, Alfred Nobel e John Keats.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra queste sei storie ti resta in mente? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Dal **23 ottobre** il Sole in Scorpione ti spinge ad andare in profondità, e il **28 ottobre** **Mercurio torna diretto** sciogliendo finalmente un malinteso o una trattativa rimasta in sospeso nelle scorse settimane.",
+            "Il **25 ottobre 1881** nasceva a Malaga **Pablo Picasso**: prima di sconvolgere l’arte con *Les Demoiselles d’Avignon* (**1907**) e *Guernica* (**1937**), aveva padroneggiato alla perfezione il disegno accademico, dimostrando che per rompere le regole conviene conoscerle benissimo.",
+            "A fine mese non limitarti a reagire d’istinto: trasforma una vecchia formula in qualcosa di radicalmente nuovo e personale."
+          ],
+          "storyHook": "Mercurio torna diretto il 28: si sblocca una trattativa!",
+          "storyBody": "Come **Pablo Picasso** (nato il **25 ottobre 1881**), conosci bene le regole prima di reinventarle.",
+          "source": "Pablo Picasso, nascita 25 ottobre 1881 (Malaga); Les Demoiselles d'Avignon (1907, MoMA) e Guernica (1937, Museo Reina Sofía)."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Il Sole entra nel segno opposto dello Scorpione il **23 ottobre** e la **Luna Nuova del 29** apre un nuovo capitolo nei rapporti a due: al posto della fretta, funziona la luce calma di chi sa osservare davvero l’altro.",
+            "Il **31 ottobre 1632** veniva battezzato a Delft **Johannes Vermeer**: dipinse pochissime tele in tutta la vita — tra cui la celebre *Ragazza con l’orecchino di perla* (**c. 1665**) — dedicando mesi alla resa esatta di un riflesso di luce su una finestra.",
+            "Dedica tempo vero a una persona o a un progetto che conta: poche opere curate con amore durano molto più della quantità."
+          ],
+          "storyHook": "Luna Nuova del 29 sui rapporti: vince la qualità del tempo.",
+          "storyBody": "Come **Johannes Vermeer** (battezzato il **31 ottobre 1632**), scegli poche cose curate alla perfezione.",
+          "source": "Johannes Vermeer, battesimo 31 ottobre 1632 (Delft); Ragazza con l'orecchino di perla (c. 1665, Mauritshuis, L'Aia)."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Buone notizie: il **28 ottobre** il tuo pianeta **Mercurio torna finalmente diretto in Bilancia**, restituendo fluidità a messaggi, appuntamenti e idee, mentre la **Luna Nuova del 29** ti aiuta a fissare abitudini più sostenibili.",
+            "Il **16 ottobre 1854** nasceva a Dublino **Oscar Wilde**, autore de *Il ritratto di Dorian Gray* (**1890**) e *L’importanza di chiamarsi Ernesto* (**1895**), maestro insuperato del paradosso brillante capace di dire verità serissime con un sorriso.",
+            "Quando Mercurio riparte il 28, usa l’ironia elegante come ponte: una battuta intelligente disinnesca ciò che una polemica complica."
+          ],
+          "storyHook": "Il 28 ottobre Mercurio torna diretto: torna la tua verve!",
+          "storyBody": "Come **Oscar Wilde** (nato il **16 ottobre 1854**), usa l’ironia elegante per dire cose vere senza pesantezza.",
+          "source": "Oscar Wilde, The Picture of Dorian Gray (1890) e The Importance of Being Earnest (1895); nascita 16 ottobre 1854, British Library."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Che bel cielo d’Acqua in arrivo! Dal **23 ottobre** il Sole in Scorpione e poi la **Luna Nuova del 29** ti restituiscono slancio, passione e voglia di non rimandare più ciò che hai a cuore.",
+            "Il **16 ottobre 1906** nasceva vicino a Belluno **Dino Buzzati**, che nel capolavoro *Il deserto dei Tartari* (**1940**) raccontò l’attesa infinita del tenente Drogo alla Fortezza Bastiani: una parabola potentissima sul rischio di aspettare tutta la vita il «momento perfetto».",
+            "La Luna Nuova del 29 ti dice chiaramente: non aspettare i Tartari all’orizzonte, vivi e agisci nel presente già questa settimana."
+          ],
+          "storyHook": "Sole e Luna Nuova d’Acqua: basta rimandare il momento giusto!",
+          "storyBody": "Ricorda *Il deserto dei Tartari* (**1940**) di **Dino Buzzati** (nato il **16 ottobre 1906**): il momento giusto è oggi.",
+          "source": "Dino Buzzati, Il deserto dei Tartari (Milano, Rizzoli, 1940); nascita 16 ottobre 1906 (San Pellegrino di Belluno), Treccani."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Tra il **23** e il **29 ottobre** Sole e Luna Nuova in Scorpione ti portano verso le tue basi — casa, famiglia, solidità interiore — mentre dal **28 ottobre** **Mercurio diretto** riporta ritmo scorrevole nei tuoi scambi.",
+            "Il **22 ottobre 1811** nasceva **Franz Liszt**, pianista e compositore che inventò il concetto moderno di *recital* solistico (**1839–1840**), girando il pianoforte di profilo verso il pubblico affinché lo spettatore potesse vedere tanto la musica quanto la presenza dell’artista.",
+            "Ricarica le batterie tra le mura amiche e poi presenta il tuo progetto da un’angolazione nuova: conquisterai subito l’attenzione."
+          ],
+          "storyHook": "Fine ottobre tra casa e rilancio: cambia angolazione!",
+          "storyBody": "Come **Franz Liszt** (nato il **22 ottobre 1811**), trova una prospettiva nuova per far brillare il tuo talento.",
+          "source": "Franz Liszt, nascita 22 ottobre 1811 (Raiding); invenzione del recital pianistico (1839–1840), Enciclopedia Treccani / Britannica."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Sospiro di sollievo il **28 ottobre**, quando il tuo pianeta **Mercurio torna diretto** chiudendo i piccoli intoppi organizzativi del mese, mentre la **Luna Nuova in Scorpione del 29** affina la tua capacità di osservazione e scrittura.",
+            "Il **25 ottobre 1647** moriva a Firenze **Evangelista Torricelli**, allievo di Galileo che nel **1644** inventò il **barometro a mercurio**, dimostrando sperimentalmente che l’aria ha un peso misurabile e che la pressione atmosferica si può prevedere.",
+            "Con Mercurio di nuovo diretto, misura bene la «pressione» intorno a te: una lettura lucida del clima ti permetterà di scegliere il tempismo perfetto."
+          ],
+          "storyHook": "Il 28 Mercurio riparte diretto: torna la precisione!",
+          "storyBody": "Come **Evangelista Torricelli** con il barometro (**1644**), leggi bene la pressione del momento prima di muoverti.",
+          "source": "Evangelista Torricelli, esperimento del barometro a mercurio (Firenze, 1644); scomparsa 25 ottobre 1647, Museo Galileo."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Ultimi giorni del Sole nel tuo segno fino al **22 ottobre**, poi **Mercurio torna diretto proprio in Bilancia il 28 ottobre**: ogni parola rimasta incerta nelle settimane precedenti trova finalmente il tono giusto, e la **Luna Nuova del 29** porta concretezza.",
+            "Il **20 ottobre 1854** nasceva a Charleville **Arthur Rimbaud**, che prima dei vent’anni scrisse *Una stagione all’inferno* (**1873**) rivoluzionando per sempre il linguaggio della poesia europea con il coraggio di cercare parole mai usate prima.",
+            "Dal 28 ottobre riprendi un discorso che avevi lasciato a metà: questa volta troverai la formulazione esatta e liberatoria."
+          ],
+          "storyHook": "Mercurio diretto nel tuo segno il 28: le parole giuste!",
+          "storyBody": "Come **Arthur Rimbaud** (nato il **20 ottobre 1854**), osa una lingua nuova per dire ciò che conta davvero.",
+          "source": "Arthur Rimbaud, Une Saison en Enfer (Bruxelles, 1873); nascita 20 ottobre 1854 (Charleville), Bibliothèque nationale de France."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Buon compleanno! Il **23 ottobre** il Sole entra nel tuo segno e il **29 ottobre** la **Luna Nuova in Scorpione** apre ufficialmente il tuo nuovo anno con un’energia intensa, rigenerante e limpida dopo la ripartenza di Mercurio del 28.",
+            "Il **27 ottobre 1932** nasceva a Boston **Sylvia Plath**, poetessa dalla voce nitidissima che nei versi di *Ariel* (**1965**) trasformò l’intensità emotiva in immagini taglienti, controllate e indimenticabili.",
+            "Usa la Luna Nuova nel tuo segno per scrivere la prima pagina del tuo nuovo anno: trasforma l’intensità in creazione lucida."
+          ],
+          "storyHook": "Sole e Luna Nuova nel segno: il tuo anno ricomincia!",
+          "storyBody": "Come **Sylvia Plath** (nata il **27 ottobre 1932**), trasforma l’intensità profonda in parole lucide e vere.",
+          "source": "Sylvia Plath, Ariel (Londra, Faber and Faber, 1965); nascita 27 ottobre 1932 (Boston), Encyclopaedia Britannica."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Dal **23 ottobre** il Sole in Scorpione ti invita a rallentare un po’ per ricaricare le forze dietro le quinte prima della tua stagione, mentre **Mercurio diretto il 28** riapre contatti preziosi con amici e collaboratori.",
+            "Il **27 ottobre 1728** nasceva nello Yorkshire **James Cook**: durante i suoi tre grandi viaggi nel Pacifico a bordo della *HMS Endeavour* (**1768–1771**), realizzò mappe così accurate da restare in uso per generazioni, curando con rigore anche la salute dell’equipaggio.",
+            "Usa questa fine di ottobre per disegnare con calma la mappa del prossimo trimestre: partirai a novembre molto più attrezzato."
+          ],
+          "storyHook": "Fine ottobre di preparazione: disegna bene la tua rotta!",
+          "storyBody": "Come **James Cook** (nato il **27 ottobre 1728**), prepara mappe accurate prima di salpare verso novembre.",
+          "source": "James Cook, spedizione della HMS Endeavour (1768–1771); nascita 27 ottobre 1728 (Marton), Royal Museums Greenwich."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Ottimo finale di mese: il Sole in Scorpione dal **23 ottobre** e la **Luna Nuova del 29** accendono progetti condivisi e nuove alleanze, mentre **Mercurio diretto il 28** sblocca finalmente una pratica o una risposta lavorativa.",
+            "Tra il **27 e il 28 ottobre** (c. **1466**) nasceva **Erasmo da Rotterdam**, che nell’*Elogio della follia* (**1511**) usò l’intelligenza ironica e la cultura umanistica europea per criticare fanatismi e rigidità senza mai perdere il gusto del dialogo.",
+            "Concediti un pizzico di autoironia anche nei progetti più seri: ti aprirà porte che la sola rigidità lasciava socchiuse."
+          ],
+          "storyHook": "Mercurio diretto il 28 e Luna Nuova amica: nuove alleanze!",
+          "storyBody": "Come **Erasmo da Rotterdam** nell’*Elogio della follia* (**1511**), unisci serietà intellettuale e ironia libera.",
+          "source": "Erasmo da Rotterdam, Moriae Encomium / Elogio della follia (Parigi, 1511); nascita 27/28 ottobre c. 1466, Treccani."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Dal **23 ottobre** il Sole in Scorpione e la **Luna Nuova del 29** mettono in primo piano i tuoi obiettivi più ambiziosi, mentre **Mercurio di nuovo diretto in Bilancia il 28** rilancia studi, scambi e iniziative di ampio respiro.",
+            "Il **21 ottobre 1833** nasceva a Stoccolma **Alfred Nobel**, chimico e inventore di centinaia di brevetti che nel testamento del **1895** scelse di destinare il proprio patrimonio a premiare ogni anno chi avesse portato «il massimo beneficio all’umanità» nella scienza, nella letteratura e nella pace.",
+            "Chiediti quale impronta utile vuoi lasciare col tuo prossimo progetto: quando l’obiettivo serve anche agli altri, trovi risorse inattese."
+          ],
+          "storyHook": "Luna Nuova del 29 al culmine: punta su progetti che lasciano traccia!",
+          "storyBody": "Come **Alfred Nobel** (nato il **21 ottobre 1833**), lega il tuo ingegno a un beneficio concreto per gli altri.",
+          "source": "Alfred Nobel, nascita 21 ottobre 1833 (Stoccolma) e testamento del 27 novembre 1895; Nobel Prize Foundation."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Meraviglioso **trigono d’Acqua** dal **23 ottobre** con Sole e poi **Luna Nuova in Scorpione il 29**: torna l’ispirazione profonda, la voglia di imparare qualcosa di nuovo e lo sguardo fiducioso verso l’orizzonte.",
+            "Il **31 ottobre 1795** nasceva a Londra **John Keats**, che nella sua *Ode su un’urna greca* (**1819**) e nelle lettere parlò di «capacità negativa»: il talento prezioso di saper stare dentro i dubbi e il mistero senza affannarsi a cercare risposte frettolose.",
+            "Accogli questo finale d’ottobre con fiducia poetica: non serve forzare ogni risposta oggi per sentire che sei sulla strada giusta."
+          ],
+          "storyHook": "Trigono d’Acqua dal 23: torna la tua ispirazione più bella!",
+          "storyBody": "Come **John Keats** (nato il **31 ottobre 1795**), abita le domande con fiducia invece di forzare risposte frettolose.",
+          "source": "John Keats, Ode on a Grecian Urn (1819) e lettera del 21 dicembre 1817; nascita 31 ottobre 1795 (Londra), British Library."
+        }
+      ]
     }
   ]
 }
