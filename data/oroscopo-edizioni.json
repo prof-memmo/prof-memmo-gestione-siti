@@ -3701,6 +3701,746 @@
           "source": "John Keats, Ode on a Grecian Urn (1819) e lettera del 21 dicembre 1817; nascita 31 ottobre 1795 (Londra), British Library."
         }
       ]
+    },
+    {
+      "id": "oro_2027_11a",
+      "year": 2027,
+      "month": 11,
+      "half": 1,
+      "periodLabel": "1–15 Novembre 2027",
+      "periodShort": "1–15 Novembre",
+      "publishDate": "2027-11-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Sole in Scorpione; Luna Piena in Toro (Luna del Castoro) il 13 novembre; Mercurio esce dall'ombra post-retrograda il 13 novembre; Giove in Vergine; Saturno retrogrado in Ariete.",
+      "storySigns": [
+        "ariete",
+        "bilancia",
+        "capricorno"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Novembre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nPrima metà di novembre verso la Luna Piena in Toro del 13: da Benvenuto Cellini ad Antonio Canova, da Bram Stoker ad Astrid Lindgren, Vincenzo Bellini e Marie Curie.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale progetto stai forgiando in questo novembre 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Novembre #Arte #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Novembre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 novembre: da Albert Camus ad Auguste Rodin, da Stevenson a Martin Lutero, Carl Sagan ed Ennio Morricone.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra queste sei storie ti accompagna in questo mese? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Novembre parte concreto: la **Luna Piena in Toro del 13 novembre** illumina risorse, talento pratico e risultati tangibili, chiedendoti di difendere con coraggio un lavoro in cui hai messo tutta la tua tempra.",
+            "Il **3 novembre 1500** nasceva a Firenze **Benvenuto Cellini**: quando la fusione in bronzo del suo *Perseo* (**1554**) rischiò di fallire per il metallo raffreddato, gettò nella fornace tutti i suoi piatti di peltro pur di salvare l’opera, riuscendo a colarla in un solo getto.",
+            "Quando senti che un progetto è vicino al traguardo, non risparmiare proprio l’ultimo slancio: il fuoco giusto fa la differenza."
+          ],
+          "storyHook": "Luna Piena del 13 concreta: salva il tuo progetto col colpo di genio!",
+          "storyBody": "Come **Benvenuto Cellini** (nato il **3 novembre 1500**) col *Perseo*, non fermarti a un passo dalla fusione perfetta.",
+          "source": "Benvenuto Cellini, Vita (composta 1558–1566) e Perseo con la testa di Medusa (Firenze, Loggia dei Lanzi, 1554); nascita 3 novembre 1500."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 13 novembre** (Luna del Castoro) è il tuo momento clou d’autunno: porta a maturazione ciò che hai levigato con pazienza per mesi, premiando l’equilibrio tra forza e grazia.",
+            "Il **1° novembre 1757** nasceva a Possagno **Antonio Canova**, che in *Amore e Psiche* (**1787–1793**) riuscì a far sembrare morbido, leggero e quasi caldo il marmo di Carrara, lavorando prima su modelli in gesso curati al millimetro.",
+            "Goditi la Luna Piena nel tuo segno: ciò che hai scolpito con calma ora appare leggero agli occhi di tutti."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 13: il tuo lavoro risplende!",
+          "storyBody": "Come **Antonio Canova** (nato il **1° novembre 1757**), la pazienza silenziosa rende leggero anche il marmo.",
+          "source": "Antonio Canova, Amore e Psiche giacenti (1787–1793, Museo del Louvre); nascita 1° novembre 1757 (Possagno), Museo Gypsotheca."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Con **Mercurio che esce definitivamente dall’ombra il 13 novembre**, la tua mente torna nitida e veloce, ma la **Luna Piena in Toro** ti ricorda di riposare bene la notte invece di inseguire mille pensieri fino a tardi.",
+            "L’**8 novembre 1847** nasceva a Dublino **Bram Stoker**, che per scrivere *Dracula* (**1897**) passò anni a raccogliere appunti sul folklore europeo, orari dei treni e diari epistolari, intrecciando voci diverse in un romanzo divenuto leggenda.",
+            "Metti insieme i tuoi appunti con metodo e concediti una pausa rigenerante: le storie migliori nascono da una mente riposata."
+          ],
+          "storyHook": "Mercurio limpido dal 13: riordina le tue voci e riposa!",
+          "storyBody": "Come **Bram Stoker** (nato l’**8 novembre 1847**), intreccia appunti sparsi in un racconto che cattura tutti.",
+          "source": "Bram Stoker, Dracula (Londra, Archibald Constable, 1897); nascita 8 novembre 1847 (Clontarf, Dublino), British Library."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Bellissimo cielo d’Acqua e Terra: Sole in Scorpione e **Luna Piena in Toro del 13 novembre** portano amicizie calde, entusiasmo creativo e la libertà di uscire ogni tanto dagli schemi troppo rigidi.",
+            "Il **14 novembre 1907** nasceva in Svezia **Astrid Lindgren**, che inventò *Pippi Calzelunghe* (**1945**) per far sorridere la figlia malata e diede alla letteratura una bambina libera, generosa e anticonformista capace di insegnare coraggio a generazioni di lettori.",
+            "Concediti un po’ di sana ribellione gentile in questi giorni: proteggere la gioia e l’immaginazione è una cosa serissima."
+          ],
+          "storyHook": "Sole e Luna Piena amici: difendi la tua gioia libera!",
+          "storyBody": "Come **Astrid Lindgren** (nata il **14 novembre 1907**) con *Pippi Calzelunghe*, porta coraggio e leggerezza intorno a te.",
+          "source": "Astrid Lindgren, Pippi Långstrump / Pippi Calzelunghe (Stoccolma, 1945); nascita 14 novembre 1907 (Vimmerby), Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "La **Luna Piena in Toro del 13 novembre** illumina il vertice della tua carriera o dei tuoi studi, chiedendoti di unire ambizione e sensibilità: una melodia limpida colpisce il pubblico molto più di un volume assordante.",
+            "Il **3 novembre 1801** nasceva a Catania **Vincenzo Bellini**, che nella *Norma* (**1831**) e in *Casta Diva* conquistò l’Europa con linee vocali lunghe, pure ed essenziali, lavorando ossessivamente su ogni singola frase musicale.",
+            "Sotto i riflettori di metà novembre punta sull’eleganza pulita del gesto: lascerai un’impressione indimenticabile."
+          ],
+          "storyHook": "Luna Piena al culmine il 13: vince la grazia essenziale!",
+          "storyBody": "Come **Vincenzo Bellini** (nato il **3 novembre 1801**), cura ogni frase finché diventa limpida e memorabile.",
+          "source": "Vincenzo Bellini, Norma (Teatro alla Scala, 26 dicembre 1831); nascita 3 novembre 1801 (Catania), Enciclopedia Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "**Giove nel segno** e la **Luna Piena di Terra in Toro del 13 novembre** formano un’armonia splendida per lo studio, la ricerca e i traguardi a lungo termine: la tua dedizione silenziosa sta costruendo qualcosa di storico.",
+            "Il **7 novembre 1867** nasceva a Varsavia **Marie Curie**, la prima persona nella storia a ricevere due Premi Nobel in due discipline scientifiche diverse — Fisica (**1903**) e Chimica (**1911**) — lavorando per anni in un laboratorio spoglio pur di isolare il radio.",
+            "Continua a coltivare la tua ricerca con rigore e passione: i risultati veri premiano chi non smette di approfondire."
+          ],
+          "storyHook": "Luna Piena di Terra il 13: la tua costanza costruisce il futuro!",
+          "storyBody": "Come **Marie Curie** (nata il **7 novembre 1867**), trasforma il rigore quotidiano in conquiste durature.",
+          "source": "Marie Skłodowska-Curie, nascita 7 novembre 1867 (Varsavia); Premi Nobel per la Fisica (1903) e la Chimica (1911), Nobel Archives."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Con **Mercurio ormai limpido** e la **Luna Piena in Toro del 13 novembre** che chiarisce questioni condivise, novembre ti chiede onestà sobria e senso di responsabilità verso chi cammina al tuo fianco.",
+            "Il **7 novembre 1913** nasceva in Algeria **Albert Camus**, Premio Nobel (**1957**), che ne *La peste* (**1947**) ricordò come nei momenti difficili l’eroismo non stia nei grandi proclami, ma nell’onestà semplice di fare bene il proprio mestiere ogni giorno.",
+            "Non cercare gesti teatrali: la tua affidabilità tranquilla in questi giorni sarà il punto fermo di chi ti circonda."
+          ],
+          "storyHook": "Novembre solido: il vero coraggio è la cura quotidiana.",
+          "storyBody": "Come **Albert Camus** (nato il **7 novembre 1913**), fai del fare bene il proprio mestiere la tua forza quieta.",
+          "source": "Albert Camus, La Peste (Parigi, Gallimard, 1947); nascita 7 novembre 1913 (Mondovi), Nobel Prize Archives (1957)."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Il Sole brilla nel tuo segno e la **Luna Piena opposta in Toro del 13 novembre** accende un confronto decisivo con un partner o un collaboratore: fermarti a riflettere prima di rispondere ti darà il controllo pieno della scena.",
+            "Il **12 novembre 1840** nasceva a Parigi **Auguste Rodin**: il suo celebre *Pensatore* (**1880–1904**) nacque come figura concentrata sull’orlo della *Porta dell’Inferno*, dove tutta la tensione muscolare del corpo diventa pensiero vigile e presente.",
+            "Usa la Luna Piena del 13 per trasformare una tensione emotiva in lucidità scolpita: deciderai benissimo."
+          ],
+          "storyHook": "Sole nel segno e Luna Piena opposta il 13: pensa prima di agire!",
+          "storyBody": "Come *Il pensatore* di **Auguste Rodin** (nato il **12 novembre 1840**), trasforma la tensione in lucidità concentrata.",
+          "source": "Auguste Rodin, Le Penseur (1880–1904, Musée Rodin, Parigi); nascita 12 novembre 1840 (Parigi), Musée Rodin."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Negli ultimi giorni prima del tuo compleanno, la **Luna Piena in Toro del 13 novembre** ti invita a sistemare la logistica, il benessere fisico e i piccoli compiti in sospeso così da partire leggero appena il Sole entrerà nel tuo segno.",
+            "Il **13 novembre 1850** nasceva a Edimburgo **Robert Louis Stevenson**: *L’isola del tesoro* (**1883**) nacque in un pomeriggio di pioggia scozzese disegnando una mappa colorata con il figliastro, che trasformò la noia casalinga in una delle più grandi avventure della letteratura.",
+            "Anche mentre sistemi le faccende pratiche di novembre, tieni pronta la tua mappa: l’avventura riparte prestissimo."
+          ],
+          "storyHook": "Prepara il terreno entro il 13: il tuo mese sta per arrivare!",
+          "storyBody": "Come **Robert Louis Stevenson** (nato il **13 novembre 1850**), trasforma un pomeriggio di pioggia nella tua mappa del tesoro.",
+          "source": "Robert Louis Stevenson, Treasure Island (Londra, Cassell, 1883); nascita 13 novembre 1850 (Edimburgo), National Library of Scotland."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Magnifico cielo di Terra: **Giove in Vergine** e la **Luna Piena in Toro del 13 novembre** premiano la chiarezza di parola, la creatività concreta e la capacità di far capire anche concetti complessi in modo diretto.",
+            "Il **10 novembre 1483** nasceva a Eisleben **Martin Lutero**, che traducendo la Bibbia in tedesco (**1522–1534**) si mise ad ascoltare il parlato vivo delle piazze e delle famiglie, creando una lingua chiara e condivisa destinata a plasmare un’intera cultura.",
+            "In questi giorni abbandona il linguaggio burocratico o difensivo: una frase chiara e autentica arriverà dritta al bersaglio."
+          ],
+          "storyHook": "Luna Piena di Terra il 13: parla chiaro e diretto!",
+          "storyBody": "Come nella traduzione tedesca di **Martin Lutero** (nato il **10 novembre 1483**), scegli parole vive che tutti comprendono.",
+          "source": "Martin Lutero, nascita 10 novembre 1483 (Eisleben); traduzione tedesca della Bibbia (Wittenberg, 1522–1534), Britannica."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "La **Luna Piena in Toro del 13 novembre** richiama attenzione su casa, affetti e radici, chiedendoti di bilanciare i tuoi grandi ideali futuri con la cura affettuosa del luogo in cui vivi oggi.",
+            "Il **9 novembre 1934** nasceva a Brooklyn **Carl Sagan**, astronomo e divulgatore di *Cosmos* (**1980**): guidò la realizzazione del **Golden Record** lanciato nel **1977** sulle sonde Voyager, un messaggio di musica, saluti e suoni della Terra destinato alle stelle.",
+            "Guarda pure lontano verso le stelle, ma celebra con gratitudine il «pallido puntino blu» dei tuoi legami più vicini."
+          ],
+          "storyHook": "Luna Piena del 13 sulle radici: celebra il tuo «puntino blu».",
+          "storyBody": "Come **Carl Sagan** (nato il **9 novembre 1934**) con il *Golden Record*, unisci sguardo cosmico e amore per casa.",
+          "source": "Carl Sagan, Cosmos (1980) e Voyager Golden Record (NASA, 1977); nascita 9 novembre 1934 (Brooklyn), NASA History."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Sole in Scorpione e **Luna Piena in Toro del 13 novembre** ti regalano uno sguardo armonioso, scambi caldi e la capacità di trovare subito l’atmosfera giusta in ogni dialogo o progetto creativo.",
+            "Il **10 novembre 1928** nasceva a Roma **Ennio Morricone**: firmò oltre quattrocento colonne sonore mescolando orchestra classica, fischi, campane e silenzi sospesi, dimostrando che pochi suoni scelti con genio raccontano più di mille parole.",
+            "Ascolta il ritmo emotivo delle persone che incontri fino al 15: basterà una nota gentile al momento giusto per creare intesa."
+          ],
+          "storyHook": "Cielo armonioso fino al 15: poche note giuste creano magia!",
+          "storyBody": "Come **Ennio Morricone** (nato il **10 novembre 1928**), scegli i suoni essenziali per dare anima a ogni momento.",
+          "source": "Ennio Morricone, nascita 10 novembre 1928 (Roma); Premio Oscar alla carriera (2007) e per The Hateful Eight (2016), Treccani."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_11b",
+      "year": 2027,
+      "month": 11,
+      "half": 2,
+      "periodLabel": "16–30 Novembre 2027",
+      "periodShort": "16–30 Novembre",
+      "publishDate": "2027-11-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Il Sole entra in Sagittario il 22 novembre; Luna Nuova in Sagittario il 27 novembre; Giove in Vergine; Saturno retrogrado in Ariete; Urano retrogrado in Gemelli.",
+      "storySigns": [
+        "toro",
+        "scorpione",
+        "acquario"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–30 Novembre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nSeconda metà di novembre verso il Sole e la Luna Nuova in Sagittario (22 e 27): da Winston Churchill a René Magritte, da Voltaire a Louisa May Alcott, Jimi Hendrix ed Edwin Hubble.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale nuovo orizzonte vuoi aprire prima di dicembre 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Novembre #Storia #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–30 Novembre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 30 novembre: da Baruch Spinoza a Toulouse-Lautrec, da Mark Twain a Donizetti, Jonathan Swift e Carlo Collodi.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale storia ti ha strappato un sorriso o una riflessione? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Arriva il tuo carburante preferito! Dal **22 novembre** il Sole entra nel segno di Fuoco del Sagittario e la **Luna Nuova del 27 novembre** riaccende fiducia, determinazione e voglia di guardare ben oltre gli ostacoli immediati.",
+            "Il **30 novembre 1874** nasceva **Winston Churchill**, statista e scrittore Premio Nobel per la Letteratura (**1953**), che nei mesi più bui del **1940** seppe mobilitare un intero Paese grazie alla forza limpida e ostinata della parola pubblica.",
+            "Con la Luna Nuova di Fuoco del 27 scegli parole coraggiose e una direzione netta: il tuo entusiasmo trascinerà chi esitava."
+          ],
+          "storyHook": "Sole e Luna Nuova di Fuoco: riparte la tua carica migliore!",
+          "storyBody": "Come **Winston Churchill** (nato il **30 novembre 1874**), usa parole limpide e coraggiose per guidare la rotta.",
+          "source": "Winston Churchill, nascita 30 novembre 1874 (Blenheim Palace); Premio Nobel per la Letteratura (1953), Nobel Prize Archives."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Dal **22 novembre** si allenta la pressione delle opposizioni in Scorpione e la **Luna Nuova del 27** ti invita a guardare oltre le apparenze in una questione economica o personale: non tutto ciò che sembra rigido lo è davvero.",
+            "Il **21 novembre 1898** nasceva in Belgio **René Magritte**, che nel celebre quadro *Il tradimento delle immagini* (**1929**) dipinse una pipa realisticamente perfetta scrivendovi sotto «Ceci n’est pas une pipe», ricordando che l’etichetta non è mai la cosa reale.",
+            "Prima di giudicare una proposta o una persona, vai oltre la sua etichetta: scoprirai una risorsa inattesa."
+          ],
+          "storyHook": "Fine novembre più leggero: guarda oltre le etichette!",
+          "storyBody": "Come **René Magritte** (nato il **21 novembre 1898**), ricorda che l’apparenza non coincide mai con l’intera realtà.",
+          "source": "René Magritte, La Trahison des images (1929, Los Angeles County Museum of Art); nascita 21 novembre 1898 (Lessines)."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Dal **22 novembre** il Sole passa in opposizione nel Sagittario e la **Luna Nuova del 27** mette al centro il dialogo con gli altri: l’umorismo intelligente e lo spirito critico sono i tuoi alleati migliori contro i dogmi inutili.",
+            "Il **21 novembre 1694** nasceva a Parigi **Voltaire** (François-Marie Arouet), che nel breve romanzo filosofico *Candido* (**1759**) smontò con ironia fulminante ogni ottimismo cieco, chiudendo con un consiglio tanto semplice quanto immortale: «bisogna coltivare il nostro giardino».",
+            "Rispondi alle esagerazioni altrui con ironia leggera e poi torna a coltivare con cura il tuo «giardino» concreto."
+          ],
+          "storyHook": "Luna Nuova opposta il 27: usa ironia e coltiva il tuo giardino!",
+          "storyBody": "Come **Voltaire** (nato il **21 novembre 1694**) nel *Candido*, rispondi ai dogmi con ironia e fatti concreti.",
+          "source": "Voltaire (François-Marie Arouet), Candide, ou l'Optimisme (1759); nascita 21 novembre 1694 (Parigi), Bibliothèque nationale de France."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "La **Luna Nuova in Sagittario del 27 novembre** illumina la tua vita quotidiana e il modo in cui ti prendi cura di te stesso e degli altri: piccoli gesti regolari costruiscono un clima domestico e lavorativo molto più sereno.",
+            "Il **29 novembre 1832** nasceva **Louisa May Alcott**, che scrisse *Piccole donne* (**1868**) attingendo ai ricordi veri delle sue sorelle per sostenere la famiglia, creando nel personaggio di Jo March un ritratto indimenticabile di indipendenza e calore umano.",
+            "Trova un equilibrio gentile tra il sostegno agli altri e il tempo sacro dedicato ai tuoi progetti personali."
+          ],
+          "storyHook": "Luna Nuova del 27 sulla routine: cura gli altri senza dimenticarti!",
+          "storyBody": "Come **Louisa May Alcott** (nata il **29 novembre 1832**), unisci affetto profondo e indipendenza creativa.",
+          "source": "Louisa May Alcott, Little Women / Piccole donne (Boston, Roberts Brothers, 1868); nascita 29 novembre 1832, Library of Congress."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Che risveglio! Il **22 novembre** il Sole accende il segno amico del Sagittario e la **Luna Nuova del 27 novembre** apre una stagione scintillante per la creatività, l’amore e la voglia di sperimentare senza paura.",
+            "Il **27 novembre 1942** nasceva a Seattle **Jimi Hendrix**: da mancino che suonava una chitarra da destri capovolta con le corde rimontate al contrario, trasformò rumori e feedback in un linguaggio musicale del tutto nuovo con *Are You Experienced* (**1967**).",
+            "Quello che ti sembra un difetto o un limite potrebbe diventare proprio la tua firma inconfondibile: osa sperimentare."
+          ],
+          "storyHook": "Sole e Luna Nuova di Fuoco dal 22: libera la tua firma unica!",
+          "storyBody": "Come **Jimi Hendrix** (nato il **27 novembre 1942**), trasforma una diversità nel tuo stile inconfondibile.",
+          "source": "Jimi Hendrix, nascita 27 novembre 1942 (Seattle); album di debutto Are You Experienced (1967), Rock & Roll Hall of Fame."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Con **Giove nel tuo segno** e la **Luna Nuova del 27 novembre** che tocca le tue fondamenta, è il momento perfetto per allargare la scala dei tuoi progetti domestici o professionali senza perdere la precisione dello sguardo.",
+            "Il **20 novembre 1889** nasceva **Edwin Hubble**: osservando la nebulosa di Andromeda e misurando lo spostamento della luce delle galassie lontane (**1929**), dimostrò che l’universo è immensamente più grande della nostra galassia e in continua espansione.",
+            "Non restringere il campo per prudenza eccessiva: i tuoi strumenti di misura sono pronti per orizzonti molto più vasti."
+          ],
+          "storyHook": "Fine novembre ti allarga l’orizzonte: guarda più lontano!",
+          "storyBody": "Come **Edwin Hubble** (nato il **20 novembre 1889**), scopri quanto è più grande lo spazio intorno a te.",
+          "source": "Edwin Hubble, A Relation between Distance and Radial Velocity among Extra-Galactic Nebulae (PNAS, 1929); nascita 20 novembre 1889."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Dal **22 novembre** il Sole in Sagittario e la **Luna Nuova del 27** vivacizzano la comunicazione, lo studio e gli spostamenti brevi: la chiarezza mentale ti permette di smontare tensioni inutili con calma geometrica.",
+            "Il **24 novembre 1632** nasceva ad Amsterdam **Baruch Spinoza**: mentre si guadagnava da vivere molando con precisione lenti per telescopi e microscopi, compose l’*Etica* (**1677**), invitando a comprendere le passioni umane invece di deriderle o subirle.",
+            "Pulisci la lente con cui guardi una discussione recente: capire le cause calma subito gli animi."
+          ],
+          "storyHook": "Luna Nuova del 27 brillante: chiarezza geometrica nei dialoghi!",
+          "storyBody": "Come **Baruch Spinoza** (nato il **24 novembre 1632**), pulisci le lenti del pensiero per capire meglio le emozioni.",
+          "source": "Baruch Spinoza, Ethica ordine geometrico demonstrata (Amsterdam, 1677); nascita 24 novembre 1632 (Amsterdam), Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Si chiudono gli ultimi giorni del tuo compleanno fino al **21 novembre**, e poi la **Luna Nuova del 27** sposta l’attenzione sulle tue risorse concrete e sul modo più diretto e incisivo di presentare il tuo lavoro.",
+            "Il **24 novembre 1864** nasceva ad Albi **Henri de Toulouse-Lautrec**: con i suoi manifesti litografici per il *Moulin Rouge* (**1891**), usò linee sintetiche, campiture piatte e colori netti inventando l’estetica del poster moderno.",
+            "Dopo il tuo compleanno, traduci le intuizioni profonde in un messaggio immediato, visivo e impossibile da ignorare."
+          ],
+          "storyHook": "Dopo il compleanno, punta su segni chiari e immediati!",
+          "storyBody": "Come **Henri de Toulouse-Lautrec** (nato il **24 novembre 1864**), comunica con sintesi, colore e carattere.",
+          "source": "Henri de Toulouse-Lautrec, manifesto Moulin Rouge: La Goulue (Parigi, 1891); nascita 24 novembre 1864 (Albi), Musée Toulouse-Lautrec."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Buon compleanno! Il **22 novembre** il Sole entra nel tuo segno e il **27 novembre** la **Luna Nuova in Sagittario** inaugura il tuo nuovo anno personale con freschezza, ironia e desiderio di strade nuove.",
+            "Il **30 novembre 1835** nasceva nel Missouri **Mark Twain** (Samuel Clemens), ex pilota di battelli sul Mississippi che in *Le avventure di Huckleberry Finn* (**1884**) trasformò la parlata viva del fiume in uno dei pilastri della letteratura americana.",
+            "Festeggia il tuo nuovo anno lasciando la riva delle frasi preconfezionate: il tuo racconto migliore ha la tua voce autentica."
+          ],
+          "storyHook": "Sole e Luna Nuova nel segno: buon inizio del tuo anno!",
+          "storyBody": "Come **Mark Twain** (nato il **30 novembre 1835**), lascia gli schemi vecchi e naviga il fiume con la tua voce vera.",
+          "source": "Mark Twain, Adventures of Huckleberry Finn (1884); nascita 30 novembre 1835 (Florida, Missouri), Library of Congress."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Con il Sole che entra in Sagittario il **22 novembre**, inizia il mese di preparazione che precede il tuo compleanno: meno palco e più lavoro concentrato dietro le quinte, dove riesci a produrre risultati sorprendenti in tempi brevi.",
+            "Il **29 novembre 1797** nasceva a Bergamo **Gaetano Donizetti**: nel **1832** compose la musica de *L’elisir d’amore* in circa due settimane per salvare la stagione di un teatro milanese rimasto senza opera, regalando al repertorio uno dei suoi capolavori più amati.",
+            "Non sottovalutare la tua capacità di concentrazione silenziosa: due settimane focalizzate bastano a creare qualcosa di splendido."
+          ],
+          "storyHook": "Mese di preparazione al compleanno: focus silenzioso e rapido!",
+          "storyBody": "Come **Gaetano Donizetti** (nato il **29 novembre 1797**) con *L’elisir d’amore*, la concentrazione fa miracoli.",
+          "source": "Gaetano Donizetti, L'elisir d'amore (Milano, Teatro della Canobbiana, 12 maggio 1832); nascita 29 novembre 1797, Fondazione Donizetti."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Dal **22 novembre** il Sole in Sagittario e la **Luna Nuova del 27** rianimano la tua vita sociale, le reti di amici e i progetti collettivi: cambiare punto di vista ti aiuta a vedere subito le proporzioni reali di ogni problema.",
+            "Il **30 novembre 1667** nasceva a Dublino **Jonathan Swift**, che nei *Viaggi di Gulliver* (**1726**) fece incontrare al suo protagonista giganti e lillipuziani per dimostrare con satira geniale quanto i nostri giudizi dipendano dalla scala con cui guardiamo il mondo.",
+            "Confrontati con amici di mondi diversi dal tuo: cambiare scala trasforma un problema gigante in un dettaglio gestibile."
+          ],
+          "storyHook": "Luna Nuova del 27 sociale: cambia scala e tutto si chiarisce!",
+          "storyBody": "Come **Jonathan Swift** (nato il **30 novembre 1667**) con *Gulliver*, cambia prospettiva per ridimensionare i problemi.",
+          "source": "Jonathan Swift, Gulliver's Travels (Londra, Benjamin Motte, 1726); nascita 30 novembre 1667 (Dublino), British Library."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Dal **22 novembre** il Sole e poi la **Luna Nuova del 27** illuminano il punto più alto del tuo oroscopo: è ora di dare una direzione chiara alle tue aspirazioni, evitando scorciatoie luccicanti ma poco affidabili.",
+            "Il **24 novembre 1826** nasceva a Firenze **Carlo Collodi** (Carlo Lorenzini), che in *Le avventure di Pinocchio* (**1883**) raccontò come si diventa davvero grandi non evitando gli errori, ma imparando a distinguere i falsi amici dalla responsabilità autentica.",
+            "Datti un traguardo concreto con la Luna Nuova del 27 e diffida dei «campi dei miracoli»: il tuo impegno vero basta e avanza."
+          ],
+          "storyHook": "Luna Nuova del 27 al culmine: scegli la strada vera, zero scorciatoie!",
+          "storyBody": "Come insegna **Carlo Collodi** (nato il **24 novembre 1826**) in *Pinocchio*, cresci scegliendo l’impegno vero.",
+          "source": "Carlo Collodi (Carlo Lorenzini), Le avventure di Pinocchio (Firenze, Felice Paggi, 1883); nascita 24 novembre 1826, Treccani."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_12a",
+      "year": 2027,
+      "month": 12,
+      "half": 1,
+      "periodLabel": "1–15 Dicembre 2027",
+      "periodShort": "1–15 Dicembre",
+      "publishDate": "2027-12-01",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Sole in Sagittario; Luna Piena in Gemelli (Luna Fredda) il 13 dicembre; Giove in Vergine; Saturno rallenta in Ariete prima della ripartenza diretta di fine mese.",
+      "storySigns": [
+        "gemelli",
+        "sagittario",
+        "pesci"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 1–15 Dicembre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nPrima metà di dicembre verso la Luna Piena in Gemelli del 13: da Gustave Flaubert a Georges Seurat, da Emily Dickinson a Maria Callas, Walt Disney e Tycho Brahe.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e come stai vivendo questo inizio dicembre 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #Dicembre #Letteratura #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 1–15 Dicembre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nSeconda metà dello zodiaco fino al 15 dicembre: da Orazio a Edvard Munch, da Joseph Conrad alla Dichiarazione Universale dei Diritti Umani, da Grace Hopper a Rainer Maria Rilke.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nQuale tra queste sei storie porti con te verso le feste? Scrivimelo nei commenti 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Splendido avvio di dicembre con **Sole in Sagittario** e **Luna Piena in Gemelli del 13 dicembre**: fioccano inviti, idee e scambi vivaci, ma il tocco da maestro sta nello scegliere la parola esatta invece di dirne dieci di troppo.",
+            "Il **12 dicembre 1821** nasceva a Rouen **Gustave Flaubert**, che per scrivere *Madame Bovary* (**1857**) impiegò quasi cinque anni leggendo ogni frase ad alta voce nel suo studio pur di trovare sempre *le mot juste*, la parola insostituibile.",
+            "Intorno al 13 dicembre rileggi ad alta voce ciò che vuoi dire o proporre: la frase precisa apre ogni porta."
+          ],
+          "storyHook": "Sole e Luna Piena amici: scegli la parola insostituibile!",
+          "storyBody": "Come **Gustave Flaubert** (nato il **12 dicembre 1821**), cerca la parola esatta che fa centro al primo colpo.",
+          "source": "Gustave Flaubert, Madame Bovary (Parigi, Michel Lévy, 1857); nascita 12 dicembre 1821 (Rouen), BnF."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "La **Luna Piena in Gemelli del 13 dicembre** accende il settore delle risorse e dei bilanci di fine anno: guardare l’insieme dei piccoli progressi fatti nei mesi scorsi ti farà capire quanto solido sia il tuo quadro.",
+            "Il **2 dicembre 1859** nasceva a Parigi **Georges Seurat**: per dipingere *Una domenica pomeriggio sull’isola della Grande-Jatte* (**1884–1886**) accostò per due anni migliaia di minuscoli puntini di colore puro che, visti alla giusta distanza, si fondono in luce vibrante.",
+            "Fai un passo indietro per ammirare il quadro intero del tuo 2027: ogni singolo puntino quotidiano ha costruito armonia."
+          ],
+          "storyHook": "Bilanci di dicembre: guarda il quadro dalla giusta distanza!",
+          "storyBody": "Come **Georges Seurat** (nato il **2 dicembre 1859**), scopri come mille piccoli gesti compongono un capolavoro.",
+          "source": "Georges Seurat, Un dimanche après-midi à l'Île de la Grande Jatte (1884–1886, Art Institute of Chicago); nascita 2 dicembre 1859."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "La **Luna Piena nel tuo segno del 13 dicembre** (Luna Fredda) è uno dei momenti più luminosi dell’anno: ti restituisce voce, chiarezza interiore e il coraggio di dire esattamente ciò che pensi senza cercare approvazione esterna.",
+            "Il **10 dicembre 1830** nasceva ad Amherst **Emily Dickinson**: pubblicò appena una decina di poesie in vita, ma nei suoi quaderni cuciti a mano lasciò quasi **1.800 testi** folgoranti sulla libertà interiore e sull’incanto delle piccole cose.",
+            "Celebra la tua Luna Piena del 13 dando dignità ai tuoi pensieri più autentici: ciò che scrivi e custodisci oggi ha un valore enorme."
+          ],
+          "storyHook": "Luna Piena nel tuo segno il 13 dicembre: brilla la tua voce!",
+          "storyBody": "Come **Emily Dickinson** (nata il **10 dicembre 1830**), custodisci e fai brillare la tua voce più autentica.",
+          "source": "Emily Dickinson, nascita 10 dicembre 1830 (Amherst, Massachusetts); Emily Dickinson Archive (Harvard University)."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Mentre il ritmo di dicembre accelera intorno a te, la **Luna Piena del 13 dicembre** ti chiede una pausa di cura emotiva: proteggere la tua energia ti permetterà di dare il massimo quando salirai in scena.",
+            "Il **2 dicembre 1923** nasceva a New York **Maria Callas**: dietro la legenda della «Divina» c’erano ore di studio maniacale su ogni partitura e sul testo tragico, per unire sempre tecnica impeccabile e intensità emotiva totale.",
+            "Concediti silenzio e preparazione curata prima di un appuntamento importante: l’emozione vera rende al meglio quando è ben sostenuta."
+          ],
+          "storyHook": "Dicembre frenetico: proteggi la tua energia e cura il dettaglio!",
+          "storyBody": "Come **Maria Callas** (nata il **2 dicembre 1923**), sostieni la sensibilità con una preparazione impeccabile.",
+          "source": "Maria Callas (Sophia Cecelia Kalos), nascita 2 dicembre 1923 (New York); Archivio Storico Teatro alla Scala, Treccani."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Bellissima combinazione di **Sole in Sagittario** e **Luna Piena in Gemelli il 13 dicembre**: tornano entusiasmo, spirito di squadra e il piacere di condividere un sogno ambizioso con chi sa renderlo reale accanto a te.",
+            "Il **5 dicembre 1901** nasceva a Chicago **Walt Disney**: quando decise di realizzare *Biancaneve e i sette nani* (**1937**), tutti a Hollywood la chiamarono «la follia di Disney», convinti che nessuno avrebbe guardato un cartone animato lungo un’ora e mezza. Fu un trionfo mondiale.",
+            "Se un’idea ti fa brillare gli occhi e mette insieme persone di talento, difendila col sorriso fino alla prima proiezione."
+          ],
+          "storyHook": "Sole e Luna Piena in festa: difendi il tuo sogno più audace!",
+          "storyBody": "Come **Walt Disney** (nato il **5 dicembre 1901**) con *Biancaneve*, trasforma la «follia» in un classico.",
+          "source": "Walt Disney, nascita 5 dicembre 1901 (Chicago); prima di Snow White and the Seven Dwarfs (21 dicembre 1937), Britannica."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "La **Luna Piena in Gemelli del 13 dicembre** accende i riflettori sul tuo operato e sui risultati dell’anno: **Giove nel segno** premia la precisione delle tue osservazioni, che adesso diventano visibili a tutti.",
+            "Il **14 dicembre 1546** nasceva **Tycho Brahe**: nel suo osservatorio sull’isola di Ven costruì strumenti giganteschi in ottone e compilò per vent’anni i cataloghi stellari più accurati mai realizzati a occhio nudo, aprendo la strada all’astronomia moderna.",
+            "Presenta con orgoglio i dati e i traguardi che hai raccolto nel corso dell’anno: la precisione costante lascia sempre il segno."
+          ],
+          "storyHook": "Luna Piena del 13 in vetta: mostra i frutti della tua precisione!",
+          "storyBody": "Come **Tycho Brahe** (nato il **14 dicembre 1546**), l’osservazione paziente apre nuove strade a tutti.",
+          "source": "Tycho Brahe, Astronomiae instauratae progymnasmata (1602); nascita 14 dicembre 1546 (Knutstorp), Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Che armonia! Sole in Sagittario e **Luna Piena d’Aria in Gemelli del 13 dicembre** regalano leggerezza, conversazioni stimolanti, viaggi o letture capaci di rimetterti in pace con il tempo che passa.",
+            "L’**8 dicembre 65 a.C.** nasceva a Venosa il poeta latino **Orazio**, che nelle *Odi* ci ha lasciato insieme l’invito del *carpe diem* — cogliere con gratitudine il giorno presente — e la saggezza dell’*aurea mediocritas*, il giusto mezzo lontano dagli eccessi.",
+            "Goditi questa prima metà di dicembre senza rincorrere tutto: assapora davvero l’istante che stai vivendo."
+          ],
+          "storyHook": "Luna Piena d’Aria il 13: cogli il giorno con giusta misura!",
+          "storyBody": "Come canta **Orazio** (nato l’**8 dicembre 65 a.C.**), unisci il gusto del *carpe diem* alla serenità del giusto mezzo.",
+          "source": "Quinto Orazio Flacco, Odi (Carmina, I, 11 e II, 10); nascita 8 dicembre 65 a.C. (Venosa), Enciclopedia Treccani."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "La **Luna Piena in Gemelli del 13 dicembre** porta chiarezza su una questione delicata o su un peso emotivo che tenevi dentro da tempo: dare un nome preciso a ciò che provi gli toglie subito potere.",
+            "Il **12 dicembre 1863** nasceva in Norvegia **Edvard Munch**, che nel celebre *L’urlo* (**1893**) diede forma visibile all’inquietudine del cielo rosso di un tramonto su Oslo, trasformando una paura intima in una delle immagini più universali dell’arte.",
+            "Non trattenere tutto in silenzio fino alle feste: esprimere con sincerità ciò che senti ti restituisce sollievo e forza."
+          ],
+          "storyHook": "Luna Piena del 13 catartica: dai un nome a ciò che senti!",
+          "storyBody": "Come **Edvard Munch** (nato il **12 dicembre 1863**), dare forma a un’emozione la trasforma in consapevolezza.",
+          "source": "Edvard Munch, Skrik / L'urlo (1893, Museo Nazionale di Oslo); nascita 12 dicembre 1863 (Løten), Munchmuseet."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Il Sole brilla nel tuo segno e la **Luna Piena opposta in Gemelli del 13 dicembre** illumina gli incontri, le collaborazioni e le nuove lingue — reali o simboliche — che hai imparato parlando con persone diverse da te.",
+            "Il **3 dicembre 1857** nasceva **Joseph Conrad** (Józef Teodor Konrad Korzeniowski): polacco di nascita, imparò l’inglese solo da adulto navigando come ufficiale di marina, eppure divenne uno dei più grandi prosatori della lingua inglese con *Cuore di tenebra* (**1899**).",
+            "Non è mai troppo tardi per imparare un linguaggio nuovo o abbracciare una vocazione scoperta in viaggio: il tuo mese ti spinge avanti."
+          ],
+          "storyHook": "Sole nel segno e Luna Piena il 13: impara un linguaggio nuovo!",
+          "storyBody": "Come **Joseph Conrad** (nato il **3 dicembre 1857**), non è mai tardi per diventare maestro di una nuova rotta.",
+          "source": "Joseph Conrad, Heart of Darkness (1899); nascita 3 dicembre 1857 (Berdyčiv), Encyclopaedia Britannica."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "La **Luna Piena in Gemelli del 13 dicembre** ti aiuta a chiudere con ordine pratiche, scadenze e impegni di fine anno prima che il Sole raggiunga il tuo segno: il vero rigore è quello che tutela la dignità delle persone.",
+            "Il **10 dicembre 1948** a Parigi l’Assemblea Generale dell’ONU approvò la **Dichiarazione Universale dei Diritti Umani**, redatta da un comitato presieduto da **Eleanor Roosevelt**, fissando in trenta articoli chiari e condivisi i principi fondamentali di dignità e libertà.",
+            "Metti ordine nei tuoi impegni di dicembre ricordando sempre per chi lo fai: le regole migliori proteggono le persone."
+          ],
+          "storyHook": "Chiudi le pratiche entro il 13: le regole migliori tutelano tutti.",
+          "storyBody": "Come nella **Dichiarazione Universale dei Diritti Umani** (**10 dicembre 1948**), metti la dignità al centro di ogni regola.",
+          "source": "Dichiarazione Universale dei Diritti Umani (ONU, Parigi, 10 dicembre 1948), comitato presieduto da Eleanor Roosevelt; United Nations."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Fantastico! Sole in Sagittario e **Luna Piena d’Aria in Gemelli il 13 dicembre** accendono la tua inventiva, il divertimento e le intuizioni tecnologiche o creative capaci di semplificare la vita a tutti.",
+            "Il **9 dicembre 1906** nasceva a New York **Grace Hopper**, matematica e ammiraglio che ideò il primo compilatore e contribuì a creare il linguaggio **COBOL**, convinta che i computer dovessero capire parole vicine al linguaggio umano e non solo codici astrusi.",
+            "Intorno al 13 dicembre semplifica un processo complicato: rendere accessibile ciò che era difficile è la vera innovazione."
+          ],
+          "storyHook": "Luna Piena d’Aria il 13: innova rendendo tutto più semplice!",
+          "storyBody": "Come **Grace Hopper** (nata il **9 dicembre 1906**), fai parlare il futuro con parole semplici e chiare.",
+          "source": "Grace Murray Hopper, nascita 9 dicembre 1906 (New York); primo compilatore (1952) e linguaggio COBOL (1959), Smithsonian."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "La **Luna Piena in Gemelli del 13 dicembre** richiama dolcezza tra le mura di casa e ti invita a non avere fretta di risolvere tutti i dubbi di fine anno entro una singola settimana.",
+            "Il **4 dicembre 1875** nasceva a Praga **Rainer Maria Rilke**, che nelle *Lettere a un giovane poeta* (**1903–1908**) scrisse un consiglio celebre per chi cerca la propria strada: «abbi pazienza verso tutto ciò che è irrisolto nel tuo cuore e cerca di amare le domande stesse».",
+            "Rallenta il passo verso metà dicembre: alcune risposte maturano proprio mentre vivi serenamente le tue giornate."
+          ],
+          "storyHook": "Luna Piena del 13 in casa: ama le domande e non avere fretta!",
+          "storyBody": "Come scrive **Rainer Maria Rilke** (nato il **4 dicembre 1875**), vivi le domande con pazienza finché maturano le risposte.",
+          "source": "Rainer Maria Rilke, Briefe an einen jungen Dichter / Lettere a un giovane poeta (1903–1908, pubb. 1929); nascita 4 dicembre 1875."
+        }
+      ]
+    },
+    {
+      "id": "oro_2027_12b",
+      "year": 2027,
+      "month": 12,
+      "half": 2,
+      "periodLabel": "16–31 Dicembre 2027",
+      "periodShort": "16–31 Dicembre",
+      "publishDate": "2027-12-16",
+      "schedule": {
+        "part2Time": "08:30",
+        "part1Time": "09:00",
+        "storiesTime": "09:30"
+      },
+      "palette": "pearl",
+      "astroNotes": "Solstizio d'Inverno il 22 dicembre (il Sole entra in Capricorno); Saturno torna diretto il 24 dicembre; Luna Nuova in Capricorno il 27 dicembre; chiusura del 2027 verso il 2028.",
+      "storySigns": [
+        "cancro",
+        "leone",
+        "vergine"
+      ],
+      "storyInviteHeadline": "Leggi tutti i 12 segni nei due post appena usciti!",
+      "storyInviteSubline": "Ariete–Vergine · Bilancia–Pesci",
+      "captions": {
+        "part1": "✨ L'Oroscopo di Prof. Memmo · 16–31 Dicembre 2027\nAriete · Toro · Gemelli · Cancro · Leone · Vergine\n\nUltima edizione del 2027 tra il Solstizio d'Inverno del 22, Saturno diretto il 24 e la Luna Nuova in Capricorno del 27: da Beethoven a Matisse, da Italo Svevo a Édith Piaf, Masaccio e Giovanni Keplero.\n\n👉 Sei Bilancia, Scorpione, Sagittario, Capricorno, Acquario o Pesci? Trovi gli altri sei segni nel post accanto sul profilo!\n\nDimmi il tuo segno nei commenti e quale desiderio porti nel 2028 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #SolstizioDInverno #BuoneFeste #Cultura",
+        "part2": "✨ L'Oroscopo di Prof. Memmo · 16–31 Dicembre 2027\nBilancia · Scorpione · Sagittario · Capricorno · Acquario · Pesci\n\nGran finale dell'anno fino al 31 dicembre: da Kandinskij a Jean Racine, da Kipling a Louis Pasteur, Srinivasa Ramanujan e Paul Klee, sei storie vere per salutare il 2027.\n\n👉 Cerchi Ariete, Toro, Gemelli, Cancro, Leone o Vergine? Li trovi nel post accanto sul profilo!\n\nGrazie per aver viaggiato con noi per tutto il 2027! Quale storia ti ha emozionato di più? 👇\n\nL'astrologia qui è un gioco simbolico; i fatti storici e culturali raccontati sono invece rigorosamente veri.\n\n#OroscopoProfMemmo #ProfMemmo #Oroscopo #CuriositàStoriche #Divulgazione #Cultura"
+      },
+      "signs": [
+        {
+          "id": "ariete",
+          "name": "Ariete",
+          "dates": "21 marzo – 19 aprile",
+          "paragraphs": [
+            "Grande sblocco di fine anno! Dopo il **Solstizio d’Inverno del 22 dicembre**, il **24 dicembre Saturno torna finalmente diretto** alleggerendo il peso degli ultimi mesi, e la **Luna Nuova del 27** ti lancia verso un 2028 ambizioso.",
+            "Il **17 dicembre 1770** veniva battezzato a Bonn **Ludwig van Beethoven**: ormai completamente sordo, diresse a Vienna la prima della *Sinfonia n. 9* (**1824**), trasformando un limite drammatico nell’*Inno alla Gioia*, canto universale di fratellanza.",
+            "Chiudi il 2027 con il cuore largo: gli ostacoli che hai superato quest’anno sono diventati la tua sinfonia più bella."
+          ],
+          "storyHook": "Saturno riparte il 24 dicembre: il tuo 2028 suona forte!",
+          "storyBody": "Come **Ludwig van Beethoven** (battezzato il **17 dicembre 1770**), trasforma ogni prova nel tuo *Inno alla Gioia*.",
+          "source": "Ludwig van Beethoven, battesimo 17 dicembre 1770 (Bonn); Sinfonia n. 9 in re minore op. 125 (Vienna, 7 maggio 1824), Beethoven-Haus."
+        },
+        {
+          "id": "toro",
+          "name": "Toro",
+          "dates": "20 aprile – 20 maggio",
+          "paragraphs": [
+            "Meraviglioso finale in **trigono di Terra**: dal **22 dicembre** il Sole in Capricorno e la **Luna Nuova del 27 dicembre** accendono la voglia di reinventarti con gioia e di progettare un viaggio o una sfida nuova per il 2028.",
+            "Il **31 dicembre 1869** nasceva **Henri Matisse**: quando in tarda età non riuscì più a stare in piedi davanti al cavalletto, inventò i luminosi *gouaches découpées* di *Jazz* (**1947**), imparando a «dipingere con le forbici» e aprendo una seconda giovinezza artistica.",
+            "Se un vecchio strumento non basta più, cambia tecnica col sorriso: il 2028 ti aspetta con colori nuovi."
+          ],
+          "storyHook": "Trigono di Terra dal 22: chiudi l’anno con colori nuovi!",
+          "storyBody": "Come **Henri Matisse** (nato il **31 dicembre 1869**), reinventa i tuoi strumenti e continua a creare gioia.",
+          "source": "Henri Matisse, nascita 31 dicembre 1869 (Le Cateau-Cambrésis); Jazz (Parigi, Tériade, 1947), Musée Matisse / MoMA."
+        },
+        {
+          "id": "gemelli",
+          "name": "Gemelli",
+          "dates": "21 maggio – 20 giugno",
+          "paragraphs": [
+            "Il **Solstizio d’Inverno del 22 dicembre** e la **Luna Nuova in Capricorno del 27** ti invitano a fare patti sinceri con te stesso, sorridendo con ironia dei buoni propositi troppo solenni che ogni dicembre promettiamo e rimandiamo.",
+            "Il **19 dicembre 1861** nasceva a Trieste **Italo Svevo** (Aron Hector Schmitz), che ne *La coscienza di Zeno* (**1923**) rese immortale l’ironia delle infinite «ultime sigarette» annotate sui muri come data di un cambiamento sempre promesso.",
+            "Per il 2028 scegli un solo proposito piccolo e vero invece di dieci promesse teatrali: questa volta lo manterrai davvero."
+          ],
+          "storyHook": "Buoni propositi 2028? Scegline uno vero, niente «ultime sigarette»!",
+          "storyBody": "Come insegna con ironia **Italo Svevo** (nato il **19 dicembre 1861**), meglio un passo reale oggi di mille promesse.",
+          "source": "Italo Svevo, La coscienza di Zeno (Bologna, Cappelli, 1923); nascita 19 dicembre 1861 (Trieste), Museo Sveviano."
+        },
+        {
+          "id": "cancro",
+          "name": "Cancro",
+          "dates": "21 giugno – 22 luglio",
+          "paragraphs": [
+            "Con il **Solstizio del 22 dicembre** il Sole entra nel segno opposto del Capricorno e la **Luna Nuova del 27 dicembre** inaugura un nuovo capitolo nei rapporti più stretti: è tempo di calore autentico, gratitudine e brindisi sentiti.",
+            "Il **19 dicembre 1915** nasceva a Parigi **Édith Piaf**: cresciuta cantando per strada, scrisse i versi de *La Vie en rose* (**1945**) trasformando fragilità e fatica in una voce capace di scaldare le sale di tutto il mondo.",
+            "Chiudi il 2027 stringendo forte chi ha camminato al tuo fianco: la tua forza più grande resta la sincerità del cuore."
+          ],
+          "storyHook": "Luna Nuova del 27 sui legami: brinda con chi conta davvero!",
+          "storyBody": "Come **Édith Piaf** (nata il **19 dicembre 1915**), trasforma ogni emozione vissuta in calore autentico.",
+          "source": "Édith Piaf (Édith Giovanna Gassion), nascita 19 dicembre 1915 (Parigi); La Vie en rose (1945–1946), BnF / Britannica."
+        },
+        {
+          "id": "leone",
+          "name": "Leone",
+          "dates": "23 luglio – 22 agosto",
+          "paragraphs": [
+            "Feste luminose e concrete: dopo il **Solstizio del 22 dicembre**, **Saturno diretto il 24** e la **Luna Nuova del 27** ti aiutano a impostare un ritmo più sano, solido e ben proporzionato per affrontare il nuovo anno.",
+            "Il **21 dicembre 1401** nasceva **Masaccio** (Tommaso di ser Giovanni): in pochi anni dipinse la *Cappella Brancacci* a Firenze (**1424–1428**), dando ai corpi volume reale, luce coerente e prospettiva umana e inaugurando la pittura del Rinascimento.",
+            "Chiudi l’anno rimettendo al centro ciò che dà spessore e luce vera alle tue giornate: il 2028 partirà col piede giusto."
+          ],
+          "storyHook": "Solstizio e Luna Nuova del 27: dai luce e volume al tuo 2028!",
+          "storyBody": "Come **Masaccio** (nato il **21 dicembre 1401**), costruisci il nuovo anno con luce reale e solide proporzioni.",
+          "source": "Masaccio, affreschi della Cappella Brancacci (Santa Maria del Carmine, Firenze, 1424–1428); nascita 21 dicembre 1401, Treccani."
+        },
+        {
+          "id": "vergine",
+          "name": "Vergine",
+          "dates": "23 agosto – 22 settembre",
+          "paragraphs": [
+            "Splendido **trigono di Terra** con il **Solstizio d’Inverno del 22 dicembre** e la **Luna Nuova del 27 dicembre**: tra gioia, affetti e creatività, scopri che la vita funziona benissimo anche quando le orbite non sono cerchi perfetti.",
+            "Il **27 dicembre 1571** nasceva **Giovanni Keplero**: dopo anni di calcoli su Marte dovette rinunciare all’idea classica delle orbite circolari perfette, scoprendo nell’*Astronomia nova* (**1609**) che i pianeti si muovono lungo splendide **ellissi**.",
+            "Saluta il 2027 accettando la bellezza delle tue «ellissi»: l’armonia vera non ha bisogno di essere rigida per funzionare."
+          ],
+          "storyHook": "Solstizio e Luna Nuova di Terra: ama la bellezza delle tue ellissi!",
+          "storyBody": "Come **Giovanni Keplero** (nato il **27 dicembre 1571**), scopri l’armonia anche fuori dai cerchi perfetti.",
+          "source": "Giovanni Keplero (Johannes Kepler), Astronomia nova (1609); nascita 27 dicembre 1571 (Weil der Stadt), Britannica."
+        },
+        {
+          "id": "bilancia",
+          "name": "Bilancia",
+          "dates": "23 settembre – 22 ottobre",
+          "paragraphs": [
+            "Il **Solstizio d’Inverno del 22 dicembre** e la **Luna Nuova del 27** riportano il baricentro su casa, affetti e pace interiore, mentre **Saturno diretto dal 24** sblocca una promessa o un equilibrio relazionale atteso da tempo.",
+            "Il **16 dicembre 1866** nasceva a Mosca **Vasilij Kandinskij**: pioniere dell’astrattismo, ne *Lo spirituale nell’arte* (**1911**) paragonò i colori agli strumenti di un’orchestra capaci di far vibrare direttamente l’anima umana.",
+            "Circondati di colori, musiche e persone che risuonano con te: ricaricare l’armonia interiore è il miglior regalo di fine anno."
+          ],
+          "storyHook": "Solstizio in famiglia e Saturno diretto il 24: torna la tua musica!",
+          "storyBody": "Come **Vasilij Kandinskij** (nato il **16 dicembre 1866**), circondati di armonie che fanno vibrare l’animo.",
+          "source": "Vasilij Kandinskij, Über das Geistige in der Kunst / Lo spirituale nell'arte (Monaco, 1911); nascita 16 dicembre 1866, Centre Pompidou."
+        },
+        {
+          "id": "scorpione",
+          "name": "Scorpione",
+          "dates": "23 ottobre – 21 novembre",
+          "paragraphs": [
+            "Chiusura d’anno lucidissima e serena: dal **22 dicembre** il Sole in Capricorno e la **Luna Nuova del 27** ti regalano parole misurate, scambi profondi e la capacità di chiudere il 2027 senza lasciare strascichi inutili.",
+            "Il **22 dicembre 1639** veniva battezzato **Jean Racine**, maestro del teatro classico francese che nella *Fedra* (**1677**) seppe raccontare le tempeste più violente del cuore umano attraverso versi di limpidezza e disciplina cristallina.",
+            "Una conversazione sincera ma misurata prima di Capodanno rimetterà in ordine un legame importante."
+          ],
+          "storyHook": "Fine dicembre limpido: chiarezza e misura nei dialoghi!",
+          "storyBody": "Come **Jean Racine** (battezzato il **22 dicembre 1639**), governa le emozioni forti con parole cristalline.",
+          "source": "Jean Racine, Phèdre / Fedra (Parigi, 1° gennaio 1677); battesimo 22 dicembre 1639 (La Ferté-Milon), BnF."
+        },
+        {
+          "id": "sagittario",
+          "name": "Sagittario",
+          "dates": "22 novembre – 21 dicembre",
+          "paragraphs": [
+            "Fino al **21 dicembre** festeggi gli ultimi giorni del tuo compleanno, poi il **Solstizio del 22** e la **Luna Nuova del 27** ti aiutano a dare basi solide ai tuoi sogni, mentre **Saturno diretto dal 24** premia la tua maturità.",
+            "Il **30 dicembre 1865** nasceva a Bombay **Rudyard Kipling**, Premio Nobel (**1907**): nella celebre poesia *If—* (**1910**) sintetizzò la virtù della stabilità interiore nel saper trattare allo stesso modo «Trionfo e Disastro», senza mai perdere la misura.",
+            "Entra nel 2028 tenendo viva la tua fiamma ma ben saldo sui piedi: sarà un anno davvero costruttivo."
+          ],
+          "storyHook": "Fino al 21 il tuo Sole brilla, poi solidità verso il 2028!",
+          "storyBody": "Come nei versi di *If—* di **Rudyard Kipling** (nato il **30 dicembre 1865**), resta saldo tanto nei trionfi quanto nelle prove.",
+          "source": "Rudyard Kipling, If— (Rewards and Fairies, 1910); nascita 30 dicembre 1865 (Bombay), Nobel Prize Archives (1907)."
+        },
+        {
+          "id": "capricorno",
+          "name": "Capricorno",
+          "dates": "22 dicembre – 19 gennaio",
+          "paragraphs": [
+            "Buon compleanno e buon **Solstizio d’Inverno**! Il **22 dicembre** il Sole entra nel tuo segno, il **24** il tuo pianeta **Saturno torna finalmente diretto** e il **27 dicembre** la **Luna Nuova in Capricorno** apre alla grande il tuo nuovo anno!",
+            "Il **27 dicembre 1822** nasceva in Francia **Louis Pasteur**, chimico e microbiologo che rivoluzionò la medicina con la pastorizzazione e il vaccino antirabbico (**1885**), lasciandoci una massima perfetta per te: «il caso favorisce soltanto le menti preparate».",
+            "Con la Luna Nuova nel tuo segno e Saturno di nuovo in marcia, il 2028 troverà pronta tutta la preparazione che hai accumulato."
+          ],
+          "storyHook": "Sole, Saturno diretto e Luna Nuova nel segno: gran finale tuo!",
+          "storyBody": "Come **Louis Pasteur** (nato il **27 dicembre 1822**), ricorda che la fortuna premia le menti preparate.",
+          "source": "Louis Pasteur, nascita 27 dicembre 1822 (Dole); primo vaccino antirabbico (Parigi, 6 luglio 1885), Institut Pasteur."
+        },
+        {
+          "id": "acquario",
+          "name": "Acquario",
+          "dates": "20 gennaio – 18 febbraio",
+          "paragraphs": [
+            "Dal **22 dicembre** il Sole in Capricorno e la **Luna Nuova del 27** ti invitano a un prezioso raccoglimento tra le feste: lontano dal brusio, la tua mente intuitiva partorisce le idee più geniali per l’inizio del 2028.",
+            "Il **22 dicembre 1887** nasceva in India **Srinivasa Ramanujan**: matematico autodidatta, nel **1913** spedì a Cambridge una lettera fitta di formule straordinarie scritte su un taccuino nel silenzio della sua stanza, lasciando sbalorditi i maggiori studiosi del mondo.",
+            "Tieni un taccuino sul comodino durante le vacanze: un’intuizione nata nella quiete di fine dicembre varrà oro a gennaio."
+          ],
+          "storyHook": "Feste raccolte e geniali: tieni un taccuino a portata di mano!",
+          "storyBody": "Come **Srinivasa Ramanujan** (nato il **22 dicembre 1887**), annota le intuizioni che nascono nella quiete.",
+          "source": "Srinivasa Ramanujan, nascita 22 dicembre 1887 (Erode); lettere a G. H. Hardy (1913), Trinity College Cambridge / Britannica."
+        },
+        {
+          "id": "pesci",
+          "name": "Pesci",
+          "dates": "19 febbraio – 20 marzo",
+          "paragraphs": [
+            "Dolcissimo finale d’anno! Dal **22 dicembre** il Sole in Capricorno e la **Luna Nuova del 27** accendono amicizie sincere, progetti condivisi e il piacere di tracciare i primi sogni leggeri del 2028.",
+            "Il **18 dicembre 1879** nasceva vicino a Berna **Paul Klee**, pittore e maestro del Bauhaus che definì il disegno come «un punto che va a fare una passeggiata», insegnando che l’arte non riproduce il visibile ma rende visibile ciò che sentiamo.",
+            "Chiudi il 2027 portando a passeggio il tuo segno e i tuoi desideri: il nuovo anno si apre con passo libero e luminoso."
+          ],
+          "storyHook": "Luna Nuova del 27 amica: porta a passeggio i sogni del 2028!",
+          "storyBody": "Come **Paul Klee** (nato il **18 dicembre 1879**), traccia una linea libera verso il nuovo anno.",
+          "source": "Paul Klee, Pädagogisches Skizzenbuch (Bauhaus, 1925); nascita 18 dicembre 1879 (Münchenbuchsee), Zentrum Paul Klee Berna."
+        }
+      ]
     }
   ]
 }
