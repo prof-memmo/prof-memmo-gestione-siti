@@ -2492,6 +2492,132 @@ exports.publishSocialPostNow = functions.runWith({
 });
 
 /**
+ * 7C-bis. Helper di allerta automatico (Email Brevo + log in Salute) per errori Social / scadenza Token Meta.
+ * Anti-spam: al massimo 1 email ogni 24 ore per lo stesso alertKey. Non lancia mai eccezioni.
+ */
+function isMetaAuthError(errMsg) {
+    const m = String(errMsg || "").toLowerCase();
+    return (
+        m.includes("code 190") ||
+        m.includes("oauthexception") ||
+        m.includes("access token") ||
+        m.includes("session has expired") ||
+        m.includes("error validating") ||
+        m.includes("meta_system_user_token") ||
+        m.includes("permissions error")
+    );
+}
+
+async function notifySocialAlertIfNeeded({ alertKey, subject, headline, details, isTokenIssue, postId, postTitle }) {
+    try {
+        const safeKey = String(alertKey || "social_generic").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 60);
+        const nowMs = Date.now();
+        const nowIso = new Date(nowMs).toISOString();
+        const COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+        // 1. Registra/aggiorna avviso anche nella bacheca Salute (hub_error_logs)
+        try {
+            const logId = `salute_social_${safeKey}`;
+            await db.collection("hub_error_logs").doc(logId).set({
+                id: logId,
+                project: "hub_admin",
+                repo: "prof-memmo-gestione-siti",
+                env: "live",
+                category: isTokenIssue ? "meta_token_error" : "social_publish_error",
+                message: `${headline}: ${String(details || "").slice(0, 400)}`,
+                sourceFile: "functions/scheduledSocialPublisher",
+                page: "/prof-memmo-gestione-siti/#social",
+                role: "system",
+                device: "CloudFunction",
+                browser: "Server",
+                status: "open",
+                count: admin.firestore.FieldValue.increment(1),
+                lastSeen: nowIso,
+                updatedAt: nowIso
+            }, { merge: true });
+        } catch (logErr) {
+            console.warn("[SocialAlert] Avviso scrittura hub_error_logs:", logErr.message);
+        }
+
+        // 2. Controllo anti-spam 24h in hub_settings/social_alerts
+        const alertRef = db.collection("hub_settings").doc("social_alerts");
+        const alertSnap = await alertRef.get();
+        const alertData = alertSnap.exists ? (alertSnap.data() || {}) : {};
+        const lastMap = (alertData.lastSentMsByKey && typeof alertData.lastSentMsByKey === "object")
+            ? alertData.lastSentMsByKey
+            : {};
+        const lastSentMs = Number(lastMap[safeKey] || 0);
+        if (lastSentMs > 0 && (nowMs - lastSentMs) < COOLDOWN_MS) {
+            console.log(`ℹ️ [SocialAlert] Email saltata per cooldown 24h (${safeKey}).`);
+            return { sent: false, reason: "cooldown_24h" };
+        }
+
+        const esc = (s) => String(s || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+
+        const actionBox = isTokenIssue
+            ? `<p style="margin:14px 0;padding:12px 14px;background:#fef3c7;border-left:4px solid #d97706;border-radius:6px;">
+                 <strong>Cosa fare:</strong> apri <em>Meta Business Suite → Impostazioni business → Utenti di sistema</em>, verifica o rigenera il token permanente (<code>META_SYSTEM_USER_TOKEN</code>) e poi clicca <strong>Verifica connessione Meta</strong> nell'Hub Admin.
+               </p>`
+            : `<p style="margin:14px 0;padding:12px 14px;background:#eff6ff;border-left:4px solid #2563eb;border-radius:6px;">
+                 <strong>Cosa fare:</strong> apri <strong>Hub Admin → Social (IG &amp; FB)</strong> per vedere il dettaglio del post e rilanciarlo con un clic.
+               </p>`;
+
+        const postLine = (postId || postTitle)
+            ? `<p><strong>Contenuto coinvolto:</strong> ${esc(postTitle || postId)} <code>(${esc(postId || "-")})</code></p>`
+            : "";
+
+        const htmlContent = `
+          <div style="font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:0 auto;color:#1f2937;line-height:1.55;">
+            <h2 style="color:#b91c1c;margin-bottom:8px;">⚠️ ${esc(headline)}</h2>
+            <p>Il sistema di pubblicazione automatica Social di <strong>Prof. Memmo Hub</strong> ha rilevato un problema:</p>
+            ${postLine}
+            <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;font-family:monospace;font-size:13px;word-break:break-word;">
+              ${esc(details || "Errore sconosciuto")}
+            </div>
+            ${actionBox}
+            <p style="margin-top:18px;">
+              <a href="https://prof-memmo.github.io/prof-memmo-gestione-siti/" style="display:inline-block;background:#4f46e5;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold;">
+                Apri Hub Admin Prof. Memmo
+              </a>
+            </p>
+            <p style="font-size:12px;color:#6b7280;margin-top:20px;">
+              Avviso automatico (max 1 email ogni 24 ore per lo stesso evento) · ${esc(nowIso)}
+            </p>
+          </div>
+        `;
+
+        const sendRes = await callBrevoApi("/smtp/email", "POST", {
+            sender: { name: "Prof. Memmo Hub", email: "info@profmemmo.it" },
+            to: [{ email: SOCIAL_ADMIN_EMAIL, name: "Prof. Memmo" }],
+            subject: subject || "⚠️ [Prof. Memmo Social] Avviso pubblicazione automatica",
+            htmlContent: htmlContent
+        });
+
+        if (sendRes && sendRes.ok) {
+            await alertRef.set({
+                lastSentMsByKey: { [safeKey]: nowMs },
+                lastAlert: {
+                    key: safeKey,
+                    subject: subject || "",
+                    details: String(details || "").slice(0, 500),
+                    sentAt: nowIso
+                }
+            }, { merge: true });
+            console.log(`📧 [SocialAlert] Email di avviso inviata a ${SOCIAL_ADMIN_EMAIL} (${safeKey}).`);
+            return { sent: true };
+        }
+        console.error("❌ [SocialAlert] Invio Brevo fallito:", sendRes && (sendRes.data || sendRes.error));
+        return { sent: false, reason: "brevo_error" };
+    } catch (e) {
+        console.error("❌ [SocialAlert] Eccezione invio notifica:", e);
+        return { sent: false, reason: e && e.message ? e.message : String(e) };
+    }
+}
+
+/**
  * 7C. Scheduled Function (ogni 15 minuti): pubblica i contenuti programmati scaduti
  *     e finalizza eventuali video Reel/Storie in stato "processing" su Meta.
  */
@@ -2514,14 +2640,41 @@ exports.scheduledSocialPublisher = functions.runWith({
     for (const doc of processingSnap.docs) {
         const data = doc.data() || {};
         try {
-            await executeSocialPublish(doc.ref, data);
+            const res = await executeSocialPublish(doc.ref, data);
+            if (res && res.status === "failed") {
+                const tokenIssue = isMetaAuthError(res.error);
+                await notifySocialAlertIfNeeded({
+                    alertKey: tokenIssue ? "meta_token_invalid" : `post_fail_${doc.id}`,
+                    subject: tokenIssue
+                        ? "⚠️ [Prof. Memmo Social] Token Meta scaduto o revocato"
+                        : `⚠️ [Prof. Memmo Social] Pubblicazione fallita: ${data.title || doc.id}`,
+                    headline: tokenIssue ? "Token Meta non più valido" : "Pubblicazione social non riuscita",
+                    details: res.error || "Errore durante la finalizzazione del video su Meta.",
+                    isTokenIssue: tokenIssue,
+                    postId: doc.id,
+                    postTitle: data.title || ""
+                });
+            }
         } catch (err) {
+            const errMsg = err && err.message ? err.message : String(err);
             console.error(`[scheduledSocialPublisher] Errore finalizzazione processing ${doc.id}:`, err);
             await doc.ref.set({
                 status: "failed",
-                lastError: err && err.message ? err.message : String(err),
+                lastError: errMsg,
                 updatedAt: new Date().toISOString()
             }, { merge: true });
+            const tokenIssue = isMetaAuthError(errMsg);
+            await notifySocialAlertIfNeeded({
+                alertKey: tokenIssue ? "meta_token_invalid" : `post_fail_${doc.id}`,
+                subject: tokenIssue
+                    ? "⚠️ [Prof. Memmo Social] Token Meta scaduto o revocato"
+                    : `⚠️ [Prof. Memmo Social] Pubblicazione fallita: ${data.title || doc.id}`,
+                headline: tokenIssue ? "Token Meta non più valido" : "Pubblicazione social non riuscita",
+                details: errMsg,
+                isTokenIssue: tokenIssue,
+                postId: doc.id,
+                postTitle: data.title || ""
+            });
         }
     }
 
@@ -2538,18 +2691,78 @@ exports.scheduledSocialPublisher = functions.runWith({
         }
         console.log(`📣 scheduledSocialPublisher: avvio pubblicazione ${doc.id} ("${data.title || data.format}")`);
         try {
-            await executeSocialPublish(doc.ref, data);
+            const res = await executeSocialPublish(doc.ref, data);
+            if (res && res.status === "failed") {
+                const tokenIssue = isMetaAuthError(res.error);
+                await notifySocialAlertIfNeeded({
+                    alertKey: tokenIssue ? "meta_token_invalid" : `post_fail_${doc.id}`,
+                    subject: tokenIssue
+                        ? "⚠️ [Prof. Memmo Social] Token Meta scaduto o revocato"
+                        : `⚠️ [Prof. Memmo Social] Pubblicazione fallita: ${data.title || doc.id}`,
+                    headline: tokenIssue ? "Token Meta non più valido" : "Pubblicazione social non riuscita",
+                    details: res.error || "Errore durante la pubblicazione su Instagram/Facebook.",
+                    isTokenIssue: tokenIssue,
+                    postId: doc.id,
+                    postTitle: data.title || ""
+                });
+            }
         } catch (err) {
+            const errMsg = err && err.message ? err.message : String(err);
             console.error(`[scheduledSocialPublisher] Errore pubblicazione ${doc.id}:`, err);
             await doc.ref.set({
                 status: "failed",
-                lastError: err && err.message ? err.message : String(err),
+                lastError: errMsg,
                 updatedAt: new Date().toISOString()
             }, { merge: true });
+            const tokenIssue = isMetaAuthError(errMsg);
+            await notifySocialAlertIfNeeded({
+                alertKey: tokenIssue ? "meta_token_invalid" : `post_fail_${doc.id}`,
+                subject: tokenIssue
+                    ? "⚠️ [Prof. Memmo Social] Token Meta scaduto o revocato"
+                    : `⚠️ [Prof. Memmo Social] Pubblicazione fallita: ${data.title || doc.id}`,
+                headline: tokenIssue ? "Token Meta non più valido" : "Pubblicazione social non riuscita",
+                details: errMsg,
+                isTokenIssue: tokenIssue,
+                postId: doc.id,
+                postTitle: data.title || ""
+            });
         }
     }
 
     return null;
+});
+
+/**
+ * 7D. Controllo silenzioso settimanale del Token Meta (ogni lunedì alle 08:30 Europe/Rome).
+ *     Se il token è valido non invia alcuna email; se è scaduto/revocato avvisa subito via Brevo + Salute.
+ */
+exports.weeklyMetaTokenHealthCheck = functions.runWith({
+    timeoutSeconds: 60,
+    memory: "256MB"
+}).pubsub.schedule("every monday 08:30").timeZone("Europe/Rome").onRun(async () => {
+    const cfg = getMetaSocialConfig();
+    try {
+        if (!cfg.token || !cfg.fbPageId) {
+            throw new Error("META_SYSTEM_USER_TOKEN o META_FB_PAGE_ID non configurati nelle Cloud Functions.");
+        }
+        const ctx = await resolveMetaContext(cfg);
+        if (!ctx.igAccountId) {
+            throw new Error(`Pagina Facebook "${ctx.fbPageName}" attiva ma account Instagram Business non collegato.`);
+        }
+        console.log(`✅ weeklyMetaTokenHealthCheck OK: FB "${ctx.fbPageName}" + IG @${ctx.igUsername || ctx.igAccountId}`);
+        return null;
+    } catch (err) {
+        const errMsg = err && err.message ? err.message : String(err);
+        console.error("❌ weeklyMetaTokenHealthCheck FAILED:", errMsg);
+        await notifySocialAlertIfNeeded({
+            alertKey: "meta_token_invalid",
+            subject: "⚠️ [Prof. Memmo Social] Controllo settimanale: Token Meta da verificare",
+            headline: "Controllo settimanale Token Meta fallito",
+            details: errMsg,
+            isTokenIssue: true
+        });
+        return null;
+    }
 });
 
 
