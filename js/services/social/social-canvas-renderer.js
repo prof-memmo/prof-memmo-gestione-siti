@@ -6,8 +6,8 @@
 (function () {
     'use strict';
 
-    const FONT_SANS = '"Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-    const FONT_TITLE = '"Fredoka", "Nunito", Arial, sans-serif';
+    const FONT_SANS = '"DynaPuff", "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+    const FONT_TITLE = '"DynaPuff", "Nunito", Arial, sans-serif';
 
     let fontsLoadedPromise = null;
     function ensureFontsLoaded() {
@@ -17,12 +17,10 @@
             return fontsLoadedPromise;
         }
         fontsLoadedPromise = Promise.all([
-            document.fonts.load('700 68px "Fredoka"'),
-            document.fonts.load('600 44px "Fredoka"'),
-            document.fonts.load('600 36px "Nunito"'),
-            document.fonts.load('700 36px "Nunito"'),
-            document.fonts.load('800 36px "Nunito"'),
-            document.fonts.load('italic 600 36px "Nunito"')
+            document.fonts.load('400 36px "DynaPuff"'),
+            document.fonts.load('500 36px "DynaPuff"'),
+            document.fonts.load('700 80px "DynaPuff"'),
+            document.fonts.load('italic 400 36px "DynaPuff"')
         ]).then(() => document.fonts.ready).catch(() => {});
         return fontsLoadedPromise;
     }
@@ -240,9 +238,9 @@
     }
 
     function setRunFont(ctx, style, fontSize, baseWeight) {
-        const w = baseWeight || 600;
+        const w = baseWeight || 400;
         if (style === 'accent') {
-            ctx.font = `800 ${fontSize}px ${FONT_SANS}`;
+            ctx.font = `700 ${fontSize}px ${FONT_SANS}`;
         } else if (style === 'italic') {
             ctx.font = `italic ${w} ${fontSize}px ${FONT_SANS}`;
         } else {
@@ -467,7 +465,7 @@
         ctx.fillText(`${signName.toUpperCase()} · ${periodShort.toUpperCase()}`, 540, 86);
 
         ctx.fillStyle = palette.sub;
-        ctx.font = `600 30px ${FONT_SANS}`;
+        ctx.font = `500 30px ${FONT_SANS}`;
         ctx.fillText(signDates, 540, 154);
 
         // Centered clean SVG sign logo
@@ -487,16 +485,16 @@
 
         let fontSize = 33.5;
         let paragraphGap = 28;
-        let layout = layoutParagraphs(ctx, paragraphs, maxWidth, fontSize, 1.48, paragraphGap, 600);
+        let layout = layoutParagraphs(ctx, paragraphs, maxWidth, fontSize, 1.48, paragraphGap, 400);
 
         while (layout.totalHeight > maxBodyHeight && fontSize > 25) {
             fontSize -= 0.75;
             paragraphGap = Math.max(18, Math.round(fontSize * 0.8));
-            layout = layoutParagraphs(ctx, paragraphs, maxWidth, fontSize, 1.45, paragraphGap, 600);
+            layout = layoutParagraphs(ctx, paragraphs, maxWidth, fontSize, 1.45, paragraphGap, 400);
         }
 
         const startY = bodyTop + Math.max(0, Math.round((maxBodyHeight - layout.totalHeight) / 2));
-        drawLaidOutParagraphs(ctx, layout, padX, startY, maxWidth, fontSize, paragraphGap, palette, 'justify', 600);
+        drawLaidOutParagraphs(ctx, layout, padX, startY, maxWidth, fontSize, paragraphGap, palette, 'justify', 400);
 
         // Official Prof. Memmo logo discreetly proportioned at bottom
         drawLogoCentered(ctx, logoImg, 1080, 1295, 152, palette);
@@ -538,7 +536,7 @@
         ctx.fillText(signName.toUpperCase(), 540, 330);
 
         ctx.fillStyle = palette.sub;
-        ctx.font = `600 34px ${FONT_SANS}`;
+        ctx.font = `500 34px ${FONT_SANS}`;
         ctx.fillText(signDates, 540, 434);
 
         const glyphW = 176;
@@ -566,15 +564,15 @@
 
         let fontSize = 46;
         let pGap = 42;
-        let layout = layoutParagraphs(ctx, storyParas, maxWidth, fontSize, 1.46, pGap, 600);
+        let layout = layoutParagraphs(ctx, storyParas, maxWidth, fontSize, 1.46, pGap, 400);
         while (layout.totalHeight > maxH && fontSize > 34) {
             fontSize -= 1.5;
             pGap = Math.max(26, Math.round(fontSize * 0.85));
-            layout = layoutParagraphs(ctx, storyParas, maxWidth, fontSize, 1.44, pGap, 600);
+            layout = layoutParagraphs(ctx, storyParas, maxWidth, fontSize, 1.44, pGap, 400);
         }
         const startY = bodyTop + Math.max(0, Math.round((maxH - layout.totalHeight) / 2));
         // Use dark ink for the hook line (first para) if desired, or accent — keep crisp contrast
-        drawLaidOutParagraphs(ctx, layout, padX, startY, maxWidth, fontSize, pGap, palette, 'center', 600);
+        drawLaidOutParagraphs(ctx, layout, padX, startY, maxWidth, fontSize, pGap, palette, 'center', 400);
 
         // Subtle invitation line
         ctx.fillStyle = palette.accent;
