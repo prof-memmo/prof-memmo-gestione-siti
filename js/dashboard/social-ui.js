@@ -236,6 +236,21 @@
                     <button type="button" class="social-subtab-btn" data-subtab="horoscope" role="tab" aria-selected="false" aria-controls="social-subtab-panel-horoscope">
                         <i class="fa-solid fa-moon"></i> Oroscopo
                     </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="post" role="tab" aria-selected="false" aria-controls="social-subtab-panel-post">
+                        <i class="fa-solid fa-image"></i> Post
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="stories" role="tab" aria-selected="false" aria-controls="social-subtab-panel-stories">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Storie
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="reels" role="tab" aria-selected="false" aria-controls="social-subtab-panel-reels">
+                        <i class="fa-solid fa-film"></i> Reel
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="rubriche" role="tab" aria-selected="false" aria-controls="social-subtab-panel-rubriche">
+                        <i class="fa-solid fa-lightbulb"></i> Rubriche, Idee e Caroselli
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="rules" role="tab" aria-selected="false" aria-controls="social-subtab-panel-rules">
+                        <i class="fa-solid fa-book-open"></i> Regole &amp; Prompt
+                    </button>
                 </div>
 
                 <div id="social-subtab-panel-queue" class="social-subtab-panel" role="tabpanel">
@@ -451,13 +466,20 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="social-subtab-panel-post" class="social-subtab-panel hidden" role="tabpanel"></div>
+                <div id="social-subtab-panel-stories" class="social-subtab-panel hidden" role="tabpanel"></div>
+                <div id="social-subtab-panel-reels" class="social-subtab-panel hidden" role="tabpanel"></div>
+                <div id="social-subtab-panel-rubriche" class="social-subtab-panel hidden" role="tabpanel"></div>
+                <div id="social-subtab-panel-rules" class="social-subtab-panel hidden" role="tabpanel"></div>
             `;
 
             this.syncFormatControls();
         },
 
         switchSubtab: function (subtabId) {
-            const target = subtabId === 'horoscope' ? 'horoscope' : 'queue';
+            const validTabs = ['queue', 'horoscope', 'post', 'stories', 'reels', 'rubriche', 'rules'];
+            const target = validTabs.includes(subtabId) ? subtabId : 'queue';
             this.activeSubtab = target;
 
             const bar = document.getElementById('social-subtab-bar');
@@ -469,14 +491,54 @@
                 });
             }
 
-            const panelQueue = document.getElementById('social-subtab-panel-queue');
-            const panelHoroscope = document.getElementById('social-subtab-panel-horoscope');
-            if (panelQueue) panelQueue.classList.toggle('hidden', target !== 'queue');
-            if (panelHoroscope) panelHoroscope.classList.toggle('hidden', target !== 'horoscope');
+            validTabs.forEach(id => {
+                const panel = document.getElementById(`social-subtab-panel-${id}`);
+                if (panel) panel.classList.toggle('hidden', id !== target);
+            });
 
             if (target === 'horoscope' && window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.init === 'function') {
                 window.SocialHoroscopeUI.init(this.posts);
+            } else if (['post', 'stories', 'reels', 'rubriche', 'rules'].includes(target) && window.SocialSectionsUI && typeof window.SocialSectionsUI.renderSubtab === 'function') {
+                window.SocialSectionsUI.renderSubtab(target, this.posts);
             }
+        },
+
+        prefillNewContent: function (opts) {
+            const cfg = opts || {};
+            if (this.activeSubtab !== 'queue') {
+                this.switchSubtab('queue');
+            }
+            this.resetForm();
+
+            const titleEl = document.getElementById('social-input-title');
+            const formatEl = document.getElementById('social-input-format');
+            const schedEl = document.getElementById('social-input-schedule');
+            const captionEl = document.getElementById('social-input-caption');
+
+            if (formatEl && cfg.format) formatEl.value = cfg.format;
+            if (titleEl && cfg.title) titleEl.value = String(cfg.title).slice(0, 100);
+            if (schedEl && cfg.scheduleLocal) schedEl.value = cfg.scheduleLocal;
+            if (captionEl && typeof cfg.caption === 'string') captionEl.value = cfg.caption;
+
+            const chkIg = document.getElementById('social-chk-ig');
+            const chkFb = document.getElementById('social-chk-fb');
+            const chkCleanup = document.getElementById('social-chk-cleanup');
+            if (chkIg) chkIg.checked = true;
+            if (chkFb) chkFb.checked = true;
+            if (chkCleanup) chkCleanup.checked = true;
+
+            this.syncFormatControls();
+            this.updateCaptionCounter();
+            this.renderLiveSocialPreview();
+
+            if (cfg.fileHint) {
+                this.showToast(cfg.fileHint);
+            } else {
+                this.showToast('Modulo precompilato: allega il file media e conferma la programmazione.');
+            }
+
+            const formEl = document.getElementById('social-post-form');
+            if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         },
 
         bindFormEvents: function () {
@@ -857,6 +919,9 @@
                     this.renderFantaCalendar();
                     if (window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.onSocialPostsUpdated === 'function') {
                         window.SocialHoroscopeUI.onSocialPostsUpdated(this.posts);
+                    }
+                    if (window.SocialSectionsUI && typeof window.SocialSectionsUI.onSocialPostsUpdated === 'function') {
+                        window.SocialSectionsUI.onSocialPostsUpdated(this.posts);
                     }
                 },
                 err => {
