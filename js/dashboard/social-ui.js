@@ -432,31 +432,13 @@
                             <span id="social-queue-count" style="font-size:0.82rem; font-weight:700; color:#334155;">0 contenuti</span>
                         </div>
 
-                        <div class="social-filter-bar" id="social-filter-bar" aria-label="Filtro stato" style="align-items:center;">
-                            <span style="font-size:0.78rem; font-weight:800; color:#475569; text-transform:uppercase; margin-right:2px;">Stato:</span>
+                        <div class="social-filter-bar" id="social-filter-bar" aria-label="Filtro stato">
                             <button type="button" class="social-filter-btn active" data-filter="all">Tutti</button>
                             <button type="button" class="social-filter-btn" data-filter="scheduled">Programmati</button>
                             <button type="button" class="social-filter-btn" data-filter="draft">Bozze</button>
                             <button type="button" class="social-filter-btn" data-filter="processing">In elaborazione</button>
                             <button type="button" class="social-filter-btn" data-filter="published">Pubblicati</button>
                             <button type="button" class="social-filter-btn" data-filter="failed">Errori</button>
-                        </div>
-
-                        <div class="social-filter-bar" id="social-format-filter-bar" aria-label="Filtro formato" style="align-items:center;">
-                            <span style="font-size:0.78rem; font-weight:800; color:#475569; text-transform:uppercase; margin-right:2px;">Formato:</span>
-                            <button type="button" class="social-filter-btn active" data-fmt-filter="all">Tutti i formati</button>
-                            <button type="button" class="social-filter-btn" data-fmt-filter="post"><i class="fa-solid fa-image"></i> Post</button>
-                            <button type="button" class="social-filter-btn" data-fmt-filter="carousel"><i class="fa-solid fa-images"></i> Caroselli</button>
-                            <button type="button" class="social-filter-btn" data-fmt-filter="reel"><i class="fa-solid fa-film"></i> Reel</button>
-                            <button type="button" class="social-filter-btn" data-fmt-filter="story"><i class="fa-solid fa-clock-rotate-left"></i> Storie</button>
-                        </div>
-
-                        <div class="social-filter-bar" id="social-category-filter-bar" aria-label="Filtro area editoriale" style="align-items:center;">
-                            <span style="font-size:0.78rem; font-weight:800; color:#475569; text-transform:uppercase; margin-right:2px;">Area:</span>
-                            <button type="button" class="social-filter-btn active" data-cat-filter="all">Tutte le aree</button>
-                            <button type="button" class="social-filter-btn" data-cat-filter="giochi"><i class="fa-solid fa-gamepad"></i> Portale &amp; Giochi</button>
-                            <button type="button" class="social-filter-btn" data-cat-filter="fanta"><i class="fa-solid fa-feather-pointed"></i> Fantaletteratura</button>
-                            <button type="button" class="social-filter-btn" data-cat-filter="oroscopo"><i class="fa-solid fa-moon"></i> Oroscopo</button>
                         </div>
 
                         <div id="social-queue-list">
