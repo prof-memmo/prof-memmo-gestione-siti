@@ -152,6 +152,12 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
 
     const SocialSectionsUI = {
         posts: [],
+        tabFilters: {
+            post: { status: 'all', area: 'no_oroscopo' },
+            stories: { status: 'all', area: 'no_oroscopo' },
+            reels: { status: 'all', area: 'all' },
+            rubriche: { status: 'all', area: 'no_oroscopo' }
+        },
         promptGame: 'Fantaletteratura',
         promptSubject: 'Letteratura',
         promptFormatMode: 'Video Promo / Reel 25-28s (5 Slide)',
@@ -246,43 +252,108 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             }) || null;
         },
 
-        renderFilteredQueueSection: function (format, emptyMsg) {
-            const items = this.posts.filter(p => p.format === format);
-            if (items.length === 0) {
-                return `
-                    <div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; font-size:0.88rem;">
-                        ${this.esc(emptyMsg)}
-                    </div>
-                `;
+        classifyArea: function (post) {
+            if (window.SocialUI && typeof window.SocialUI.classifyPostArea === 'function') {
+                return window.SocialUI.classifyPostArea(post);
             }
-            const statusMap = {
-                scheduled: { label: 'Programmato', bg: '#dbeafe', color: '#1e40af', border: '#93c5fd' },
-                draft: { label: 'Bozza', bg: '#f1f5f9', color: '#334155', border: '#cbd5e1' },
-                processing: { label: 'In elaborazione Meta', bg: '#fef3c7', color: '#92400e', border: '#fcd34d' },
-                published: { label: 'Pubblicato', bg: '#d1fae5', color: '#065f46', border: '#6ee7b7' },
-                failed: { label: 'Errore', bg: '#fee2e2', color: '#991b1b', border: '#fca5a5' }
+            const title = String((post && post.title) || '');
+            const cat = String((post && post.category) || '').toLowerCase();
+            if (cat === 'oroscopo' || !!(post && post.horoscopeEditionId) || /oroscopo/i.test(title)) return 'oroscopo';
+            if (!!(post && post.fantaReleaseId) || /fanta\s*letteratura/i.test(title)) return 'fanta';
+            return 'giochi';
+        },
+
+        renderFilteredQueueBlock: function (tabKey, format, emptyMsg, includeOroscopoOption) {
+            const fState = this.tabFilters[tabKey] || { status: 'all', area: 'all' };
+            const allOfFormat = this.posts.filter(p => p.format === format);
+            const oroscopoHiddenCount = fState.area === 'no_oroscopo'
+                ? allOfFormat.filter(p => this.classifyArea(p) === 'oroscopo').length
+                : 0;
+
+            const filtered = allOfFormat.filter(p => {
+                if (fState.status !== 'all' && p.status !== fState.status) return false;
+                const area = this.classifyArea(p);
+                if (fState.area === 'no_oroscopo' && area === 'oroscopo') return false;
+                if (fState.area === 'giochi' && area !== 'giochi') return false;
+                if (fState.area === 'fanta' && area !== 'fanta') return false;
+                if (fState.area === 'oroscopo' && area !== 'oroscopo') return false;
+                return true;
+            });
+
+            const statusOpts = [
+                { id: 'all', label: 'Tutti' },
+                { id: 'scheduled', label: 'Programmati' },
+                { id: 'draft', label: 'Bozze' },
+                { id: 'published', label: 'Pubblicati' },
+                { id: 'failed', label: 'Errori' }
+            ];
+
+            const areaOpts = includeOroscopoOption
+                ? [
+                    { id: 'no_oroscopo', label: 'Escluso Oroscopo' },
+                    { id: 'giochi', label: 'Portale & Giochi' },
+                    { id: 'fanta', label: 'Fantaletteratura' },
+                    { id: 'oroscopo', label: 'Solo Oroscopo' },
+                    { id: 'all', label: 'Tutte le aree' }
+                ]
+                : [
+                    { id: 'all', label: 'Tutte le aree' },
+                    { id: 'giochi', label: 'Portale & Giochi' },
+                    { id: 'fanta', label: 'Fantaletteratura' }
+                ];
+
+            const statusBarHtml = `
+                <div class="social-filter-bar" style="align-items:center; margin-bottom:10px;">
+                    <span style="font-size:0.76rem; font-weight:800; color:#475569; text-transform:uppercase; margin-right:2px;">Stato:</span>
+                    ${statusOpts.map(o => `
+                        <button type="button" class="social-filter-btn ${fState.status === o.id ? 'active' : ''}" data-sec-tab="${tabKey}" data-sec-status="${o.id}">${o.label}</button>
+                    `).join('')}
+                </div>
+            `;
+
+            const areaBarHtml = `
+                <div class="social-filter-bar" style="align-items:center; margin-bottom:12px;">
+                    <span style="font-size:0.76rem; font-weight:800; color:#475569; text-transform:uppercase; margin-right:2px;">Area:</span>
+                    ${areaOpts.map(o => `
+                        <button type="button" class="social-filter-btn ${fState.area === o.id ? 'active' : ''}" data-sec-tab="${tabKey}" data-sec-area="${o.id}">${o.label}</button>
+                    `).join('')}
+                </div>
+            `;
+
+            const oroscopoNoteHtml = oroscopoHiddenCount > 0
+                ? `<div style="margin-bottom:12px; padding:8px 12px; border-radius:8px; background:#eef2ff; border:1px solid #c7d2fe; color:#312e81; font-size:0.8rem; font-weight:700;">
+                        <i class="fa-solid fa-moon"></i> +${oroscopoHiddenCount} ${oroscopoHiddenCount === 1 ? 'contenuto dell\'Oroscopo separato' : 'contenuti dell\'Oroscopo separati'} per ordine (visibili nella tab Oroscopo o cliccando "Solo Oroscopo" / "Tutte le aree").
+                   </div>`
+                : '';
+
+            const cardsHtml = filtered.length === 0
+                ? `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; font-size:0.88rem;">${this.esc(emptyMsg)}</div>`
+                : filtered.map(post => window.SocialUI && typeof window.SocialUI.renderQueueCardHtml === 'function'
+                    ? window.SocialUI.renderQueueCardHtml(post)
+                    : ''
+                ).join('');
+
+            return {
+                shownCount: filtered.length,
+                totalFormatCount: allOfFormat.length,
+                html: `${statusBarHtml}${areaBarHtml}${oroscopoNoteHtml}${cardsHtml}`
             };
-            return items.map(post => {
-                const st = statusMap[post.status] || statusMap.draft;
-                const dt = window.SocialUI ? window.SocialUI.formatDateTime(post.scheduledAt) : (post.scheduledAt || '');
-                const canEdit = post.status === 'draft' || post.status === 'scheduled' || post.status === 'failed';
-                return `
-                    <div class="social-queue-card" style="margin-bottom:10px;">
-                        <div class="social-queue-body">
-                            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
-                                <span class="social-badge" style="background:${st.bg}; color:${st.color}; border-color:${st.border};">${st.label}</span>
-                                <span style="font-size:0.8rem; color:#475569; font-weight:700;"><i class="fa-regular fa-clock"></i> ${this.esc(dt)}</span>
-                            </div>
-                            <div style="font-weight:800; color:#0f172a; font-size:0.95rem; margin-bottom:4px;">${this.esc(post.title || format.toUpperCase())}</div>
-                            ${post.caption ? `<div style="font-size:0.84rem; color:#334155; max-height:54px; overflow:hidden; white-space:pre-line;">${this.esc(post.caption)}</div>` : ''}
-                        </div>
-                        <div class="social-queue-actions">
-                            ${canEdit ? `<button type="button" class="social-btn social-btn-secondary" onclick="window.SocialUI.switchSubtab('queue'); window.SocialUI.startEdit('${this.esc(post.id)}')"><i class="fa-solid fa-pen"></i> Modifica</button>` : ''}
-                            <button type="button" class="social-btn social-btn-danger" onclick="window.SocialUI.handleDelete('${this.esc(post.id)}')"><i class="fa-solid fa-trash"></i> Elimina</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        },
+
+        bindSectionFilterButtons: function (root, tabKey) {
+            if (!root) return;
+            root.querySelectorAll(`[data-sec-tab="${tabKey}"][data-sec-status]`).forEach(btn => {
+                btn.addEventListener('click', () => {
+                    this.tabFilters[tabKey].status = btn.getAttribute('data-sec-status') || 'all';
+                    this.renderSubtab(tabKey, this.posts);
+                });
+            });
+            root.querySelectorAll(`[data-sec-tab="${tabKey}"][data-sec-area]`).forEach(btn => {
+                btn.addEventListener('click', () => {
+                    this.tabFilters[tabKey].area = btn.getAttribute('data-sec-area') || 'all';
+                    this.renderSubtab(tabKey, this.posts);
+                });
+            });
         },
 
         renderSubtab: function (subtabId, posts) {
@@ -302,7 +373,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
         renderPostTab: function () {
             const root = document.getElementById('social-subtab-panel-post');
             if (!root) return;
-            const count = this.posts.filter(p => p.format === 'post').length;
+            const queueBlock = this.renderFilteredQueueBlock('post', 'post', 'Nessun Post singolo in questo filtro. Clicca "Nuovo Post" per crearne uno.', true);
 
             root.innerHTML = `
                 <div class="socsec-stack">
@@ -312,7 +383,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                                 <i class="fa-solid fa-image" style="color:#0284c7;"></i> Post Singoli (4:5 · 1080×1350)
                             </h3>
                             <p style="margin:0; font-size:0.86rem; color:#475569;">
-                                Archivio filtrato dei Post singoli in coda/pubblicati + avvio rapido conforme al Regolamento Social.
+                                Stessa coda ufficiale dell'Hub filtrata sui Post singoli (con miniature, stato, area e pubblicazione diretta).
                             </p>
                         </div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -334,12 +405,13 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                             <h4 style="margin:0; color:#0f172a; font-size:1rem; font-weight:800;">
                                 <i class="fa-solid fa-list-check" style="color:#047857;"></i> Post in Coda e Storico
                             </h4>
-                            <span class="social-badge" style="background:#e0f2fe; color:#075985; border-color:#7dd3fc;">${count} Post</span>
+                            <span class="social-badge" style="background:#e0f2fe; color:#075985; border-color:#7dd3fc;">Mostrati ${queueBlock.shownCount} di ${queueBlock.totalFormatCount} Post</span>
                         </div>
-                        ${this.renderFilteredQueueSection('post', 'Nessun Post singolo presente in coda. Clicca "Nuovo Post" per crearne uno.')}
+                        ${queueBlock.html}
                     </div>
                 </div>
             `;
+            this.bindSectionFilterButtons(root, 'post');
         },
 
         // ==========================================================
@@ -349,7 +421,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             const root = document.getElementById('social-subtab-panel-stories');
             if (!root) return;
 
-            const storyPostsCount = this.posts.filter(p => p.format === 'story').length;
+            const queueBlock = this.renderFilteredQueueBlock('stories', 'story', 'Nessuna Storia in questo filtro. Usa "Prepara in Coda" qui sopra per programmare il pacchetto 2027.', true);
             let scheduledReadyCount = 0;
 
             const cardsHtml = READY_STORIES_2027.map(item => {
@@ -431,12 +503,13 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                             <h4 style="margin:0; color:#0f172a; font-size:1rem; font-weight:800;">
                                 <i class="fa-solid fa-list-check" style="color:#047857;"></i> Storie in Coda e Storico Hub
                             </h4>
-                            <span class="social-badge" style="background:#f3e8ff; color:#6b21a8; border-color:#d8b4fe;">${storyPostsCount} Storie</span>
+                            <span class="social-badge" style="background:#f3e8ff; color:#6b21a8; border-color:#d8b4fe;">Mostrate ${queueBlock.shownCount} di ${queueBlock.totalFormatCount} Storie</span>
                         </div>
-                        ${this.renderFilteredQueueSection('story', 'Nessuna Storia ancora caricata in coda Hub. Usa "Prepara in Coda" qui sopra per programmarle.')}
+                        ${queueBlock.html}
                     </div>
                 </div>
             `;
+            this.bindSectionFilterButtons(root, 'stories');
 
             root.querySelectorAll('[data-prep-story]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -473,7 +546,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             const root = document.getElementById('social-subtab-panel-reels');
             if (!root) return;
 
-            const reelPostsCount = this.posts.filter(p => p.format === 'reel').length;
+            const queueBlock = this.renderFilteredQueueBlock('reels', 'reel', 'Nessun Reel in questo filtro. Usa "Prepara in Coda (+ Didascalia)" qui sopra per programmarli.', false);
 
             const readyReelsHtml = READY_REELS.map(r => {
                 const match = this.findMatchingQueuePost('reel', r.title, r.scheduleLocal);
@@ -562,12 +635,13 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                             <h4 style="margin:0; color:#0f172a; font-size:1rem; font-weight:800;">
                                 <i class="fa-solid fa-list-check" style="color:#047857;"></i> Reel in Coda e Storico Hub
                             </h4>
-                            <span class="social-badge" style="background:#fce7f3; color:#9d174d; border-color:#f9a8d4;">${reelPostsCount} Reel</span>
+                            <span class="social-badge" style="background:#fce7f3; color:#9d174d; border-color:#f9a8d4;">Mostrati ${queueBlock.shownCount} di ${queueBlock.totalFormatCount} Reel</span>
                         </div>
-                        ${this.renderFilteredQueueSection('reel', 'Nessun Reel ancora caricato in coda Hub. Usa "Prepara in Coda (+ Didascalia)" qui sopra per programmarli.')}
+                        ${queueBlock.html}
                     </div>
                 </div>
             `;
+            this.bindSectionFilterButtons(root, 'reels');
 
             root.querySelectorAll('[data-prep-reel]').forEach(btn => {
                 btn.addEventListener('click', () => {
@@ -606,7 +680,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             const root = document.getElementById('social-subtab-panel-rubriche');
             if (!root) return;
 
-            const carouselCount = this.posts.filter(p => p.format === 'carousel').length;
+            const queueBlock = this.renderFilteredQueueBlock('rubriche', 'carousel', 'Nessun Carosello in questo filtro. Usa "Prepara Carosello" qui sopra o cambia il filtro Area.', true);
 
             const paletteHtml = HUB_PALETTES.map(p => `
                 <button type="button" class="socsec-swatch" data-copy-hex="${this.esc(p.bg)}" style="background:${this.esc(p.bg)}; color:${this.esc(p.text)};">
@@ -676,12 +750,13 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                             <h4 style="margin:0; color:#0f172a; font-size:1rem; font-weight:800;">
                                 <i class="fa-solid fa-list-check" style="color:#047857;"></i> Caroselli in Coda e Storico Hub
                             </h4>
-                            <span class="social-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">${carouselCount} Caroselli</span>
+                            <span class="social-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Mostrati ${queueBlock.shownCount} di ${queueBlock.totalFormatCount} Caroselli</span>
                         </div>
-                        ${this.renderFilteredQueueSection('carousel', 'Nessun Carosello ancora presente in coda Hub. Usa "Prepara Carosello" qui sopra o "Oroscopo".')}
+                        ${queueBlock.html}
                     </div>
                 </div>
             `;
+            this.bindSectionFilterButtons(root, 'rubriche');
 
             root.querySelectorAll('[data-copy-hex]').forEach(btn => {
                 btn.addEventListener('click', () => {
