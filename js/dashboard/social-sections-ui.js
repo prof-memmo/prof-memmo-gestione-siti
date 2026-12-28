@@ -1,11 +1,11 @@
 // js/dashboard/social-sections-ui.js
 // Modulo puramente additivo per le sottotab interne di "Social (IG & FB)" nell'Hub Admin:
-// - Post (Archivio 21 Post A.S. 2026-2027 + sola coda Post)
-// - Storie (12 Storie Giochi 2027 + 20 "Le domande di Prof. Memmo" + sola coda Storie)
-// - Reel (Reel Portale, Promo Fantaletteratura, Reel Giochi esistenti, stato Promo 11 giochi + sola coda Reel)
-// - Rubriche, Idee e Caroselli (12 "Come funziona?", 9 "Trova il tuo metodo", Carosello Fantaletteratura, 8 Palette + sola coda Caroselli)
-// - Regole & Prompt (Regolamento Social v1.0 + 4 Prompt Master interattivi per Antigravity e Canva)
-// Nota: NON modifica in alcun modo SocialService né la pubblicazione su Firestore/Meta. La Newsletter resta separata.
+// - Post: solo i veri Post da Firebase Storage + filtro semplice (Tutti / Fantaletteratura / Oroscopo / Portale & Giochi)
+// - Storie: solo le vere Storie da Firebase Storage + filtro semplice + riquadro richiudibile per le 12 nuove Storie Giochi 2027 non ancora caricate
+// - Reel: solo i veri Reel da Firebase Storage + filtro semplice + promemoria musica Settembre 2027 + riquadro richiudibile per nuovi Reel non ancora caricati
+// - Rubriche, Idee e Caroselli: solo i veri Caroselli da Firebase Storage + filtro semplice + le 8 Palette ufficiali cliccabili
+// - Regole & Prompt: Regolamento Social v1.0 + Generatore interattivo dei 4 Prompt Master (Antigravity + Canva)
+// Nota: NON modifica SocialService né la pubblicazione su Firestore/Meta. La Newsletter resta separata.
 
 (function () {
     'use strict';
@@ -24,39 +24,17 @@
         { id: 'fuori-registro', name: 'Fuori Registro', subject: 'Riflessione & Benessere', promoReady: false, url: 'https://prof-memmo.github.io/games/fuori-registro-dettagli.html' }
     ];
 
-    const ARCHIVE_POSTS_2627 = [
-        { num: '1', label: '1. Settembre', folder: 'Post/1. Settembre' },
-        { num: '2', label: '2. Settembre', folder: 'Post/2 Settembre' },
-        { num: '3', label: '3. Settembre', folder: 'Post/3. Settembre' },
-        { num: '4', label: '4. Settembre', folder: 'Post/4. Settembre' },
-        { num: '6', label: '6. Ottobre', folder: 'Post/6. Ottobre' },
-        { num: '7', label: '7. Novembre', folder: 'Post/7. Novembre' },
-        { num: '8', label: '8. Dicembre', folder: 'Post/8. Dicembre' },
-        { num: '9', label: '9. Gennaio', folder: 'Post/9. Gennaio' },
-        { num: '10', label: '10. Febbraio', folder: 'Post/10. Febbraio' },
-        { num: '11', label: '11. Marzo', folder: 'Post/11. Marzo' },
-        { num: '11.1', label: '11.1 Marzo', folder: 'Post/11.1 Marzo' },
-        { num: '11.2', label: '11.2 Marzo - Pasqua', folder: 'Post/11.2 Marzo - Pasqua' },
-        { num: '12', label: '12. Aprile', folder: 'Post/12. Aprile' },
-        { num: '13', label: '13. Maggio', folder: 'Post/13. Maggio' },
-        { num: '14', label: '14. Giugno', folder: 'Post/14. Giugno' },
-        { num: '15', label: '15. Giugno', folder: 'Post/15. Giugno' },
-        { num: '16', label: '16. Giugno - Chiusura Fantaletteratura', folder: 'Post/16. Giugno - chiusura Fantaletteratura' },
-        { num: '17', label: '17. Giugno - Chiusura anno', folder: 'Post/17. Giugno - chiusura anno' },
-        { num: '18', label: '18. Luglio', folder: 'Post/18. Luglio' },
-        { num: '19', label: '19. Agosto', folder: 'Post/19. Agosto' }
-    ];
-
-    const READY_REELS = [
+    // Solo i nuovi Reel non ancora caricati su Firebase (tutti gli altri 21 Reel sono già nella coda reale!)
+    const NEW_UNSCHEDULED_REELS = [
         {
             id: 'reel-portale-2027',
-            title: 'Reel Portale Giochi — Lancio 2027',
-            badge: 'Lancio Portale · 28,1s',
+            title: 'Nuovo Reel Portale Giochi — Lancio 5 Gennaio 2027',
+            badge: 'Nuovo · 28,1s',
             dateLabel: 'Martedì 5 gennaio 2027 · 18:30',
             scheduleLocal: '2027-01-05T18:30',
             fileName: 'A.S. 2026-2027/Pubblicità/Reel portale - ANTEPRIMA.mp4',
             ctaUrl: 'https://prof-memmo.github.io/games/',
-            notes: 'Fissare il Reel in alto (Pin) sul profilo; copertina dal frame iniziale (00:01) con Prof. Memmo che saluta davanti al portale.',
+            notes: 'Sostituisce il vecchio "Reel inizio pubblicità" dell\'11 gennaio. Fissare in alto (Pin) sul profilo.',
             caption: `E se imparare iniziasse attraversando un portale? ✨
 
 Dentro l'ecosistema Prof. Memmo – Games&Co. trovi giochi e laboratori digitali didattici e appassionanti per docenti, studenti e viandanti curiosi: esperienze attive, cooperative e inclusive pronte su LIM, computer o smartphone.
@@ -74,13 +52,13 @@ Qual è il primo gioco che proveresti? Scrivimelo nei commenti! 👇
         },
         {
             id: 'promo-fantaletteratura-2027',
-            title: 'Reel / Video Promo — Fantaletteratura',
-            badge: 'Modello 5 Slide · 25,4s',
-            dateLabel: 'Martedì 19 gennaio 2027 · 18:00 (consigliato)',
+            title: 'Nuovo Video Promo — Fantaletteratura (Modello 5 Slide)',
+            badge: 'Nuovo · 25,4s',
+            dateLabel: 'Data da definire (organico + Meta Ads)',
             scheduleLocal: '2027-01-19T18:00',
             fileName: 'A.S. 2026-2027/Storie/Storie Giochi - ANTEPRIMA/PROMO_Fantaletteratura_COMPLETO_ANTEPRIMA.mp4',
             ctaUrl: 'https://prof-memmo.github.io/fantaletteratura/',
-            notes: 'Standard ufficiale 5 Slide (spazio aperto 9:16, animazione logo originale, giochi non nozionistici con scorrimento e clic). Abbinare sempre alla Storia dedicata!',
+            notes: 'Standard ufficiale 5 Slide (spazio aperto 9:16, animazione logo originale, giochi non nozionistici con scorrimento e clic).',
             caption: `La letteratura non è mai stata così viva! ✨📚
 
 Con Fantaletteratura scegli la tua squadra di autori, raccogli punti tra missioni e bonus, scali la classifica e metti alla prova il tuo spirito critico.
@@ -96,28 +74,18 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
         {
             id: 'reel-gioco-rotta',
             title: 'Reel Gioco — La Rotta degli Eroi',
-            badge: 'Archivio Reel Giochi',
-            dateLabel: 'Pronto in cartella Reel giochi',
-            scheduleLocal: '',
+            badge: 'Non ancora in coda',
+            dateLabel: 'Lunedì 22 marzo 2027 · 09:00 (consigliato)',
+            scheduleLocal: '2027-03-22T09:00',
             fileName: 'A.S. 2026-2027/Reel giochi/IG - La rotta degli eroi - reel.mp4',
             ctaUrl: 'https://prof-memmo.github.io/games/rotta-eroi-dettagli.html',
-            notes: 'Reel già presente in archivio locale (da affiancare o aggiornare poi col nuovo Modello 5 Slide).',
-            caption: ''
-        },
-        {
-            id: 'reel-gioco-palestra',
-            title: 'Reel Gioco — Palestra di Riflessione',
-            badge: 'Archivio Reel Giochi',
-            dateLabel: 'Pronto in cartella Reel giochi',
-            scheduleLocal: '',
-            fileName: 'A.S. 2026-2027/Reel giochi/IG - Palestra di riflessione - reel.mp4',
-            ctaUrl: 'https://prof-memmo.github.io/games/palestra-riflessione-dettagli.html',
-            notes: 'Reel già presente in archivio locale (da affiancare o aggiornare poi col nuovo Modello 5 Slide).',
+            notes: 'Reel pronto in cartella Reel giochi (al momento non presente nella coda Hub).',
             caption: ''
         }
     ];
 
-    const READY_STORIES_2027 = [
+    // Solo le 12 nuove Storie Giochi 2027 non ancora caricate su Firebase (le 12 Storie Quiz e Oroscopo sono già in coda!)
+    const NEW_STORIES_2027 = [
         { code: '00', dateLabel: '05/01/2027 · 18:30', scheduleLocal: '2027-01-05T18:30', title: 'Storia Portale Giochi (Rilancio)', theme: 'Subito dopo il Reel Portale', file: '00_2027-01-05_Storia_Portale_Giochi.mp4', url: 'https://prof-memmo.github.io/games/' },
         { code: '01', dateLabel: '12/01/2027 · 18:00', scheduleLocal: '2027-01-12T18:00', title: 'Storia — 15 Minuti di Laboratorio', theme: 'Ripresa ritmo quotidiano dopo le feste', file: '01_2027-01-12_Storia_15_Minuti_di_Laboratorio.mp4', url: 'https://prof-memmo.github.io/games/quindici-minuti-scrittura-dettagli.html' },
         { code: '02', dateLabel: '19/01/2027 · 18:30', scheduleLocal: '2027-01-19T18:30', title: 'Storia — Fantaletteratura', theme: 'In spalla al Reel Fantaletteratura', file: '02_2027-01-19_Storia_Fantaletteratura.mp4', url: 'https://prof-memmo.github.io/games/fantaletteratura-dettagli.html' },
@@ -130,25 +98,6 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
         { code: '09', dateLabel: '27/04/2027 · 18:00', scheduleLocal: '2027-04-27T18:00', title: 'Storia — La Ruota Geografica', theme: 'Geografia a squadre', file: '09_2027-04-27_Storia_La_Ruota_Geografica.mp4', url: 'https://prof-memmo.github.io/games/ruota-geografica-dettagli.html' },
         { code: '10', dateLabel: '11/05/2027 · 18:00', scheduleLocal: '2027-05-11T18:00', title: 'Storia — Il mio quaderno alternativo', theme: 'Etica & Cittadinanza', file: '10_2027-05-11_Storia_Il_mio_quaderno_alternativo.mp4', url: 'https://prof-memmo.github.io/games/quaderno-alternativo.html' },
         { code: '11', dateLabel: '25/05/2027 · 18:00', scheduleLocal: '2027-05-25T18:00', title: 'Storia — Fuori Registro', theme: 'Riflessione & Benessere (chiusura anno)', file: '11_2027-05-25_Storia_Fuori_Registro.mp4', url: 'https://prof-memmo.github.io/games/fuori-registro-dettagli.html' }
-    ];
-
-    const DOMANDE_STORIES = [
-        '1. Settembre', '2. Settembre', '3. Ottobre', '4. Ottobre', '5. Novembre',
-        '6. Novembre', '7. Dicembre', '8. Dicembre', '9. Gennaio', '10. Gennaio',
-        '11. Febbraio', '12. Febbraio', '13. Marzo', '14. Marzo', '15. Aprile',
-        '16. Aprile', '17. Maggio', '18. Maggio', '19. Giugno', '20. Giugno'
-    ];
-
-    const CAROSELLI_TROVA_METODO = [
-        '1. Il libro basta per studiare',
-        '2. Ripetere a voce funziona davvero',
-        '3. Trasforma lo studio in un podcast',
-        '4. Studiare tante ore è sempre meglio',
-        '5. Schemi, mappe o riassunti',
-        "6. Come gestire l'ansia prima di una verifica",
-        '7. Ripassare non significa rileggere',
-        '8. Studiare da soli o con qualcuno',
-        '9. Trova il tuo superpotere nello studio'
     ];
 
     const HUB_PALETTES = [
@@ -177,6 +126,12 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
 
     const SocialSectionsUI = {
         posts: [],
+        rubricFilter: {
+            post: 'all',
+            stories: 'all',
+            reels: 'all',
+            rubriche: 'all'
+        },
         promptGame: 'Fantaletteratura',
         promptSubject: 'Letteratura',
         promptFormatMode: 'Video Promo / Reel 25-28s (5 Slide)',
@@ -201,13 +156,11 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                 .socsec-stack { display: flex; flex-direction: column; gap: 18px; }
                 .socsec-hero { padding: 18px 20px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
                 .socsec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
-                .socsec-grid-compact { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
                 .socsec-grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
                 @media (min-width: 820px) { .socsec-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
                 .socsec-card { padding: 14px 16px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
                 .socsec-card-muted { background: #f8fafc; }
                 .socsec-alert { padding: 14px 16px; border-radius: 10px; border-left: 4px solid #d97706; background: #fffbeb; border-top: 1px solid #fde68a; border-right: 1px solid #fde68a; border-bottom: 1px solid #fde68a; color: #78350f; font-size: 0.86rem; line-height: 1.45; }
-                .socsec-alert-info { border-left-color: #1d4ed8; background: #eff6ff; border-top-color: #bfdbfe; border-right-color: #bfdbfe; border-bottom-color: #bfdbfe; color: #1e3a8a; }
                 .socsec-code-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; word-break: break-all; }
                 .socsec-palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
                 @media (min-width: 960px) { .socsec-palette-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -218,7 +171,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                 .socsec-prompt-box { width: 100%; min-height: 155px; padding: 12px; border-radius: 8px; border: 1px solid #94a3b8; background: #f8fafc; color: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; line-height: 1.45; resize: vertical; }
                 .socsec-game-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; }
                 .socsec-game-chip.ready { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-                .socsec-details summary { cursor: pointer; font-weight: 800; color: #0f172a; font-size: 0.98rem; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
+                .socsec-details summary { cursor: pointer; font-weight: 800; color: #0f172a; font-size: 0.96rem; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; }
                 .socsec-details summary::-webkit-details-marker { display: none; }
             `;
             document.head.appendChild(style);
@@ -259,6 +212,17 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             if (cb) cb();
         },
 
+        classifyArea: function (post) {
+            if (window.SocialUI && typeof window.SocialUI.classifyPostArea === 'function') {
+                return window.SocialUI.classifyPostArea(post);
+            }
+            const title = String((post && post.title) || '');
+            const cat = String((post && post.category) || '').toLowerCase();
+            if (cat === 'oroscopo' || !!(post && post.horoscopeEditionId) || /oroscopo/i.test(title)) return 'oroscopo';
+            if (!!(post && post.fantaReleaseId) || /fanta\s*letteratura/i.test(title)) return 'fanta';
+            return 'giochi';
+        },
+
         findMatchingQueuePost: function (format, titleHint, scheduleLocal) {
             const ymd = (scheduleLocal || '').slice(0, 10);
             const norm = String(titleHint || '').toLowerCase();
@@ -274,12 +238,39 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             }) || null;
         },
 
-        // Render semplice e pulito della SOLA coda del formato della tab (nessun muro di filtri extra!)
-        renderFormatOnlyQueue: function (format, title, badgeStyle, emptyMsg) {
-            const items = this.posts.filter(p => p.format === format);
-            const cardsHtml = items.length === 0
-                ? `<div style="padding:20px; text-align:center; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; font-size:0.88rem;">${this.esc(emptyMsg)}</div>`
-                : items.map(post => window.SocialUI && typeof window.SocialUI.renderQueueCardHtml === 'function'
+        // Coda reale del formato della tab con UN SOLO filtro semplice: Tutti / Fantaletteratura / Oroscopo / Portale & Giochi
+        renderFormatQueueSection: function (tabKey, format, heading, badgeStyle, emptyMsg) {
+            const activeRubric = this.rubricFilter[tabKey] || 'all';
+            const allFormat = this.posts.filter(p => p.format === format);
+            const filtered = allFormat.filter(p => {
+                if (activeRubric === 'all') return true;
+                return this.classifyArea(p) === activeRubric;
+            });
+
+            const fantaCount = allFormat.filter(p => this.classifyArea(p) === 'fanta').length;
+            const oroCount = allFormat.filter(p => this.classifyArea(p) === 'oroscopo').length;
+            const giochiCount = allFormat.filter(p => this.classifyArea(p) === 'giochi').length;
+
+            const filterButtons = [
+                { id: 'all', label: `Tutti (${allFormat.length})`, icon: '' },
+                { id: 'fanta', label: `Fantaletteratura (${fantaCount})`, icon: 'fa-solid fa-feather-pointed' },
+                { id: 'oroscopo', label: `Oroscopo (${oroCount})`, icon: 'fa-solid fa-moon' },
+                { id: 'giochi', label: `Portale & Giochi (${giochiCount})`, icon: 'fa-solid fa-gamepad' }
+            ];
+
+            const filterBarHtml = `
+                <div class="social-filter-bar" style="margin-bottom:14px;">
+                    ${filterButtons.map(b => `
+                        <button type="button" class="social-filter-btn ${activeRubric === b.id ? 'active' : ''}" data-rubric-tab="${tabKey}" data-rubric-val="${b.id}">
+                            ${b.icon ? `<i class="${b.icon}"></i> ` : ''}${b.label}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            const cardsHtml = filtered.length === 0
+                ? `<div style="padding:24px; text-align:center; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; font-size:0.88rem;">${this.esc(emptyMsg)}</div>`
+                : filtered.map(post => window.SocialUI && typeof window.SocialUI.renderQueueCardHtml === 'function'
                     ? window.SocialUI.renderQueueCardHtml(post)
                     : ''
                 ).join('');
@@ -287,14 +278,25 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             return `
                 <div class="glass-panel" style="padding:18px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                        <h4 style="margin:0; color:#0f172a; font-size:1rem; font-weight:800;">
-                            <i class="fa-solid fa-list-check" style="color:#047857;"></i> ${this.esc(title)}
+                        <h4 style="margin:0; color:#0f172a; font-size:1.02rem; font-weight:800;">
+                            <i class="fa-solid fa-list-check" style="color:#047857;"></i> ${this.esc(heading)}
                         </h4>
-                        <span class="social-badge" style="${badgeStyle}">${items.length} in coda</span>
+                        <span class="social-badge" style="${badgeStyle}">${filtered.length} di ${allFormat.length}</span>
                     </div>
+                    ${filterBarHtml}
                     ${cardsHtml}
                 </div>
             `;
+        },
+
+        bindRubricFilter: function (root, tabKey) {
+            if (!root) return;
+            root.querySelectorAll(`[data-rubric-tab="${tabKey}"]`).forEach(btn => {
+                btn.addEventListener('click', () => {
+                    this.rubricFilter[tabKey] = btn.getAttribute('data-rubric-val') || 'all';
+                    this.renderSubtab(tabKey, this.posts);
+                });
+            });
         },
 
         renderSubtab: function (subtabId, posts) {
@@ -309,33 +311,21 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
         },
 
         // ==========================================================
-        // TAB 3: POST (Archivio 20 Post A.S. 2026-2027 + sola coda Post)
+        // TAB 4: POST (Solo veri Post da Firebase con anteprime + filtro rubrica)
         // ==========================================================
         renderPostTab: function () {
             const root = document.getElementById('social-subtab-panel-post');
             if (!root) return;
-
-            const archiveCards = ARCHIVE_POSTS_2627.map(item => `
-                <div class="socsec-card">
-                    <div>
-                        <div style="font-weight:800; color:#0f172a; font-size:0.92rem; margin-bottom:4px;">Post ${this.esc(item.label)}</div>
-                        <div class="socsec-code-pill"><i class="fa-regular fa-folder-open"></i> ${this.esc(item.folder)}</div>
-                    </div>
-                    <button type="button" class="social-btn social-btn-primary" style="width:100%;" data-prep-post="${this.esc(item.label)}" data-prep-folder="${this.esc(item.folder)}">
-                        <i class="fa-solid fa-calendar-plus"></i> Prepara in Coda
-                    </button>
-                </div>
-            `).join('');
 
             root.innerHTML = `
                 <div class="socsec-stack">
                     <div class="socsec-hero">
                         <div>
                             <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:1.15rem; font-weight:800;">
-                                <i class="fa-solid fa-image" style="color:#0284c7;"></i> Post (4:5 · 1080×1350)
+                                <i class="fa-solid fa-image" style="color:#0284c7;"></i> Post (Foto singole 4:5)
                             </h3>
                             <p style="margin:0; font-size:0.86rem; color:#475569;">
-                                Archivio dei tuoi Post in <code>A.S. 2026-2027/Post/</code> + i soli Post già presenti in coda Hub.
+                                Tutti i tuoi Post singoli caricati su Firebase con le loro anteprime reali.
                             </p>
                         </div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -348,69 +338,40 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                         </div>
                     </div>
 
-                    ${this.renderFormatOnlyQueue('post', 'Post in Coda Hub (solo Post)', 'background:#e0f2fe; color:#075985; border-color:#7dd3fc;', 'Nessun Post singolo ancora in coda Hub. Usa "Prepara in Coda" qui sotto o "Nuovo Post".')}
-
-                    <div class="glass-panel" style="padding:18px;">
-                        <details class="socsec-details" open>
-                            <summary>
-                                <span><i class="fa-regular fa-folder-open" style="color:#0284c7;"></i> Archivio Post A.S. 2026-2027 (${ARCHIVE_POSTS_2627.length} cartelle pronte in locale)</span>
-                                <span class="social-badge" style="background:#f1f5f9; color:#334155; border-color:#cbd5e1;">Didascalie post.pages</span>
-                            </summary>
-                            <div class="socsec-grid-compact" style="margin-top:14px;">${archiveCards}</div>
-                        </details>
-                    </div>
+                    ${this.renderFormatQueueSection('post', 'post', 'Post in Coda e Storico', 'background:#e0f2fe; color:#075985; border-color:#7dd3fc;', 'Nessun Post singolo in questo filtro (nota: i post con 2 o più foto sono nella tab "Rubriche, Idee e Caroselli").')}
                 </div>
             `;
-
-            root.querySelectorAll('[data-prep-post]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const lbl = btn.getAttribute('data-prep-post') || '';
-                    const folder = btn.getAttribute('data-prep-folder') || '';
-                    window.SocialUI.prefillNewContent({
-                        format: 'post',
-                        title: `Post ${lbl}`,
-                        fileHint: `Apri la cartella social/A.S. 2026-2027/${folder} e seleziona l'immagine (o cambia formato in Carosello se contiene più foto).`
-                    });
-                });
-            });
+            this.bindRubricFilter(root, 'post');
         },
 
         // ==========================================================
-        // TAB 4: STORIE (Sola coda Storie + 12 Storie Giochi 2027 + 20 Domande)
+        // TAB 5: STORIE (Solo vere Storie da Firebase + riquadro richiudibile 12 nuove Storie 2027)
         // ==========================================================
         renderStoriesTab: function () {
             const root = document.getElementById('social-subtab-panel-stories');
             if (!root) return;
 
-            let scheduledReadyCount = 0;
-            const cardsHtml = READY_STORIES_2027.map(item => {
+            let scheduledNewCount = 0;
+            const cardsHtml = NEW_STORIES_2027.map(item => {
                 const match = this.findMatchingQueuePost('story', item.title, item.scheduleLocal);
-                if (match) scheduledReadyCount++;
+                if (match) scheduledNewCount++;
                 const statusBadge = match
-                    ? `<span class="social-badge" style="background:#d1fae5; color:#065f46; border-color:#6ee7b7;"><i class="fa-solid fa-circle-check"></i> In coda (${this.esc(match.status)})</span>`
-                    : `<span class="social-badge" style="background:#eff6ff; color:#1e40af; border-color:#bfdbfe;"><i class="fa-solid fa-film"></i> MP4 8s pronto</span>`;
-
+                    ? `<span class="social-badge" style="background:#d1fae5; color:#065f46; border-color:#6ee7b7;"><i class="fa-solid fa-circle-check"></i> Già in coda</span>`
+                    : `<span class="social-badge" style="background:#eff6ff; color:#1e40af; border-color:#bfdbfe;"><i class="fa-solid fa-film"></i> Nuovo MP4 8s</span>`;
                 return `
                     <div class="socsec-card">
                         <div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-                                <span style="font-weight:800; color:#0f172a; font-size:0.86rem;">
-                                    <i class="fa-regular fa-calendar"></i> #${this.esc(item.code)} · ${this.esc(item.dateLabel)}
-                                </span>
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                                <span style="font-weight:800; color:#0f172a; font-size:0.84rem;">#${this.esc(item.code)} · ${this.esc(item.dateLabel)}</span>
                                 ${statusBadge}
                             </div>
-                            <div style="font-weight:800; color:#0f172a; font-size:0.96rem; margin-bottom:4px;">${this.esc(item.title)}</div>
-                            <div style="font-size:0.82rem; color:#475569; margin-bottom:8px;">${this.esc(item.theme)}</div>
-                            <div class="socsec-code-pill">
-                                <i class="fa-regular fa-file-video"></i> ${this.esc(item.file)}
-                            </div>
-                            <div style="font-size:0.76rem; color:#334155; margin-top:6px; word-break:break-all;">
-                                <strong>CTA Meta Ads:</strong> ${this.esc(item.url)}
-                            </div>
+                            <div style="font-weight:800; color:#0f172a; font-size:0.94rem; margin-bottom:4px;">${this.esc(item.title)}</div>
+                            <div style="font-size:0.8rem; color:#475569; margin-bottom:8px;">${this.esc(item.theme)}</div>
+                            <div class="socsec-code-pill"><i class="fa-regular fa-file-video"></i> ${this.esc(item.file)}</div>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
                             <button type="button" class="social-btn social-btn-primary" style="flex:1;" data-prep-story="${this.esc(item.code)}">
-                                <i class="fa-solid fa-calendar-plus"></i> ${match ? 'Apri in Coda' : 'Prepara in Coda'}
+                                <i class="fa-solid fa-calendar-plus"></i> ${match ? 'Apri in Pubblicazione' : 'Prepara'}
                             </button>
                             <button type="button" class="social-btn social-btn-secondary" data-copy-url="${this.esc(item.url)}" title="Copia URL Promo CTA">
                                 <i class="fa-solid fa-link"></i>
@@ -420,24 +381,15 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                 `;
             }).join('');
 
-            const domandeHtml = DOMANDE_STORIES.map(d => `
-                <div class="socsec-card socsec-card-muted">
-                    <div style="font-weight:800; color:#0f172a; font-size:0.88rem;">Le domande di Prof. Memmo — ${this.esc(d)}</div>
-                    <button type="button" class="social-btn social-btn-secondary" style="width:100%;" data-prep-domanda="${this.esc(d)}">
-                        <i class="fa-solid fa-calendar-plus"></i> Prepara Storia
-                    </button>
-                </div>
-            `).join('');
-
             root.innerHTML = `
                 <div class="socsec-stack">
                     <div class="socsec-hero">
                         <div>
                             <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:1.15rem; font-weight:800;">
-                                <i class="fa-solid fa-clock-rotate-left" style="color:#7c3aed;"></i> Storie (9:16 · 8s Promo-Ready)
+                                <i class="fa-solid fa-clock-rotate-left" style="color:#7c3aed;"></i> Storie (9:16)
                             </h3>
                             <p style="margin:0; font-size:0.86rem; color:#475569;">
-                                Le sole Storie in coda Hub + pacchetto <strong>12 Storie Giochi 2027</strong> + serie <strong>Le domande di Prof. Memmo</strong>.
+                                Tutte le tue Storie caricate su Firebase (Quiz, Oroscopo, Giochi) con le loro anteprime reali.
                             </p>
                         </div>
                         <button type="button" class="social-btn social-btn-primary" onclick="window.SocialUI.prefillNewContent({ format: 'story', title: 'Nuova Storia Prof. Memmo' })">
@@ -445,43 +397,28 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                         </button>
                     </div>
 
-                    ${this.renderFormatOnlyQueue('story', 'Storie in Coda Hub (solo Storie)', 'background:#f3e8ff; color:#6b21a8; border-color:#d8b4fe;', 'Nessuna Storia ancora caricata in coda Hub. Usa "Prepara in Coda" qui sotto per programmarle.')}
-
-                    <div class="glass-panel" style="padding:18px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                            <div>
-                                <h4 style="margin:0; color:#0f172a; font-size:1.02rem; font-weight:800;">
-                                    <i class="fa-solid fa-wand-magic-sparkles" style="color:#1d4ed8;"></i> Pacchetto Storie Giochi 2027 (Pronte in locale)
-                                </h4>
-                                <div style="font-size:0.8rem; color:#475569; margin-top:3px;">
-                                    Cartella: <code>social/A.S. 2026-2027/Storie/Storie Giochi 2027/</code>
-                                </div>
-                            </div>
-                            <span class="social-badge" style="background:#eef2ff; color:#312e81; border-color:#a5b4fc;">${scheduledReadyCount} / ${READY_STORIES_2027.length} in coda Hub</span>
-                        </div>
-                        <div class="socsec-grid">${cardsHtml}</div>
-                    </div>
+                    ${this.renderFormatQueueSection('stories', 'story', 'Storie in Coda e Storico', 'background:#f3e8ff; color:#6b21a8; border-color:#d8b4fe;', 'Nessuna Storia presente in questo filtro.')}
 
                     <div class="glass-panel" style="padding:18px;">
                         <details class="socsec-details">
                             <summary>
-                                <span><i class="fa-solid fa-circle-question" style="color:#7c3aed;"></i> Archivio Storie "Le domande di Prof. Memmo" (${DOMANDE_STORIES.length} uscite)</span>
-                                <span class="social-badge" style="background:#f1f5f9; color:#334155; border-color:#cbd5e1;">Apri elenco</span>
+                                <span><i class="fa-solid fa-wand-magic-sparkles" style="color:#1d4ed8;"></i> Nuove Storie Giochi 2027 da caricare (${NEW_STORIES_2027.length - scheduledNewCount} da programmare · cartella Storie Giochi 2027)</span>
+                                <span class="social-badge" style="background:#eef2ff; color:#312e81; border-color:#a5b4fc;">Apri elenco</span>
                             </summary>
-                            <div class="socsec-grid-compact" style="margin-top:14px;">${domandeHtml}</div>
+                            <div class="socsec-grid" style="margin-top:14px;">${cardsHtml}</div>
                         </details>
                     </div>
                 </div>
             `;
 
+            this.bindRubricFilter(root, 'stories');
+
             root.querySelectorAll('[data-prep-story]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const code = btn.getAttribute('data-prep-story');
-                    const item = READY_STORIES_2027.find(s => s.code === code);
+                    const item = NEW_STORIES_2027.find(s => s.code === btn.getAttribute('data-prep-story'));
                     if (!item) return;
                     const existing = this.findMatchingQueuePost('story', item.title, item.scheduleLocal);
                     if (existing && existing.status !== 'published') {
-                        window.SocialUI.switchSubtab('queue');
                         window.SocialUI.startEdit(existing.id);
                         return;
                     }
@@ -490,68 +427,41 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                         title: item.title,
                         scheduleLocal: item.scheduleLocal,
                         caption: '',
-                        fileHint: `Seleziona il file pronto: ${item.file}`
-                    });
-                });
-            });
-
-            root.querySelectorAll('[data-prep-domanda]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const d = btn.getAttribute('data-prep-domanda') || '';
-                    window.SocialUI.prefillNewContent({
-                        format: 'story',
-                        title: `Storia — Le domande di Prof. Memmo (${d})`,
-                        fileHint: `Apri la cartella social/A.S. 2026-2027/Storie/Le domande di Prof. Memmo/${d}`
+                        fileHint: `Seleziona il file: social/A.S. 2026-2027/Storie/Storie Giochi 2027/${item.file}`
                     });
                 });
             });
 
             root.querySelectorAll('[data-copy-url]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    this.copyText(btn.getAttribute('data-copy-url') || '', 'URL Promo CTA');
-                });
+                btn.addEventListener('click', () => this.copyText(btn.getAttribute('data-copy-url') || '', 'URL Promo CTA'));
             });
         },
 
         // ==========================================================
-        // TAB 5: REEL (Sola coda Reel + Reel pronti + Stato Promo Giochi)
+        // TAB 6: REEL (Solo veri Reel da Firebase + promemoria musica + nuovi non caricati)
         // ==========================================================
         renderReelsTab: function () {
             const root = document.getElementById('social-subtab-panel-reels');
             if (!root) return;
 
-            const readyReelsHtml = READY_REELS.map(r => {
+            const newReelsHtml = NEW_UNSCHEDULED_REELS.map(r => {
                 const match = this.findMatchingQueuePost('reel', r.title, r.scheduleLocal);
-                const statusBadge = match
-                    ? `<span class="social-badge" style="background:#d1fae5; color:#065f46; border-color:#6ee7b7;"><i class="fa-solid fa-circle-check"></i> In coda (${this.esc(match.status)})</span>`
-                    : `<span class="social-badge" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;"><i class="fa-solid fa-film"></i> ${this.esc(r.badge)}</span>`;
                 return `
                     <div class="socsec-card">
                         <div>
-                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-                                <span style="font-weight:800; color:#0f172a; font-size:0.85rem;">
-                                    <i class="fa-regular fa-calendar"></i> ${this.esc(r.dateLabel)}
-                                </span>
-                                ${statusBadge}
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                                <span style="font-weight:800; color:#0f172a; font-size:0.84rem;"><i class="fa-regular fa-calendar"></i> ${this.esc(r.dateLabel)}</span>
+                                <span class="social-badge" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;">${this.esc(r.badge)}</span>
                             </div>
-                            <h4 style="margin:0 0 6px 0; color:#0f172a; font-size:1.02rem; font-weight:800;">${this.esc(r.title)}</h4>
-                            <p style="margin:0 0 10px 0; font-size:0.84rem; color:#334155; line-height:1.45;">${this.esc(r.notes)}</p>
-                            <div class="socsec-code-pill" style="margin-bottom:8px;">
-                                <i class="fa-regular fa-file-video"></i> ${this.esc(r.fileName)}
-                            </div>
-                            <div style="font-size:0.78rem; color:#334155;">
-                                <strong>CTA Meta Ads:</strong> ${this.esc(r.ctaUrl)}
-                            </div>
+                            <h4 style="margin:0 0 6px 0; color:#0f172a; font-size:0.98rem; font-weight:800;">${this.esc(r.title)}</h4>
+                            <p style="margin:0 0 8px 0; font-size:0.82rem; color:#334155; line-height:1.4;">${this.esc(r.notes)}</p>
+                            <div class="socsec-code-pill"><i class="fa-regular fa-file-video"></i> ${this.esc(r.fileName)}</div>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
                             <button type="button" class="social-btn social-btn-primary" style="flex:1;" data-prep-reel="${this.esc(r.id)}">
-                                <i class="fa-solid fa-calendar-plus"></i> ${match ? 'Apri in Coda' : 'Prepara in Coda'}
+                                <i class="fa-solid fa-calendar-plus"></i> ${match ? 'Apri in Pubblicazione' : 'Prepara (+ Didascalia)'}
                             </button>
-                            ${r.caption ? `
-                                <button type="button" class="social-btn social-btn-secondary" data-copy-reel-caption="${this.esc(r.id)}">
-                                    <i class="fa-regular fa-copy"></i> Copia didascalia
-                                </button>
-                            ` : ''}
+                            ${r.caption ? `<button type="button" class="social-btn social-btn-secondary" data-copy-reel-caption="${this.esc(r.id)}"><i class="fa-regular fa-copy"></i> Didascalia</button>` : ''}
                         </div>
                     </div>
                 `;
@@ -572,7 +482,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                                 <i class="fa-solid fa-film" style="color:#db2777;"></i> Reel &amp; Video Promo (9:16)
                             </h3>
                             <p style="margin:0; font-size:0.86rem; color:#475569;">
-                                I soli Reel in coda Hub + archivio Reel Portale &amp; Giochi pronti in locale.
+                                Tutti i tuoi Reel caricati su Firebase (Fantaletteratura, Portale, Giochi) con anteprima video.
                             </p>
                         </div>
                         <button type="button" class="social-btn social-btn-primary" onclick="window.SocialUI.prefillNewContent({ format: 'reel', title: 'Nuovo Reel Prof. Memmo' })">
@@ -585,35 +495,30 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                         rinnovare la firma musicale all'inizio del nuovo anno scolastico (e abbinare sempre una Storia dedicata a ogni Reel di Fantaletteratura).
                     </div>
 
-                    ${this.renderFormatOnlyQueue('reel', 'Reel in Coda Hub (solo Reel)', 'background:#fce7f3; color:#9d174d; border-color:#f9a8d4;', 'Nessun Reel ancora caricato in coda Hub. Usa "Prepara in Coda" qui sotto o il Calendario Fantaletteratura.')}
+                    ${this.renderFormatQueueSection('reels', 'reel', 'Reel in Coda e Storico', 'background:#fce7f3; color:#9d174d; border-color:#f9a8d4;', 'Nessun Reel presente in questo filtro.')}
 
                     <div class="glass-panel" style="padding:18px;">
-                        <h4 style="margin:0 0 12px 0; color:#0f172a; font-size:1.02rem; font-weight:800;">
-                            <i class="fa-solid fa-rocket" style="color:#1d4ed8;"></i> Archivio Reel Portale &amp; Giochi pronti in locale
-                        </h4>
-                        <div class="socsec-grid-2">${readyReelsHtml}</div>
-                    </div>
-
-                    <div class="glass-panel" style="padding:18px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                            <h4 style="margin:0; color:#0f172a; font-size:1rem; font-weight:800;">
-                                <i class="fa-solid fa-gamepad" style="color:#047857;"></i> Stato Video Promo 5 Slide (Solo giochi attivi)
-                            </h4>
-                            <span style="font-size:0.8rem; color:#475569; font-weight:700;">Esclusi i giochi nascosti / in lavorazione</span>
-                        </div>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;">${gamesTrackerHtml}</div>
+                        <details class="socsec-details">
+                            <summary>
+                                <span><i class="fa-solid fa-rocket" style="color:#1d4ed8;"></i> Nuovi Reel / Promo non ancora caricati su Firebase (${NEW_UNSCHEDULED_REELS.length}) + Stato Giochi</span>
+                                <span class="social-badge" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;">Apri elenco</span>
+                            </summary>
+                            <div class="socsec-grid-2" style="margin-top:14px; margin-bottom:16px;">${newReelsHtml}</div>
+                            <div style="font-size:0.84rem; font-weight:800; color:#0f172a; margin-bottom:8px;">Stato Video Promo 5 Slide (Solo giochi attivi):</div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">${gamesTrackerHtml}</div>
+                        </details>
                     </div>
                 </div>
             `;
 
+            this.bindRubricFilter(root, 'reels');
+
             root.querySelectorAll('[data-prep-reel]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-prep-reel');
-                    const item = READY_REELS.find(r => r.id === id);
+                    const item = NEW_UNSCHEDULED_REELS.find(r => r.id === btn.getAttribute('data-prep-reel'));
                     if (!item) return;
                     const existing = this.findMatchingQueuePost('reel', item.title, item.scheduleLocal);
                     if (existing && existing.status !== 'published') {
-                        window.SocialUI.switchSubtab('queue');
                         window.SocialUI.startEdit(existing.id);
                         return;
                     }
@@ -622,22 +527,21 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                         title: item.title,
                         scheduleLocal: item.scheduleLocal,
                         caption: item.caption || '',
-                        fileHint: `Seleziona il file pronto: ${item.fileName}`
+                        fileHint: `Seleziona il file: social/${item.fileName}`
                     });
                 });
             });
 
             root.querySelectorAll('[data-copy-reel-caption]').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const id = btn.getAttribute('data-copy-reel-caption');
-                    const item = READY_REELS.find(r => r.id === id);
+                    const item = NEW_UNSCHEDULED_REELS.find(r => r.id === btn.getAttribute('data-copy-reel-caption'));
                     if (item && item.caption) this.copyText(item.caption, `Didascalia ${item.title}`);
                 });
             });
         },
 
         // ==========================================================
-        // TAB 6: RUBRICHE, IDEE E CAROSELLI (Sola coda Caroselli + Archivio reale Caroselli + 8 Palette)
+        // TAB 7: RUBRICHE, IDEE E CAROSELLI (Solo veri Caroselli da Firebase + 8 Palette ufficiali)
         // ==========================================================
         renderRubricheTab: function () {
             const root = document.getElementById('social-subtab-panel-rubriche');
@@ -650,42 +554,15 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                 </button>
             `).join('');
 
-            const comeFunzionaHtml = Array.from({ length: 12 }, (_, idx) => {
-                const n = idx + 1;
-                return `
-                    <div class="socsec-card socsec-card-muted">
-                        <div>
-                            <div style="font-weight:800; color:#0f172a; font-size:0.9rem; margin-bottom:4px;">#${n} · Come funziona?</div>
-                            <div class="socsec-code-pill">Caroselli/${n}. Carosello IG - Come funziona</div>
-                        </div>
-                        <button type="button" class="social-btn social-btn-primary" style="width:100%;" data-prep-car-title="Carosello #${n} — Come funziona?" data-prep-car-folder="Caroselli/${n}. Carosello IG - Come funziona">
-                            <i class="fa-solid fa-images"></i> Prepara Carosello
-                        </button>
-                    </div>
-                `;
-            }).join('');
-
-            const trovaMetodoHtml = CAROSELLI_TROVA_METODO.map(t => `
-                <div class="socsec-card socsec-card-muted">
-                    <div>
-                        <div style="font-weight:800; color:#0f172a; font-size:0.9rem; margin-bottom:4px;">${this.esc(t)}</div>
-                        <div class="socsec-code-pill">Caroselli/Trova il tuo metodo/${this.esc(t)}</div>
-                    </div>
-                    <button type="button" class="social-btn social-btn-primary" style="width:100%;" data-prep-car-title="Trova il tuo metodo — ${this.esc(t)}" data-prep-car-folder="Caroselli/Trova il tuo metodo/${this.esc(t)}">
-                        <i class="fa-solid fa-images"></i> Prepara Carosello
-                    </button>
-                </div>
-            `).join('');
-
             root.innerHTML = `
                 <div class="socsec-stack">
                     <div class="socsec-hero">
                         <div>
                             <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:1.15rem; font-weight:800;">
-                                <i class="fa-solid fa-lightbulb" style="color:#d97706;"></i> Rubriche, Idee e Caroselli (4:5 · 1080×1350)
+                                <i class="fa-solid fa-lightbulb" style="color:#d97706;"></i> Rubriche, Idee e Caroselli (4:5)
                             </h3>
                             <p style="margin:0; font-size:0.86rem; color:#475569;">
-                                I soli Caroselli in coda Hub + archivio completo dei tuoi Caroselli in <code>A.S. 2026-2027/Caroselli/</code> e le 8 Palette ufficiali.
+                                Tutti i tuoi Caroselli caricati su Firebase (Come funziona?, Trova il tuo metodo, Oroscopo, Post multi-foto) + le 8 Palette ufficiali.
                             </p>
                         </div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -698,40 +575,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                         </div>
                     </div>
 
-                    ${this.renderFormatOnlyQueue('carousel', 'Caroselli in Coda Hub (solo Caroselli)', 'background:#fef3c7; color:#92400e; border-color:#fcd34d;', 'Nessun Carosello ancora presente in coda Hub. Usa "Prepara Carosello" qui sotto o "Oroscopo".')}
-
-                    <div class="glass-panel" style="padding:18px;">
-                        <details class="socsec-details" open>
-                            <summary>
-                                <span><i class="fa-solid fa-images" style="color:#1d4ed8;"></i> Caroselli "Come funziona?" (12 uscite) + Carosello Fantaletteratura</span>
-                                <span class="social-badge" style="background:#eef2ff; color:#312e81; border-color:#c7d2fe;">Didascalie .pages in cartella</span>
-                            </summary>
-                            <div style="margin-top:12px; margin-bottom:12px;">
-                                <div class="socsec-card">
-                                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                                        <div>
-                                            <div style="font-weight:800; color:#0f172a; font-size:0.98rem;">Carosello Fantaletteratura</div>
-                                            <div class="socsec-code-pill" style="margin-top:4px;">Caroselli/Carosello Fantaletteratura</div>
-                                        </div>
-                                        <button type="button" class="social-btn social-btn-primary" data-prep-car-title="Carosello — Fantaletteratura" data-prep-car-folder="Caroselli/Carosello Fantaletteratura">
-                                            <i class="fa-solid fa-images"></i> Prepara Carosello
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="socsec-grid-compact">${comeFunzionaHtml}</div>
-                        </details>
-                    </div>
-
-                    <div class="glass-panel" style="padding:18px;">
-                        <details class="socsec-details">
-                            <summary>
-                                <span><i class="fa-solid fa-compass" style="color:#047857;"></i> Caroselli "Trova il tuo metodo" (9 uscite · da Febbraio)</span>
-                                <span class="social-badge" style="background:#ecfdf5; color:#065f46; border-color:#a7f3d0;">Apri elenco</span>
-                            </summary>
-                            <div class="socsec-grid-compact" style="margin-top:14px;">${trovaMetodoHtml}</div>
-                        </details>
-                    </div>
+                    ${this.renderFormatQueueSection('rubriche', 'carousel', 'Caroselli in Coda e Storico', 'background:#fef3c7; color:#92400e; border-color:#fcd34d;', 'Nessun Carosello presente in questo filtro.')}
 
                     <div class="glass-panel" style="padding:18px;">
                         <h4 style="margin:0 0 10px 0; color:#0f172a; font-size:1rem; font-weight:800;">
@@ -742,27 +586,15 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                 </div>
             `;
 
-            root.querySelectorAll('[data-copy-hex]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    this.copyText(btn.getAttribute('data-copy-hex') || '', 'Codice colore HEX');
-                });
-            });
+            this.bindRubricFilter(root, 'rubriche');
 
-            root.querySelectorAll('[data-prep-car-title]').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const t = btn.getAttribute('data-prep-car-title') || 'Nuovo Carosello';
-                    const folder = btn.getAttribute('data-prep-car-folder') || '';
-                    window.SocialUI.prefillNewContent({
-                        format: 'carousel',
-                        title: t,
-                        fileHint: `Seleziona le slide nella cartella: social/A.S. 2026-2027/${folder}`
-                    });
-                });
+            root.querySelectorAll('[data-copy-hex]').forEach(btn => {
+                btn.addEventListener('click', () => this.copyText(btn.getAttribute('data-copy-hex') || '', 'Codice colore HEX'));
             });
         },
 
         // ==========================================================
-        // TAB 7: REGOLE & PROMPT (Regolamento v1.0 + 4 Prompt Master Live)
+        // TAB 8: REGOLE & PROMPT (Regolamento v1.0 + 4 Prompt Master Live)
         // ==========================================================
         buildMasterPrompts: function () {
             const game = (this.promptGame || 'Fantaletteratura').trim();
