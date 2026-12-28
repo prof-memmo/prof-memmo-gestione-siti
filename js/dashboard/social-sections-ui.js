@@ -127,7 +127,6 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
     const SocialSectionsUI = {
         posts: [],
         rubricFilter: {
-            post: 'all',
             stories: 'all',
             reels: 'all',
             rubriche: 'all'
@@ -181,7 +180,7 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             this.posts = Array.isArray(posts) ? posts : [];
             if (window.SocialUI && window.SocialUI.activeSubtab) {
                 const cur = window.SocialUI.activeSubtab;
-                if (['post', 'stories', 'reels', 'rubriche', 'rules'].includes(cur)) {
+                if (['stories', 'reels', 'rubriche', 'rules'].includes(cur)) {
                     this.renderSubtab(cur, this.posts);
                 }
             }
@@ -299,49 +298,24 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
             });
         },
 
+        classifyPostOrCarouselType: function (post) {
+            if (this.classifyArea(post) === 'oroscopo') return 'oroscopo';
+            const id = String((post && post.id) || '');
+            const title = String((post && post.title) || '').trim();
+            if (post.format === 'post' || id.startsWith('plan2027_post_') || /^post\b/i.test(title)) {
+                return 'post';
+            }
+            return 'carousel';
+        },
+
         renderSubtab: function (subtabId, posts) {
             this.injectStyles();
             if (Array.isArray(posts)) this.posts = posts;
 
-            if (subtabId === 'post') this.renderPostTab();
-            else if (subtabId === 'stories') this.renderStoriesTab();
+            if (subtabId === 'stories') this.renderStoriesTab();
             else if (subtabId === 'reels') this.renderReelsTab();
             else if (subtabId === 'rubriche') this.renderRubricheTab();
             else if (subtabId === 'rules') this.renderRulesTab();
-        },
-
-        // ==========================================================
-        // TAB 4: POST (Solo veri Post da Firebase con anteprime + filtro rubrica)
-        // ==========================================================
-        renderPostTab: function () {
-            const root = document.getElementById('social-subtab-panel-post');
-            if (!root) return;
-
-            root.innerHTML = `
-                <div class="socsec-stack">
-                    <div class="socsec-hero">
-                        <div>
-                            <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:1.15rem; font-weight:800;">
-                                <i class="fa-solid fa-image" style="color:#0284c7;"></i> Post (Foto singole 4:5)
-                            </h3>
-                            <p style="margin:0; font-size:0.86rem; color:#475569;">
-                                Tutti i tuoi Post singoli caricati su Firebase con le loro anteprime reali.
-                            </p>
-                        </div>
-                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <button type="button" class="social-btn social-btn-primary" onclick="window.SocialUI.prefillNewContent({ format: 'post', title: 'Nuovo Post Prof. Memmo' })">
-                                <i class="fa-solid fa-plus"></i> Nuovo Post
-                            </button>
-                            <button type="button" class="social-btn social-btn-secondary" onclick="window.SocialUI.switchSubtab('rules')">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Canva 4:5
-                            </button>
-                        </div>
-                    </div>
-
-                    ${this.renderFormatQueueSection('post', 'post', 'Post in Coda e Storico', 'background:#e0f2fe; color:#075985; border-color:#7dd3fc;', 'Nessun Post singolo in questo filtro (nota: i post con 2 o più foto sono nella tab "Rubriche, Idee e Caroselli").')}
-                </div>
-            `;
-            this.bindRubricFilter(root, 'post');
         },
 
         // ==========================================================
@@ -541,11 +515,46 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
         },
 
         // ==========================================================
-        // TAB 7: RUBRICHE, IDEE E CAROSELLI (Solo veri Caroselli da Firebase + 8 Palette ufficiali)
+        // TAB 6: POST E CAROSELLI (Tutti i Post 1-3 slide + Caroselli + Oroscopo, senza Fantaletteratura)
         // ==========================================================
         renderRubricheTab: function () {
             const root = document.getElementById('social-subtab-panel-rubriche');
             if (!root) return;
+
+            const activeFilter = this.rubricFilter.rubriche || 'all';
+            const allItems = this.posts.filter(p => p.format === 'post' || p.format === 'carousel');
+            const postCount = allItems.filter(p => this.classifyPostOrCarouselType(p) === 'post').length;
+            const carCount = allItems.filter(p => this.classifyPostOrCarouselType(p) === 'carousel').length;
+            const oroCount = allItems.filter(p => this.classifyPostOrCarouselType(p) === 'oroscopo').length;
+
+            const filtered = allItems.filter(p => {
+                if (activeFilter === 'all') return true;
+                return this.classifyPostOrCarouselType(p) === activeFilter;
+            });
+
+            const filterButtons = [
+                { id: 'all', label: `Tutti (${allItems.length})`, icon: '' },
+                { id: 'post', label: `Post (${postCount})`, icon: 'fa-solid fa-image' },
+                { id: 'carousel', label: `Caroselli (${carCount})`, icon: 'fa-solid fa-images' },
+                { id: 'oroscopo', label: `Oroscopo (${oroCount})`, icon: 'fa-solid fa-moon' }
+            ];
+
+            const filterBarHtml = `
+                <div class="social-filter-bar" style="margin-bottom:14px;">
+                    ${filterButtons.map(b => `
+                        <button type="button" class="social-filter-btn ${activeFilter === b.id ? 'active' : ''}" data-rubric-tab="rubriche" data-rubric-val="${b.id}">
+                            ${b.icon ? `<i class="${b.icon}"></i> ` : ''}${b.label}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            const cardsHtml = filtered.length === 0
+                ? '<div style="padding:24px; text-align:center; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; font-size:0.88rem;">Nessun contenuto presente in questo filtro.</div>'
+                : filtered.map(post => window.SocialUI && typeof window.SocialUI.renderQueueCardHtml === 'function'
+                    ? window.SocialUI.renderQueueCardHtml(post)
+                    : ''
+                ).join('');
 
             const paletteHtml = HUB_PALETTES.map(p => `
                 <button type="button" class="socsec-swatch" data-copy-hex="${this.esc(p.bg)}" style="background:${this.esc(p.bg)}; color:${this.esc(p.text)};">
@@ -559,15 +568,18 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                     <div class="socsec-hero">
                         <div>
                             <h3 style="margin:0 0 4px 0; color:#0f172a; font-size:1.15rem; font-weight:800;">
-                                <i class="fa-solid fa-lightbulb" style="color:#d97706;"></i> Rubriche, Idee e Caroselli (4:5)
+                                <i class="fa-solid fa-images" style="color:#d97706;"></i> Post e Caroselli (4:5 · 1080×1350)
                             </h3>
                             <p style="margin:0; font-size:0.86rem; color:#475569;">
-                                Tutti i tuoi Caroselli caricati su Firebase (Come funziona?, Trova il tuo metodo, Oroscopo, Post multi-foto) + le 8 Palette ufficiali.
+                                Tutti i tuoi Post mensili (1–3 slide), Caroselli editoriali (Come funziona?, Trova il tuo metodo) e Oroscopo caricati su Firebase.
                             </p>
                         </div>
                         <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button type="button" class="social-btn social-btn-primary" onclick="window.SocialUI.prefillNewContent({ format: 'post', title: 'Nuovo Post Prof. Memmo' })">
+                                <i class="fa-solid fa-plus"></i> Nuovo Post
+                            </button>
                             <button type="button" class="social-btn social-btn-primary" onclick="window.SocialUI.prefillNewContent({ format: 'carousel', title: 'Nuovo Carosello Prof. Memmo' })">
-                                <i class="fa-solid fa-plus"></i> Nuovo Carosello
+                                <i class="fa-solid fa-images"></i> Nuovo Carosello
                             </button>
                             <button type="button" class="social-btn social-btn-secondary" onclick="window.SocialUI.switchSubtab('horoscope')">
                                 <i class="fa-solid fa-moon"></i> Vai a Oroscopo
@@ -575,7 +587,16 @@ Un gioco didattico e appassionante pensato per docenti, studenti e viandanti cur
                         </div>
                     </div>
 
-                    ${this.renderFormatQueueSection('rubriche', 'carousel', 'Caroselli in Coda e Storico', 'background:#fef3c7; color:#92400e; border-color:#fcd34d;', 'Nessun Carosello presente in questo filtro.')}
+                    <div class="glass-panel" style="padding:18px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                            <h4 style="margin:0; color:#0f172a; font-size:1.02rem; font-weight:800;">
+                                <i class="fa-solid fa-list-check" style="color:#047857;"></i> Post e Caroselli in Coda e Storico
+                            </h4>
+                            <span class="social-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">${filtered.length} di ${allItems.length}</span>
+                        </div>
+                        ${filterBarHtml}
+                        ${cardsHtml}
+                    </div>
 
                     <div class="glass-panel" style="padding:18px;">
                         <h4 style="margin:0 0 10px 0; color:#0f172a; font-size:1rem; font-weight:800;">

@@ -231,7 +231,7 @@
 
                 <div id="social-meta-status-banner" class="glass-panel" style="padding:14px 18px; margin-bottom:18px; display:none; border-left:4px solid #1d4ed8;"></div>
 
-                <!-- Sotto-tab interne Social (Pubblicazione e Coda scorporate + sezioni dedicate) -->
+                <!-- Sotto-tab interne Social (7 tab pulite: Pubblicazione, Coda, Oroscopo, Storie, Reel, Post e Caroselli, Regole & Prompt) -->
                 <div class="social-subtab-bar" id="social-subtab-bar" role="tablist" aria-label="Sezioni Social">
                     <button type="button" class="social-subtab-btn active" data-subtab="publish" role="tab" aria-selected="true" aria-controls="social-subtab-panel-publish">
                         <i class="fa-solid fa-calendar-plus"></i> Pubblicazione
@@ -242,9 +242,6 @@
                     <button type="button" class="social-subtab-btn" data-subtab="horoscope" role="tab" aria-selected="false" aria-controls="social-subtab-panel-horoscope">
                         <i class="fa-solid fa-moon"></i> Oroscopo
                     </button>
-                    <button type="button" class="social-subtab-btn" data-subtab="post" role="tab" aria-selected="false" aria-controls="social-subtab-panel-post">
-                        <i class="fa-solid fa-image"></i> Post <span class="social-tab-count" id="social-tab-count-post">0</span>
-                    </button>
                     <button type="button" class="social-subtab-btn" data-subtab="stories" role="tab" aria-selected="false" aria-controls="social-subtab-panel-stories">
                         <i class="fa-solid fa-clock-rotate-left"></i> Storie <span class="social-tab-count" id="social-tab-count-stories">0</span>
                     </button>
@@ -252,7 +249,7 @@
                         <i class="fa-solid fa-film"></i> Reel <span class="social-tab-count" id="social-tab-count-reels">0</span>
                     </button>
                     <button type="button" class="social-subtab-btn" data-subtab="rubriche" role="tab" aria-selected="false" aria-controls="social-subtab-panel-rubriche">
-                        <i class="fa-solid fa-lightbulb"></i> Rubriche, Idee e Caroselli <span class="social-tab-count" id="social-tab-count-rubriche">0</span>
+                        <i class="fa-solid fa-images"></i> Post e Caroselli <span class="social-tab-count" id="social-tab-count-rubriche">0</span>
                     </button>
                     <button type="button" class="social-subtab-btn" data-subtab="rules" role="tab" aria-selected="false" aria-controls="social-subtab-panel-rules">
                         <i class="fa-solid fa-book-open"></i> Regole &amp; Prompt
@@ -485,7 +482,6 @@
                     </div>
                 </div>
 
-                <div id="social-subtab-panel-post" class="social-subtab-panel hidden" role="tabpanel"></div>
                 <div id="social-subtab-panel-stories" class="social-subtab-panel hidden" role="tabpanel"></div>
                 <div id="social-subtab-panel-reels" class="social-subtab-panel hidden" role="tabpanel"></div>
                 <div id="social-subtab-panel-rubriche" class="social-subtab-panel hidden" role="tabpanel"></div>
@@ -496,7 +492,7 @@
         },
 
         switchSubtab: function (subtabId) {
-            const validTabs = ['publish', 'queue', 'horoscope', 'post', 'stories', 'reels', 'rubriche', 'rules'];
+            const validTabs = ['publish', 'queue', 'horoscope', 'stories', 'reels', 'rubriche', 'rules'];
             const target = validTabs.includes(subtabId) ? subtabId : 'publish';
             this.activeSubtab = target;
 
@@ -516,7 +512,7 @@
 
             if (target === 'horoscope' && window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.init === 'function') {
                 window.SocialHoroscopeUI.init(this.posts);
-            } else if (['post', 'stories', 'reels', 'rubriche', 'rules'].includes(target) && window.SocialSectionsUI && typeof window.SocialSectionsUI.renderSubtab === 'function') {
+            } else if (['stories', 'reels', 'rubriche', 'rules'].includes(target) && window.SocialSectionsUI && typeof window.SocialSectionsUI.renderSubtab === 'function') {
                 window.SocialSectionsUI.renderSubtab(target, this.posts);
             }
         },
@@ -977,10 +973,9 @@
 
             // Aggiorna contatori live sulle tab
             setTxt('social-tab-count-queue', this.posts.length);
-            setTxt('social-tab-count-post', this.posts.filter(p => p.format === 'post').length);
             setTxt('social-tab-count-stories', this.posts.filter(p => p.format === 'story').length);
             setTxt('social-tab-count-reels', this.posts.filter(p => p.format === 'reel').length);
-            setTxt('social-tab-count-rubriche', this.posts.filter(p => p.format === 'carousel').length);
+            setTxt('social-tab-count-rubriche', this.posts.filter(p => p.format === 'post' || p.format === 'carousel').length);
         },
 
         setFormBusy: function (busy, label) {
