@@ -49,9 +49,10 @@
         fantaReleases: [],
         fantaCalendarLive: false,
         fantaFilter: 'all',
-        activeSubtab: 'queue',
+        activeSubtab: 'publish',
         filterStatus: 'all',
         filterCategory: 'all',
+        searchQuery: '',
         editingPostId: null,
         editingExistingMedia: [],
         removedExistingMedia: [],
@@ -167,6 +168,8 @@
                 .social-subtab-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
                 .social-subtab-btn.active { background: #1d4ed8; color: #ffffff; border-color: #1d4ed8; }
                 .social-subtab-btn.active:hover { background: #1e40af; }
+                .social-tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; background: #e2e8f0; color: #0f172a; }
+                .social-subtab-btn.active .social-tab-count { background: rgba(255,255,255,0.24); color: #ffffff; }
                 .social-subtab-panel.hidden { display: none !important; }
                 .social-preview-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
                 .social-media-thumb { width: 84px; height: 84px; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; background: #0f172a; position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
@@ -228,41 +231,33 @@
 
                 <div id="social-meta-status-banner" class="glass-panel" style="padding:14px 18px; margin-bottom:18px; display:none; border-left:4px solid #1d4ed8;"></div>
 
-                <!-- Sotto-tab interne Social (pronte per Oroscopo e future rubriche) -->
+                <!-- Sotto-tab interne Social (7 tab pulite: Pubblicazione, Coda, Oroscopo, Storie, Reel, Post e Caroselli, Regole & Prompt) -->
                 <div class="social-subtab-bar" id="social-subtab-bar" role="tablist" aria-label="Sezioni Social">
-                    <button type="button" class="social-subtab-btn active" data-subtab="queue" role="tab" aria-selected="true" aria-controls="social-subtab-panel-queue">
-                        <i class="fa-solid fa-calendar-check"></i> Pubblicazione &amp; Coda
+                    <button type="button" class="social-subtab-btn active" data-subtab="publish" role="tab" aria-selected="true" aria-controls="social-subtab-panel-publish">
+                        <i class="fa-solid fa-calendar-plus"></i> Pubblicazione
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="queue" role="tab" aria-selected="false" aria-controls="social-subtab-panel-queue">
+                        <i class="fa-solid fa-list-check"></i> Coda <span class="social-tab-count" id="social-tab-count-queue">0</span>
                     </button>
                     <button type="button" class="social-subtab-btn" data-subtab="horoscope" role="tab" aria-selected="false" aria-controls="social-subtab-panel-horoscope">
                         <i class="fa-solid fa-moon"></i> Oroscopo
                     </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="stories" role="tab" aria-selected="false" aria-controls="social-subtab-panel-stories">
+                        <i class="fa-solid fa-clock-rotate-left"></i> Storie <span class="social-tab-count" id="social-tab-count-stories">0</span>
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="reels" role="tab" aria-selected="false" aria-controls="social-subtab-panel-reels">
+                        <i class="fa-solid fa-film"></i> Reel <span class="social-tab-count" id="social-tab-count-reels">0</span>
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="rubriche" role="tab" aria-selected="false" aria-controls="social-subtab-panel-rubriche">
+                        <i class="fa-solid fa-images"></i> Post e Caroselli <span class="social-tab-count" id="social-tab-count-rubriche">0</span>
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="rules" role="tab" aria-selected="false" aria-controls="social-subtab-panel-rules">
+                        <i class="fa-solid fa-book-open"></i> Regole &amp; Prompt
+                    </button>
                 </div>
 
-                <div id="social-subtab-panel-queue" class="social-subtab-panel" role="tabpanel">
-                <!-- KPI Summary Cards -->
-                <div class="social-kpi-grid">
-                    <div class="glass-panel" style="padding:16px; border-left:4px solid #1d4ed8;">
-                        <div style="font-size:0.78rem; font-weight:700; color:#1e40af; text-transform:uppercase;">Programmati</div>
-                        <div id="social-stat-scheduled" style="font-size:1.8rem; font-weight:800; color:#0f172a; margin-top:4px;">0</div>
-                        <div style="font-size:0.75rem; color:#475569;">In coda automatica (senza limite 29gg)</div>
-                    </div>
-                    <div class="glass-panel" style="padding:16px; border-left:4px solid #d97706;">
-                        <div style="font-size:0.78rem; font-weight:700; color:#92400e; text-transform:uppercase;">In elaborazione / Bozze</div>
-                        <div id="social-stat-pending" style="font-size:1.8rem; font-weight:800; color:#0f172a; margin-top:4px;">0</div>
-                        <div style="font-size:0.75rem; color:#475569;">Bozze salvate o video in codifica Meta</div>
-                    </div>
-                    <div class="glass-panel" style="padding:16px; border-left:4px solid #047857;">
-                        <div style="font-size:0.78rem; font-weight:700; color:#065f46; text-transform:uppercase;">Pubblicati</div>
-                        <div id="social-stat-published" style="font-size:1.8rem; font-weight:800; color:#065f46; margin-top:4px;">0</div>
-                        <div style="font-size:0.75rem; color:#475569;">Usciti su IG / Facebook</div>
-                    </div>
-                    <div class="glass-panel" style="padding:16px; border-left:4px solid #b91c1c;">
-                        <div style="font-size:0.78rem; font-weight:700; color:#991b1b; text-transform:uppercase;">Errori</div>
-                        <div id="social-stat-failed" style="font-size:1.8rem; font-weight:800; color:#991b1b; margin-top:4px;">0</div>
-                        <div style="font-size:0.75rem; color:#475569;">Da verificare o riprovare</div>
-                    </div>
-                </div>
-
+                <!-- TAB 1: PUBBLICAZIONE (Modulo Nuovo/Modifica + Anteprima Live + Calendario 18 Reel FantaLetteratura) -->
+                <div id="social-subtab-panel-publish" class="social-subtab-panel" role="tabpanel">
                 <div class="social-layout-grid">
                     <!-- Form Nuovo / Modifica Contenuto -->
                     <div class="glass-panel" style="padding:20px;">
@@ -406,17 +401,52 @@
                             <div style="padding:18px; color:#475569; font-size:0.88rem;">Caricamento uscite FantaLetteratura...</div>
                         </div>
                     </div>
+                </div>
+                </div>
 
-                    <!-- Coda Contenuti -->
+                <!-- TAB 2: CODA COMPLETA (KPI + Ricerca + Filtri semplici + Elenco completo) -->
+                <div id="social-subtab-panel-queue" class="social-subtab-panel hidden" role="tabpanel">
+                    <div class="social-kpi-grid">
+                        <div class="glass-panel" style="padding:16px; border-left:4px solid #1d4ed8;">
+                            <div style="font-size:0.78rem; font-weight:700; color:#1e40af; text-transform:uppercase;">Programmati</div>
+                            <div id="social-stat-scheduled" style="font-size:1.8rem; font-weight:800; color:#0f172a; margin-top:4px;">0</div>
+                            <div style="font-size:0.75rem; color:#475569;">In coda automatica (senza limite 29gg)</div>
+                        </div>
+                        <div class="glass-panel" style="padding:16px; border-left:4px solid #d97706;">
+                            <div style="font-size:0.78rem; font-weight:700; color:#92400e; text-transform:uppercase;">In elaborazione / Bozze</div>
+                            <div id="social-stat-pending" style="font-size:1.8rem; font-weight:800; color:#0f172a; margin-top:4px;">0</div>
+                            <div style="font-size:0.75rem; color:#475569;">Bozze salvate o video in codifica Meta</div>
+                        </div>
+                        <div class="glass-panel" style="padding:16px; border-left:4px solid #047857;">
+                            <div style="font-size:0.78rem; font-weight:700; color:#065f46; text-transform:uppercase;">Pubblicati</div>
+                            <div id="social-stat-published" style="font-size:1.8rem; font-weight:800; color:#065f46; margin-top:4px;">0</div>
+                            <div style="font-size:0.75rem; color:#475569;">Usciti su IG / Facebook</div>
+                        </div>
+                        <div class="glass-panel" style="padding:16px; border-left:4px solid #b91c1c;">
+                            <div style="font-size:0.78rem; font-weight:700; color:#991b1b; text-transform:uppercase;">Errori</div>
+                            <div id="social-stat-failed" style="font-size:1.8rem; font-weight:800; color:#991b1b; margin-top:4px;">0</div>
+                            <div style="font-size:0.75rem; color:#475569;">Da verificare o riprovare</div>
+                        </div>
+                    </div>
+
                     <div class="glass-panel" style="padding:20px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
                             <h3 style="margin:0; color:#0f172a; font-size:1.1rem; font-weight:800;">
                                 <i class="fa-solid fa-list-check" style="color:#047857;"></i> Coda e Storico Pubblicazioni
                             </h3>
-                            <span id="social-queue-count" style="font-size:0.82rem; font-weight:700; color:#334155;">0 contenuti</span>
+                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                <span id="social-queue-count" style="font-size:0.84rem; font-weight:700; color:#334155;">0 contenuti</span>
+                                <button type="button" class="social-btn social-btn-primary" onclick="window.SocialUI.switchSubtab('publish')">
+                                    <i class="fa-solid fa-plus"></i> Nuova pubblicazione
+                                </button>
+                            </div>
                         </div>
 
-                        <div class="social-filter-bar" id="social-filter-bar">
+                        <div style="margin-bottom:12px;">
+                            <input type="search" id="social-queue-search" class="social-input" placeholder="Cerca per titolo o testo nella didascalia (es. Fantaletteratura, Oroscopo, Gennaio...)">
+                        </div>
+
+                        <div class="social-filter-bar" id="social-filter-bar" aria-label="Filtro stato">
                             <button type="button" class="social-filter-btn active" data-filter="all">Tutti</button>
                             <button type="button" class="social-filter-btn" data-filter="scheduled">Programmati</button>
                             <button type="button" class="social-filter-btn" data-filter="draft">Bozze</button>
@@ -427,8 +457,9 @@
 
                         <div class="social-filter-bar" id="social-category-filter-bar" aria-label="Filtro rubrica">
                             <button type="button" class="social-filter-btn active" data-cat-filter="all">Tutte le rubriche</button>
-                            <button type="button" class="social-filter-btn" data-cat-filter="standard">Standard &amp; Fanta</button>
+                            <button type="button" class="social-filter-btn" data-cat-filter="fanta"><i class="fa-solid fa-feather-pointed"></i> Fantaletteratura</button>
                             <button type="button" class="social-filter-btn" data-cat-filter="oroscopo"><i class="fa-solid fa-moon"></i> Oroscopo</button>
+                            <button type="button" class="social-filter-btn" data-cat-filter="giochi"><i class="fa-solid fa-gamepad"></i> Portale &amp; Giochi</button>
                         </div>
 
                         <div id="social-queue-list">
@@ -437,7 +468,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
                 </div>
 
                 <div id="social-subtab-panel-horoscope" class="social-subtab-panel hidden" role="tabpanel">
@@ -451,13 +481,19 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="social-subtab-panel-stories" class="social-subtab-panel hidden" role="tabpanel"></div>
+                <div id="social-subtab-panel-reels" class="social-subtab-panel hidden" role="tabpanel"></div>
+                <div id="social-subtab-panel-rubriche" class="social-subtab-panel hidden" role="tabpanel"></div>
+                <div id="social-subtab-panel-rules" class="social-subtab-panel hidden" role="tabpanel"></div>
             `;
 
             this.syncFormatControls();
         },
 
         switchSubtab: function (subtabId) {
-            const target = subtabId === 'horoscope' ? 'horoscope' : 'queue';
+            const validTabs = ['publish', 'queue', 'horoscope', 'stories', 'reels', 'rubriche', 'rules'];
+            const target = validTabs.includes(subtabId) ? subtabId : 'publish';
             this.activeSubtab = target;
 
             const bar = document.getElementById('social-subtab-bar');
@@ -469,14 +505,54 @@
                 });
             }
 
-            const panelQueue = document.getElementById('social-subtab-panel-queue');
-            const panelHoroscope = document.getElementById('social-subtab-panel-horoscope');
-            if (panelQueue) panelQueue.classList.toggle('hidden', target !== 'queue');
-            if (panelHoroscope) panelHoroscope.classList.toggle('hidden', target !== 'horoscope');
+            validTabs.forEach(id => {
+                const panel = document.getElementById(`social-subtab-panel-${id}`);
+                if (panel) panel.classList.toggle('hidden', id !== target);
+            });
 
             if (target === 'horoscope' && window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.init === 'function') {
                 window.SocialHoroscopeUI.init(this.posts);
+            } else if (['stories', 'reels', 'rubriche', 'rules'].includes(target) && window.SocialSectionsUI && typeof window.SocialSectionsUI.renderSubtab === 'function') {
+                window.SocialSectionsUI.renderSubtab(target, this.posts);
             }
+        },
+
+        prefillNewContent: function (opts) {
+            const cfg = opts || {};
+            if (this.activeSubtab !== 'publish') {
+                this.switchSubtab('publish');
+            }
+            this.resetForm();
+
+            const titleEl = document.getElementById('social-input-title');
+            const formatEl = document.getElementById('social-input-format');
+            const schedEl = document.getElementById('social-input-schedule');
+            const captionEl = document.getElementById('social-input-caption');
+
+            if (formatEl && cfg.format) formatEl.value = cfg.format;
+            if (titleEl && cfg.title) titleEl.value = String(cfg.title).slice(0, 100);
+            if (schedEl && cfg.scheduleLocal) schedEl.value = cfg.scheduleLocal;
+            if (captionEl && typeof cfg.caption === 'string') captionEl.value = cfg.caption;
+
+            const chkIg = document.getElementById('social-chk-ig');
+            const chkFb = document.getElementById('social-chk-fb');
+            const chkCleanup = document.getElementById('social-chk-cleanup');
+            if (chkIg) chkIg.checked = true;
+            if (chkFb) chkFb.checked = true;
+            if (chkCleanup) chkCleanup.checked = true;
+
+            this.syncFormatControls();
+            this.updateCaptionCounter();
+            this.renderLiveSocialPreview();
+
+            if (cfg.fileHint) {
+                this.showToast(cfg.fileHint);
+            } else {
+                this.showToast('Modulo precompilato: allega il file media e conferma la programmazione.');
+            }
+
+            const formEl = document.getElementById('social-post-form');
+            if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         },
 
         bindFormEvents: function () {
@@ -489,6 +565,7 @@
             const btnTestMeta = document.getElementById('btn-social-test-meta');
             const filterBar = document.getElementById('social-filter-bar');
             const catFilterBar = document.getElementById('social-category-filter-bar');
+            const searchInput = document.getElementById('social-queue-search');
             const subtabBar = document.getElementById('social-subtab-bar');
             const fantaFilterBar = document.getElementById('social-fanta-filter-bar');
             const btnUnlinkFanta = document.getElementById('btn-social-unlink-fanta');
@@ -557,6 +634,12 @@
                     this.filterStatus = btn.getAttribute('data-filter') || 'all';
                     filterBar.querySelectorAll('.social-filter-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
+                    this.renderQueue();
+                });
+            }
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    this.searchQuery = (searchInput.value || '').trim().toLowerCase();
                     this.renderQueue();
                 });
             }
@@ -858,6 +941,9 @@
                     if (window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.onSocialPostsUpdated === 'function') {
                         window.SocialHoroscopeUI.onSocialPostsUpdated(this.posts);
                     }
+                    if (window.SocialSectionsUI && typeof window.SocialSectionsUI.onSocialPostsUpdated === 'function') {
+                        window.SocialSectionsUI.onSocialPostsUpdated(this.posts);
+                    }
                 },
                 err => {
                     const list = document.getElementById('social-queue-list');
@@ -884,6 +970,12 @@
             setTxt('social-stat-pending', counts.pending);
             setTxt('social-stat-published', counts.published);
             setTxt('social-stat-failed', counts.failed);
+
+            // Aggiorna contatori live sulle tab
+            setTxt('social-tab-count-queue', this.posts.length);
+            setTxt('social-tab-count-stories', this.posts.filter(p => p.format === 'story').length);
+            setTxt('social-tab-count-reels', this.posts.filter(p => p.format === 'reel').length);
+            setTxt('social-tab-count-rubriche', this.posts.filter(p => p.format === 'post' || p.format === 'carousel').length);
         },
 
         setFormBusy: function (busy, label) {
@@ -1015,8 +1107,8 @@
         startEdit: function (postId) {
             const post = this.posts.find(p => p.id === postId);
             if (!post) return;
-            if (this.activeSubtab !== 'queue') {
-                this.switchSubtab('queue');
+            if (this.activeSubtab !== 'publish') {
+                this.switchSubtab('publish');
             }
 
             this.editingPostId = post.id;
@@ -1123,8 +1215,8 @@
         prepareFantaReel: function (releaseId) {
             const rel = this.fantaReleases.find(r => r.id === releaseId);
             if (!rel) return;
-            if (this.activeSubtab !== 'queue') {
-                this.switchSubtab('queue');
+            if (this.activeSubtab !== 'publish') {
+                this.switchSubtab('publish');
             }
 
             const existingPost = this.posts.find(p => p.fantaReleaseId === releaseId);
@@ -1389,16 +1481,126 @@
             }
         },
 
+        classifyPostArea: function (post) {
+            if (!post) return 'giochi';
+            const title = String(post.title || '');
+            const cat = String(post.category || '').toLowerCase();
+            if (cat === 'oroscopo' || !!post.horoscopeEditionId || /oroscopo/i.test(title)) {
+                return 'oroscopo';
+            }
+            if (!!post.fantaReleaseId || cat === 'fanta' || cat === 'fantaletteratura' || /fanta\s*letteratura/i.test(title)) {
+                return 'fanta';
+            }
+            return 'giochi';
+        },
+
+        renderQueueCardHtml: function (post) {
+            const st = STATUS_META[post.status] || STATUS_META.draft;
+            const fmt = FORMAT_META[post.format] || FORMAT_META.post;
+            const mediaArr = Array.isArray(post.media) ? post.media : [];
+            const firstMedia = mediaArr[0] || null;
+            const isVideo = firstMedia && (firstMedia.mediaKind === 'video' || String(firstMedia.contentType || '').startsWith('video/'));
+
+            const videoPreviewUrl = (firstMedia && firstMedia.url)
+                ? (firstMedia.url.includes('#') ? firstMedia.url : `${firstMedia.url}#t=0.5`)
+                : '';
+
+            const thumbHtml = firstMedia && firstMedia.url
+                ? `<div class="social-media-thumb">
+                        ${isVideo
+                            ? `<video src="${this.escapeHtml(videoPreviewUrl)}" muted playsinline preload="metadata"></video>`
+                            : `<img src="${this.escapeHtml(firstMedia.url)}" alt="${this.escapeHtml(post.title || 'media')}" loading="lazy">`}
+                        <span class="social-media-badge">${mediaArr.length > 1 ? `${mediaArr.length} FILE` : (isVideo ? 'VIDEO' : 'FOTO')}</span>
+                   </div>`
+                : `<div class="social-media-thumb" style="background:#e2e8f0; color:#475569;">
+                        <i class="fa-solid ${fmt.icon}" style="font-size:1.4rem;"></i>
+                   </div>`;
+
+            const platformsHtml = (Array.isArray(post.platforms) ? post.platforms : []).map(pl => {
+                if (pl === 'instagram') {
+                    return '<span class="social-badge" style="background:#fae8ff; color:#86198f; border-color:#e879f9;"><i class="fa-brands fa-instagram"></i> IG</span>';
+                }
+                return '<span class="social-badge" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;"><i class="fa-brands fa-facebook"></i> FB</span>';
+            }).join(' ');
+
+            const canEditOrPublish = post.status === 'draft' || post.status === 'scheduled' || post.status === 'failed';
+            const errorHtml = post.lastError
+                ? `<div style="margin-top:8px; padding:8px 10px; background:#fef2f2; border:1px solid #fca5a5; border-radius:6px; color:#991b1b; font-size:0.8rem; font-weight:600; word-break:break-word;">
+                        <i class="fa-solid fa-circle-exclamation"></i> ${this.escapeHtml(post.lastError)}
+                   </div>`
+                : '';
+
+            const storageCleanedNote = post.publishResult && post.publishResult.storageCleaned
+                ? ' &bull; <span style="color:#065f46; font-weight:700;">Storage pulito</span>'
+                : '';
+
+            const area = this.classifyPostArea(post);
+            const areaBadgeHtml = area === 'oroscopo'
+                ? '<span class="social-badge" style="background:#eef2ff; color:#3730a3; border-color:#c7d2fe;"><i class="fa-solid fa-moon"></i> Oroscopo</span>'
+                : (area === 'fanta'
+                    ? '<span class="social-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;"><i class="fa-solid fa-feather-pointed"></i> Fantaletteratura</span>'
+                    : '<span class="social-badge" style="background:#ecfdf5; color:#065f46; border-color:#a7f3d0;"><i class="fa-solid fa-gamepad"></i> Portale &amp; Giochi</span>');
+
+            return `
+                <div class="social-queue-card">
+                    <div class="social-queue-main">
+                        ${thumbHtml}
+                        <div class="social-queue-body">
+                            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
+                                <span class="social-badge" style="background:${st.bg}; color:${st.color}; border-color:${st.border};">
+                                    <i class="fa-solid ${st.icon}"></i> ${st.label}
+                                </span>
+                                <span class="social-badge" style="background:#f1f5f9; color:#0f172a; border-color:#cbd5e1;">
+                                    <i class="fa-solid ${fmt.icon}"></i> ${fmt.label}
+                                </span>
+                                ${areaBadgeHtml}
+                                ${platformsHtml}
+                            </div>
+                            <div style="font-weight:800; color:#0f172a; font-size:0.98rem; margin-bottom:4px; word-break:break-word;">
+                                ${this.escapeHtml(post.title || fmt.label)}
+                            </div>
+                            ${post.caption
+                                ? `<div style="font-size:0.86rem; color:#334155; margin-bottom:6px; white-space:pre-line; max-height:64px; overflow:hidden; word-break:break-word;">${this.escapeHtml(post.caption)}</div>`
+                                : ''}
+                            <div style="font-size:0.8rem; color:#475569; font-weight:600;">
+                                <i class="fa-regular fa-clock"></i> ${this.escapeHtml(this.formatDateTime(post.scheduledAt))}${storageCleanedNote}
+                            </div>
+                            ${errorHtml}
+                        </div>
+                    </div>
+                    <div class="social-queue-actions">
+                        ${canEditOrPublish ? `
+                            <button type="button" class="social-btn social-btn-success" onclick="window.SocialUI.handlePublishNow('${this.escapeHtml(post.id)}', this)">
+                                <i class="fa-solid fa-paper-plane"></i> Pubblica ora
+                            </button>
+                            <button type="button" class="social-btn social-btn-secondary" onclick="window.SocialUI.startEdit('${this.escapeHtml(post.id)}')">
+                                <i class="fa-solid fa-pen"></i> Modifica
+                            </button>
+                        ` : ''}
+                        <button type="button" class="social-btn social-btn-danger" onclick="window.SocialUI.handleDelete('${this.escapeHtml(post.id)}')">
+                            <i class="fa-solid fa-trash"></i> Elimina
+                        </button>
+                    </div>
+                </div>
+            `;
+        },
+
         renderQueue: function () {
             const listEl = document.getElementById('social-queue-list');
             const countEl = document.getElementById('social-queue-count');
             if (!listEl) return;
 
+            const q = this.searchQuery || '';
             const filtered = this.posts.filter(p => {
                 if (this.filterStatus !== 'all' && p.status !== this.filterStatus) return false;
-                const isHoroscope = p.category === 'oroscopo' || !!p.horoscopeEditionId;
-                if (this.filterCategory === 'oroscopo' && !isHoroscope) return false;
-                if (this.filterCategory === 'standard' && isHoroscope) return false;
+                const area = this.classifyPostArea(p);
+                if (this.filterCategory === 'oroscopo' && area !== 'oroscopo') return false;
+                if (this.filterCategory === 'fanta' && area !== 'fanta') return false;
+                if (this.filterCategory === 'giochi' && area !== 'giochi') return false;
+                if (q) {
+                    const hay = `${p.title || ''} ${p.caption || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
                 return true;
             });
 
@@ -1410,95 +1612,13 @@
                 listEl.innerHTML = `
                     <div style="padding:28px; text-align:center; color:#475569; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; font-size:0.92rem;">
                         <i class="fa-solid fa-calendar-days" style="font-size:1.5rem; color:#64748b; margin-bottom:8px; display:block;"></i>
-                        Nessun contenuto in questa vista. Carica il primo Post, Carosello, Reel o Storia qui sopra.
+                        Nessun contenuto in questa vista con i filtri selezionati.
                     </div>
                 `;
                 return;
             }
 
-            listEl.innerHTML = filtered.map(post => {
-                const st = STATUS_META[post.status] || STATUS_META.draft;
-                const fmt = FORMAT_META[post.format] || FORMAT_META.post;
-                const mediaArr = Array.isArray(post.media) ? post.media : [];
-                const firstMedia = mediaArr[0] || null;
-                const isVideo = firstMedia && (firstMedia.mediaKind === 'video' || String(firstMedia.contentType || '').startsWith('video/'));
-
-                const thumbHtml = firstMedia && firstMedia.url
-                    ? `<div class="social-media-thumb">
-                            ${isVideo
-                                ? `<video src="${this.escapeHtml(firstMedia.url)}" muted playsinline preload="metadata"></video>`
-                                : `<img src="${this.escapeHtml(firstMedia.url)}" alt="${this.escapeHtml(post.title || 'media')}">`}
-                            <span class="social-media-badge">${mediaArr.length > 1 ? `${mediaArr.length} FILE` : (isVideo ? 'VIDEO' : 'FOTO')}</span>
-                       </div>`
-                    : `<div class="social-media-thumb" style="background:#e2e8f0; color:#475569;">
-                            <i class="fa-solid ${fmt.icon}" style="font-size:1.4rem;"></i>
-                       </div>`;
-
-                const platformsHtml = (Array.isArray(post.platforms) ? post.platforms : []).map(pl => {
-                    if (pl === 'instagram') {
-                        return '<span class="social-badge" style="background:#fae8ff; color:#86198f; border-color:#e879f9;"><i class="fa-brands fa-instagram"></i> IG</span>';
-                    }
-                    return '<span class="social-badge" style="background:#dbeafe; color:#1e40af; border-color:#93c5fd;"><i class="fa-brands fa-facebook"></i> FB</span>';
-                }).join(' ');
-
-                const canEditOrPublish = post.status === 'draft' || post.status === 'scheduled' || post.status === 'failed';
-                const errorHtml = post.lastError
-                    ? `<div style="margin-top:8px; padding:8px 10px; background:#fef2f2; border:1px solid #fca5a5; border-radius:6px; color:#991b1b; font-size:0.8rem; font-weight:600; word-break:break-word;">
-                            <i class="fa-solid fa-circle-exclamation"></i> ${this.escapeHtml(post.lastError)}
-                       </div>`
-                    : '';
-
-                const storageCleanedNote = post.publishResult && post.publishResult.storageCleaned
-                    ? ' &bull; <span style="color:#065f46; font-weight:700;">Storage pulito</span>'
-                    : '';
-
-                const categoryBadgeHtml = (post.category === 'oroscopo' || post.horoscopeEditionId)
-                    ? '<span class="social-badge" style="background:#eef2ff; color:#3730a3; border-color:#c7d2fe;"><i class="fa-solid fa-moon"></i> Oroscopo</span>'
-                    : '';
-
-                return `
-                    <div class="social-queue-card">
-                        <div class="social-queue-main">
-                            ${thumbHtml}
-                            <div class="social-queue-body">
-                                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:6px;">
-                                    <span class="social-badge" style="background:${st.bg}; color:${st.color}; border-color:${st.border};">
-                                        <i class="fa-solid ${st.icon}"></i> ${st.label}
-                                    </span>
-                                    <span class="social-badge" style="background:#f1f5f9; color:#0f172a; border-color:#cbd5e1;">
-                                        <i class="fa-solid ${fmt.icon}"></i> ${fmt.label}
-                                    </span>
-                                    ${categoryBadgeHtml}
-                                    ${platformsHtml}
-                                </div>
-                                <div style="font-weight:800; color:#0f172a; font-size:0.98rem; margin-bottom:4px; word-break:break-word;">
-                                    ${this.escapeHtml(post.title || fmt.label)}
-                                </div>
-                                ${post.caption
-                                    ? `<div style="font-size:0.86rem; color:#334155; margin-bottom:6px; white-space:pre-line; max-height:64px; overflow:hidden; word-break:break-word;">${this.escapeHtml(post.caption)}</div>`
-                                    : ''}
-                                <div style="font-size:0.8rem; color:#475569; font-weight:600;">
-                                    <i class="fa-regular fa-clock"></i> ${this.escapeHtml(this.formatDateTime(post.scheduledAt))}${storageCleanedNote}
-                                </div>
-                                ${errorHtml}
-                            </div>
-                        </div>
-                        <div class="social-queue-actions">
-                            ${canEditOrPublish ? `
-                                <button type="button" class="social-btn social-btn-success" onclick="window.SocialUI.handlePublishNow('${this.escapeHtml(post.id)}', this)">
-                                    <i class="fa-solid fa-paper-plane"></i> Pubblica ora
-                                </button>
-                                <button type="button" class="social-btn social-btn-secondary" onclick="window.SocialUI.startEdit('${this.escapeHtml(post.id)}')">
-                                    <i class="fa-solid fa-pen"></i> Modifica
-                                </button>
-                            ` : ''}
-                            <button type="button" class="social-btn social-btn-danger" onclick="window.SocialUI.handleDelete('${this.escapeHtml(post.id)}')">
-                                <i class="fa-solid fa-trash"></i> Elimina
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            listEl.innerHTML = filtered.map(post => this.renderQueueCardHtml(post)).join('');
         }
     };
 
