@@ -82,6 +82,9 @@
             } else {
                 this.renderQueue();
                 this.renderFantaCalendar();
+                if (this.activeSubtab === 'calendar' && window.SocialCalendarUI && typeof window.SocialCalendarUI.render === 'function') {
+                    window.SocialCalendarUI.render(this.posts);
+                }
             }
         },
 
@@ -238,6 +241,9 @@
                     </button>
                     <button type="button" class="social-subtab-btn" data-subtab="queue" role="tab" aria-selected="false" aria-controls="social-subtab-panel-queue">
                         <i class="fa-solid fa-list-check"></i> Coda <span class="social-tab-count" id="social-tab-count-queue">0</span>
+                    </button>
+                    <button type="button" class="social-subtab-btn" data-subtab="calendar" role="tab" aria-selected="false" aria-controls="social-subtab-panel-calendar">
+                        <i class="fa-solid fa-calendar-days"></i> Calendario
                     </button>
                     <button type="button" class="social-subtab-btn" data-subtab="horoscope" role="tab" aria-selected="false" aria-controls="social-subtab-panel-horoscope">
                         <i class="fa-solid fa-moon"></i> Oroscopo
@@ -470,6 +476,8 @@
                     </div>
                 </div>
 
+                <div id="social-subtab-panel-calendar" class="social-subtab-panel hidden" role="tabpanel"></div>
+
                 <div id="social-subtab-panel-horoscope" class="social-subtab-panel hidden" role="tabpanel">
                     <div id="social-horoscope-root">
                         <div class="glass-panel" style="padding:28px; text-align:center;">
@@ -492,7 +500,7 @@
         },
 
         switchSubtab: function (subtabId) {
-            const validTabs = ['publish', 'queue', 'horoscope', 'stories', 'reels', 'rubriche', 'rules'];
+            const validTabs = ['publish', 'queue', 'calendar', 'horoscope', 'stories', 'reels', 'rubriche', 'rules'];
             const target = validTabs.includes(subtabId) ? subtabId : 'publish';
             this.activeSubtab = target;
 
@@ -510,7 +518,9 @@
                 if (panel) panel.classList.toggle('hidden', id !== target);
             });
 
-            if (target === 'horoscope' && window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.init === 'function') {
+            if (target === 'calendar' && window.SocialCalendarUI && typeof window.SocialCalendarUI.render === 'function') {
+                window.SocialCalendarUI.render(this.posts);
+            } else if (target === 'horoscope' && window.SocialHoroscopeUI && typeof window.SocialHoroscopeUI.init === 'function') {
                 window.SocialHoroscopeUI.init(this.posts);
             } else if (['stories', 'reels', 'rubriche', 'rules'].includes(target) && window.SocialSectionsUI && typeof window.SocialSectionsUI.renderSubtab === 'function') {
                 window.SocialSectionsUI.renderSubtab(target, this.posts);
@@ -943,6 +953,9 @@
                     }
                     if (window.SocialSectionsUI && typeof window.SocialSectionsUI.onSocialPostsUpdated === 'function') {
                         window.SocialSectionsUI.onSocialPostsUpdated(this.posts);
+                    }
+                    if (window.SocialCalendarUI && typeof window.SocialCalendarUI.onSocialPostsUpdated === 'function') {
+                        window.SocialCalendarUI.onSocialPostsUpdated(this.posts);
                     }
                 },
                 err => {
