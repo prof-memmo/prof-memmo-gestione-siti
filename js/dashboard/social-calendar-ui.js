@@ -116,6 +116,11 @@
         _scrollTimer: null,
         _isRepositioning: false,
         _prevBodyOverflow: '',
+        _modalMediaList: [],
+        _modalMediaIdx: 0,
+        _modalIsVertical: false,
+        _modalItemTitle: '',
+        _modalFormatIcon: 'fa-image',
 
         esc: function (str) {
             return String(str == null ? '' : str)
@@ -301,6 +306,17 @@
                 .soccal-detail-media { width: 100%; max-width: 220px; aspect-ratio: 4 / 5; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1; background: #0f172a; display: flex; align-items: center; justify-content: center; }
                 .soccal-detail-media.is-vertical { aspect-ratio: 9 / 16; max-height: 310px; }
                 .soccal-detail-media img, .soccal-detail-media video { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; display: block; background: #0f172a; }
+                .soccal-media-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; max-width: 220px; margin-left: auto; margin-right: auto; }
+                .soccal-slide-btn { min-width: 44px; min-height: 40px; border-radius: 10px; border: 1px solid #94a3b8; background: #ffffff; color: #0f172a; font-size: 0.9rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.15s ease, transform 0.1s ease; }
+                .soccal-slide-btn:hover:not(:disabled) { background: #e2e8f0; }
+                .soccal-slide-btn:active:not(:disabled) { transform: scale(0.96); }
+                .soccal-slide-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+                .soccal-slide-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+                .soccal-slide-counter { font-size: 0.84rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; text-align: center; flex: 1 1 auto; }
+                .soccal-play-btn { width: 100%; max-width: 220px; margin: 8px auto 0 auto; min-height: 42px; padding: 8px 12px; border-radius: 10px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #ffffff; font-size: 0.84rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.15s ease, transform 0.1s ease; }
+                .soccal-play-btn:hover { background: #1e40af; }
+                .soccal-play-btn:active { transform: scale(0.98); }
+                .soccal-play-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
                 .soccal-nl-iframe { width: 100%; height: 220px; border: 1px solid #cbd5e1; border-radius: 10px; background: #ffffff; }
             `;
             document.head.appendChild(style);
@@ -639,7 +655,12 @@
                 document.addEventListener('keydown', e => {
                     const modal = document.getElementById('soccal-modal-backdrop');
                     if (modal && !modal.classList.contains('hidden')) {
-                        if (e.key === 'Escape') this.closeModal();
+                        if (e.key === 'Escape') {
+                            this.closeModal();
+                        } else if (this._modalMediaList.length > 1) {
+                            if (e.key === 'ArrowRight') this.stepModalSlide(1);
+                            else if (e.key === 'ArrowLeft') this.stepModalSlide(-1);
+                        }
                         return;
                     }
                     if (!window.SocialUI || window.SocialUI.activeSubtab !== 'calendar') return;
@@ -667,8 +688,98 @@
         closeModal: function () {
             const backdrop = document.getElementById('soccal-modal-backdrop');
             if (!backdrop) return;
+            const activeVideo = backdrop.querySelector('video');
+            if (activeVideo && typeof activeVideo.pause === 'function') {
+                try { activeVideo.pause(); } catch (e) {}
+            }
+            this._modalMediaList = [];
+            this._modalMediaIdx = 0;
             backdrop.classList.add('hidden');
             document.body.style.overflow = this._prevBodyOverflow || '';
+        },
+
+        stepModalSlide: function (delta) {
+            const total = this._modalMediaList.length;
+            if (total <= 1) return;
+            const next = this._modalMediaIdx + delta;
+            if (next < 0 || next >= total) return;
+            this._modalMediaIdx = next;
+            this.renderModalMediaStage();
+        },
+
+        renderModalMediaStage: function () {
+            const slot = document.getElementById('soccal-detail-media-slot');
+            if (!slot) return;
+
+            const prevVideo = slot.querySelector('video');
+            if (prevVideo && typeof prevVideo.pause === 'function') {
+                try { prevVideo.pause(); } catch (e) {}
+            }
+
+            const list = this._modalMediaList || [];
+            const total = list.length;
+            const idx = total > 0 ? Math.max(0, Math.min(this._modalMediaIdx, total - 1)) : 0;
+            this._modalMediaIdx = idx;
+            const current = total > 0 ? list[idx] : null;
+            const isVideo = !!(current && (current.mediaKind === 'video' || String(current.contentType || '').startsWith('video/')));
+
+            const mediaBoxHtml = current && current.url
+                ? `<div class="soccal-detail-media ${this._modalIsVertical ? 'is-vertical' : ''}">
+                        ${isVideo
+                            ? `<video id="soccal-detail-video" src="${this.esc(current.url)}" controls playsinline preload="metadata"></video>`
+                            : `<img src="${this.esc(current.url)}" alt="${this.esc(this._modalItemTitle)}">`}
+                   </div>`
+                : `<div class="soccal-detail-media" style="background:#f1f5f9; color:#475569;">
+                        <i class="fa-solid ${this.esc(this._modalFormatIcon)}" style="font-size:2rem;"></i>
+                   </div>`;
+
+            const arrowsHtml = total > 1
+                ? `<div class="soccal-media-controls">
+                        <button type="button" id="soccal-slide-prev" class="soccal-slide-btn" ${idx === 0 ? 'disabled' : ''} aria-label="Contenuto precedente">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <span class="soccal-slide-counter">${idx + 1} / ${total}</span>
+                        <button type="button" id="soccal-slide-next" class="soccal-slide-btn" ${idx === total - 1 ? 'disabled' : ''} aria-label="Contenuto successivo">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                   </div>`
+                : '';
+
+            const playBtnHtml = (current && current.url && isVideo)
+                ? `<button type="button" id="soccal-video-toggle" class="soccal-play-btn">
+                        <i class="fa-solid fa-play"></i> Riproduci
+                   </button>`
+                : '';
+
+            slot.innerHTML = `${mediaBoxHtml}${arrowsHtml}${playBtnHtml}`;
+
+            const prevBtn = document.getElementById('soccal-slide-prev');
+            const nextBtn = document.getElementById('soccal-slide-next');
+            if (prevBtn) prevBtn.addEventListener('click', () => this.stepModalSlide(-1));
+            if (nextBtn) nextBtn.addEventListener('click', () => this.stepModalSlide(1));
+
+            const vid = document.getElementById('soccal-detail-video');
+            const playBtn = document.getElementById('soccal-video-toggle');
+            if (vid && playBtn) {
+                const syncPlayLabel = () => {
+                    if (vid.paused || vid.ended) {
+                        playBtn.innerHTML = '<i class="fa-solid fa-play"></i> Riproduci';
+                    } else {
+                        playBtn.innerHTML = '<i class="fa-solid fa-pause"></i> Pausa';
+                    }
+                };
+                playBtn.addEventListener('click', () => {
+                    if (vid.paused || vid.ended) {
+                        const p = vid.play();
+                        if (p && typeof p.catch === 'function') p.catch(() => {});
+                    } else {
+                        vid.pause();
+                    }
+                });
+                vid.addEventListener('play', syncPlayLabel);
+                vid.addEventListener('pause', syncPlayLabel);
+                vid.addEventListener('ended', syncPlayLabel);
+            }
         },
 
         openItemDetail: function (item) {
@@ -726,27 +837,16 @@
             }
 
             const mediaArr = Array.isArray(item.media) ? item.media : [];
-            const first = mediaArr[0] || null;
-            const isVertical = item.format === 'reel' || item.format === 'story';
-            const isVideo = first && (first.mediaKind === 'video' || String(first.contentType || '').startsWith('video/'));
-
-            const mediaHtml = first && first.url
-                ? `<div class="soccal-detail-media ${isVertical ? 'is-vertical' : ''}">
-                        ${isVideo
-                            ? `<video src="${this.esc(first.url)}" controls playsinline preload="metadata"></video>`
-                            : `<img src="${this.esc(first.url)}" alt="${this.esc(item.title)}">`}
-                   </div>`
-                : `<div class="soccal-detail-media" style="background:#f1f5f9; color:#475569;">
-                        <i class="fa-solid ${fmt.icon}" style="font-size:2rem;"></i>
-                   </div>`;
+            this._modalMediaList = mediaArr.slice();
+            this._modalMediaIdx = 0;
+            this._modalIsVertical = item.format === 'reel' || item.format === 'story';
+            this._modalItemTitle = item.title || fmt.label;
+            this._modalFormatIcon = fmt.icon || 'fa-image';
 
             const platformsStr = (item.platforms || []).map(p => p === 'instagram' ? 'Instagram' : 'Facebook').join(' + ') || 'IG / FB';
             const bodyHtml = `
                 <div class="soccal-detail-grid">
-                    <div>
-                        ${mediaHtml}
-                        ${mediaArr.length > 1 ? `<div style="text-align:center; margin-top:6px; font-size:0.78rem; font-weight:700; color:#475569;">${mediaArr.length} file allegati</div>` : ''}
-                    </div>
+                    <div id="soccal-detail-media-slot"></div>
                     <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
                         <h3 style="margin:0; font-size:1.05rem; font-weight:800; color:#0f172a; word-break:break-word;">${this.esc(item.title)}</h3>
                         <div style="display:flex; flex-direction:column; gap:4px; font-size:0.83rem; font-weight:700; color:#475569;">
@@ -776,6 +876,7 @@
             `;
 
             this.openModal(badgesHtml, bodyHtml, footHtml);
+            this.renderModalMediaStage();
 
             const qBtn = document.getElementById('soccal-go-queue');
             if (qBtn) {
