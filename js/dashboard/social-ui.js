@@ -233,6 +233,7 @@
                 </div>
 
                 <div id="social-meta-status-banner" class="glass-panel" style="padding:14px 18px; margin-bottom:18px; display:none; border-left:4px solid #1d4ed8;"></div>
+                <div id="social-fanta-drift-banner" class="glass-panel" style="padding:14px 18px; margin-bottom:16px; display:none; border-left:4px solid #d97706; background:#fffbeb; border-color:#fcd34d;"></div>
 
                 <!-- Sotto-tab interne Social (7 tab pulite: Pubblicazione, Coda, Oroscopo, Storie, Reel, Post e Caroselli, Regole & Prompt) -->
                 <div class="social-subtab-bar" id="social-subtab-bar" role="tablist" aria-label="Sezioni Social">
@@ -382,8 +383,8 @@
                         </div>
                     </div>
 
-                    <!-- Calendario Uscite Reel FantaLetteratura (Sola Lettura Live da Firestore) -->
-                    <div class="glass-panel" style="padding:20px;">
+                    <!-- Calendario Uscite Reel FantaLetteratura (nascosto in Pubblicazione; monitoraggio disallineamenti attivo nel banner a comparsa) -->
+                    <div id="social-fanta-calendar-panel" class="glass-panel" style="padding:20px; display:none;">
                         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:10px;">
                             <div>
                                 <h3 style="margin:0; color:#0f172a; font-size:1.1rem; font-weight:800;">
@@ -1263,9 +1264,9 @@
             if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         },
 
-        realignFantaPostDate: async function (postId, newYmd) {
+        realignFantaPostDate: async function (postId, newYmd, silent) {
             const post = this.posts.find(p => p.id === postId);
-            if (!post || !newYmd) return;
+            if (!post || !newYmd) return false;
             const currentLocal = this.toLocalDateTimeInputValue(post.scheduledAt);
             const timePart = (currentLocal && currentLocal.includes('T')) ? currentLocal.split('T')[1] : '09:00';
             const updatedIso = new Date(`${newYmd}T${timePart}`).toISOString();
@@ -1274,13 +1275,95 @@
                     scheduledAt: updatedIso,
                     fantaReleaseDate: newYmd
                 });
-                this.showToast(`Data del Reel riallineata al ${this.formatItalianDateOnly(newYmd)}.`);
+                if (!silent) {
+                    this.showToast(`Data del Reel riallineata al ${this.formatItalianDateOnly(newYmd)}.`);
+                }
+                return true;
             } catch (err) {
-                this.showToast(`Errore riallineamento data: ${err && err.message ? err.message : String(err)}`, true);
+                if (!silent) {
+                    this.showToast(`Errore riallineamento data: ${err && err.message ? err.message : String(err)}`, true);
+                }
+                return false;
             }
         },
 
+        getFantaDriftedPosts: function () {
+            const relById = {};
+            (this.fantaReleases || []).forEach(rel => {
+                if (rel && rel.id) relById[rel.id] = rel;
+            });
+            const drifted = [];
+            (this.posts || []).forEach(post => {
+                if (!post || !post.fantaReleaseId || post.status === 'published') return;
+                const rel = relById[post.fantaReleaseId];
+                if (!rel || !rel.effectiveDate) return;
+                const postDateYmd = post.scheduledAt ? this.toLocalDateTimeInputValue(post.scheduledAt).slice(0, 10) : '';
+                if (postDateYmd && postDateYmd !== rel.effectiveDate) {
+                    drifted.push({ post, rel, postDateYmd, targetYmd: rel.effectiveDate });
+                }
+            });
+            return drifted;
+        },
+
+        realignAllFantaDriftedPosts: async function (btnEl) {
+            const drifted = this.getFantaDriftedPosts();
+            if (drifted.length === 0) return;
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Riallineamento...';
+            }
+            let okCount = 0;
+            try {
+                for (let i = 0; i < drifted.length; i++) {
+                    const ok = await this.realignFantaPostDate(drifted[i].post.id, drifted[i].targetYmd, true);
+                    if (ok) okCount++;
+                }
+                if (okCount === drifted.length) {
+                    this.showToast(okCount === 1 ? '1 contenuto FantaLetteratura riallineato.' : `${okCount} contenuti FantaLetteratura riallineati.`);
+                } else {
+                    this.showToast(`Riallineati ${okCount} di ${drifted.length} contenuti.`, true);
+                }
+            } finally {
+                if (btnEl) {
+                    btnEl.disabled = false;
+                    btnEl.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i> Riallinea ora';
+                }
+            }
+        },
+
+        renderFantaDriftBanner: function () {
+            const banner = document.getElementById('social-fanta-drift-banner');
+            if (!banner) return;
+            const drifted = this.getFantaDriftedPosts();
+            if (drifted.length === 0) {
+                banner.style.display = 'none';
+                banner.innerHTML = '';
+                return;
+            }
+            const itemsSummary = drifted.slice(0, 3).map(d =>
+                `<strong>${this.escapeHtml(d.post.title || d.rel.groupTitle || d.rel.id)}</strong> (${this.escapeHtml(this.formatItalianDateOnly(d.postDateYmd))} &rarr; ${this.escapeHtml(this.formatItalianDateOnly(d.targetYmd))})`
+            ).join(' &bull; ');
+            const extraNote = drifted.length > 3 ? ` e altri ${drifted.length - 3}` : '';
+            banner.style.display = 'block';
+            banner.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                    <div style="min-width:0; flex:1 1 280px;">
+                        <div style="color:#92400e; font-weight:800; font-size:0.9rem; margin-bottom:4px;">
+                            <i class="fa-solid fa-calendar-xmark"></i> ${drifted.length === 1 ? '1 girone FantaLetteratura ha cambiato data' : `${drifted.length} gironi FantaLetteratura hanno cambiato data`}
+                        </div>
+                        <div style="color:#0f172a; font-size:0.83rem; line-height:1.4;">
+                            ${itemsSummary}${extraNote}
+                        </div>
+                    </div>
+                    <button type="button" class="social-btn social-btn-primary" onclick="window.SocialUI.realignAllFantaDriftedPosts(this)">
+                        <i class="fa-solid fa-arrows-rotate"></i> Riallinea ora (${drifted.length})
+                    </button>
+                </div>
+            `;
+        },
+
         renderFantaCalendar: function () {
+            this.renderFantaDriftBanner();
             const grid = document.getElementById('social-fanta-calendar-grid');
             const badge = document.getElementById('social-fanta-progress-badge');
             const subtitle = document.getElementById('social-fanta-subtitle');
